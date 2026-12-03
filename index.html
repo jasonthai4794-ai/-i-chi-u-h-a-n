@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối chiếu hóa đơn XML & Báo cáo nhập BVCR · v8 + Gemini AI</title>
+<style>
+:root{--navy:#10243a;--deep:#071d30;--accent:#087d8f;--teal:#0f9b97;--bg:#f3f6f9;--panel:#fff;--ink:#183149;--muted:#65798b;--line:#e3eaf0;--red:#c63b48;--amber:#ad6b08;--green:#147a5a;--blue:#23679e;--ai:#5b42d6;--ai-soft:#f3f0ff;--shadow:0 10px 30px rgba(21,40,59,.045)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}
+.app{max-width:1640px;margin:auto;padding:24px 28px 64px}
+.top{background:linear-gradient(110deg,#0d273f 0%,#102f49 58%,#0c5862 100%);color:white;border-radius:20px;padding:28px 34px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(12,45,67,.13)}
+.top:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff24;border-radius:50%;right:-110px;top:-170px;box-shadow:0 0 0 70px #ffffff06;pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#8cdae1;font-weight:800;text-transform:uppercase}
+.top h1{font-size:28px;line-height:1.2;letter-spacing:-.5px;margin:10px 0 8px;font-weight:780}
+.top p{color:#c5dde6;margin:0;line-height:1.65;max-width:980px}
+.stamp{position:absolute;right:30px;top:30px;border:1px solid #ffffff35;background:#ffffff12;color:#e1f1f5;border-radius:25px;padding:7px 14px;font-size:12px;display:flex;gap:8px;align-items:center}
+.stamp span{width:7px;height:7px;background:#5ce0ae;border-radius:50%}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px}
+.section-head h2{font-size:18px;letter-spacing:-.3px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.upload-zone{border:1.5px dashed #a6c6d0;background:linear-gradient(140deg,#f8fcfe,#f6fbfa);border-radius:14px;min-height:168px;padding:20px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;transition:.2s}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:#ecf9f9}
+.up-icon{width:36px;height:36px;border-radius:10px;background:#e2f1f3;display:grid;place-items:center;color:var(--accent);font-size:20px;margin-bottom:10px}
+.upload-zone h3{font-size:15px;margin:0 0 5px}
+.upload-zone p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px}
+.uploader{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.uploader label{background:#fff;color:#0c7384;border:1px solid #b6d6de;padding:8px 13px;border-radius:9px;font-size:12px;font-weight:750;cursor:pointer}
+.uploader label:hover{background:#e7f5f6}
+.uploader input{display:none}
+.mini-stat{margin-left:auto;font-size:12px;color:#327c7c;font-weight:700}
+.file-chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;min-height:12px}
+.chip{font-size:11px;border:1px solid #bce0e1;color:#166b70;border-radius:20px;padding:3px 8px;background:#effafa;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.controls{display:flex;align-items:center;gap:11px;margin-top:14px;flex-wrap:wrap}
+.primary{border:0;background:#087c8c;color:white;border-radius:10px;font-weight:750;padding:11px 20px;box-shadow:0 5px 15px #087c8c22}
+.primary:hover:not(:disabled){background:#086c7b}
+.ai-btn{border:0;background:linear-gradient(120deg,#4c35c7,#0b7e91);color:#fff;border-radius:10px;font-weight:750;padding:11px 18px;box-shadow:0 5px 16px rgba(76,53,199,.22);display:inline-flex;align-items:center;gap:7px}
+.ai-btn:hover:not(:disabled){filter:brightness(1.07)}
+.ai-btn-sm{border:1px solid #cfc4fb;background:var(--ai-soft);color:#4730b8;border-radius:8px;font-weight:750;padding:7px 12px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.ai-btn-sm:hover:not(:disabled){background:#e7e0ff}
+.secondary{background:white;border:1px solid #d0dce4;border-radius:9px;padding:10px 15px;color:#315066;font-weight:650}
+.secondary:hover:not(:disabled){background:#f1f7f9}
+.controls .aside{margin-left:auto;color:var(--muted);font-size:12px}
+.settings{padding:14px 20px;margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px}
+.settings label{font-size:12px;color:#4a6375;display:flex;align-items:center;gap:8px;font-weight:600}
+.settings input[type=number]{border:1px solid #d5e1e8;border-radius:8px;padding:6px 10px;width:90px;background:white;color:#183149;outline:none}
+.settings input[type=checkbox]{accent-color:#098c91}
+.privacy{margin-left:auto;color:#357a75;font-size:12px;font-weight:600}
+.ai-config{padding:14px 20px;margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;background:linear-gradient(145deg,#ffffff,#faf8ff);border-color:#ddd6f7}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#4a32be;background:var(--ai-soft);border:1px solid #d6cbfc;border-radius:99px;padding:4px 10px}
+.ai-field{display:flex;align-items:center;gap:6px;font-size:12px;color:#435a6c;font-weight:600}
+.ai-input{border:1px solid #d4dceb;border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink);font-size:12px;outline:none;min-width:240px}
+.ai-input:focus{border-color:var(--ai)}
+.ai-select{border:1px solid #d4dceb;border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink);font-size:12px;outline:none}
+.ai-link{font-size:11.5px;color:#4a32be;text-decoration:none;font-weight:650}
+.ai-link:hover{text-decoration:underline}
+.mini-btn{border:1px solid #d4dceb;background:#fff;color:#445d70;border-radius:7px;padding:6px 10px;font-size:11.5px;font-weight:650}
+.mini-btn:hover:not(:disabled){background:#f3f6fa}
+.ai-panel{margin-top:16px;border:1px solid #d7cdf9;background:linear-gradient(180deg,#fcfbff 0%,#ffffff 100%);overflow:hidden}
+.ai-head{padding:16px 20px;border-bottom:1px solid #ece7fb;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f7f4ff}
+.ai-head h2{margin:0;font-size:16px;color:#2c1f70;display:flex;align-items:center;gap:8px}
+.ai-head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ai-custom-bar{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid #f0ecfc;background:#faf8ff;flex-wrap:wrap}
+.ai-custom-bar input{flex:1;min-width:260px;border:1px solid #d9d1f6;border-radius:9px;padding:9px 12px;font-size:12.5px;outline:none;background:#fff}
+.ai-custom-bar input:focus{border-color:var(--ai)}
+.ai-body{padding:18px 22px;line-height:1.68;color:#1d344a;font-size:13.5px}
+.ai-body h1,.ai-body h2,.ai-body h3{color:#152c44;margin:14px 0 8px;line-height:1.3}
+.ai-body h1{font-size:17px}.ai-body h2{font-size:15.5px}.ai-body h3{font-size:14px}
+.ai-body p{margin:8px 0}
+.ai-body ul,.ai-body ol{margin:8px 0;padding-left:22px}
+.ai-body li{margin:4px 0}
+.ai-body code{background:#f1eefc;color:#452fb5;padding:1px 5px;border-radius:4px;font-size:12px}
+.ai-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+.ai-body th,.ai-body td{border:1px solid #e1e8ef;padding:7px 10px;text-align:left}
+.ai-body th{background:#f4f7fb;font-weight:700}
+.ai-loading{display:flex;align-items:center;gap:10px;color:#4a32be;font-weight:650;font-size:13px}
+.spinner{width:16px;height:16px;border:2.5px solid #d5cbfa;border-top-color:#4c35c7;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row-ai-box{margin-top:14px;background:#faf8ff;border:1px solid #dcd3fb;border-radius:12px;padding:14px 16px}
+.row-ai-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row-ai-content{margin-top:12px;padding-top:12px;border-top:1px dashed #dcd3fb;font-size:13px;line-height:1.65}
+.progress{margin-top:12px;color:#3a7180;min-height:17px;font-size:12px;font-weight:600}
+.col-banner{margin-top:10px;background:#f4fafb;border:1px solid #cfe4e8;border-radius:10px;padding:10px 14px;font-size:12px;color:#275263;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.col-tag{background:#fff;border:1px solid #cde2e6;border-radius:6px;padding:2px 8px;font-size:11.5px;color:#124554}
+.col-tag.miss{background:#fff6e5;border-color:#f0cf8c;color:#976014}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpi{padding:15px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--kpi)}
+.kpi .k-label{font-size:11px;font-weight:650;color:var(--muted)}
+.kpi .k-num{font-size:28px;line-height:1.25;font-weight:800;margin:6px 0 2px;color:var(--ink)}
+.kpi .k-sub{font-size:11px;color:#8193a0}
+.kpi[data-kind=good]{--kpi:var(--green)}.kpi[data-kind=warn]{--kpi:#e8a439}.kpi[data-kind=bad]{--kpi:#d85a60}.kpi[data-kind=grey]{--kpi:#a2b1bc}.kpi[data-kind=blue]{--kpi:#3a89b3}
+.section-card{margin-top:18px}
+.result-head{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:18px 20px 10px;flex-wrap:wrap}
+.result-head h2{font-size:18px;margin:0}
+.result-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 20px 16px}
+.search,.select{outline:none;border:1px solid #dce5ec;border-radius:9px;background:#fff;padding:9px 11px;color:var(--ink);font-size:12px}
+.search{min-width:260px;flex:1;max-width:420px}
+.search:focus,.select:focus{border-color:#0b95a0}
+.export-wrap{margin-left:auto;display:flex;gap:8px}
+.table-scroll{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left}
+thead th{background:#f7fafb;font-size:11px;font-weight:750;color:#60788b;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;padding:13px 11px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+tbody td{padding:13px 11px;border-bottom:1px solid #edf1f4;vertical-align:top;font-size:12px}
+tbody tr:hover{background:#fbfdff}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:700}
+.supplier{font-weight:720;font-size:12px;max-width:210px;line-height:1.4}
+.tiny{font-size:11px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+.right{text-align:right}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:750;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.good{color:#167b58;background:#e6f6ef}
+.pill.warn{color:#976014;background:#fff3db}
+.pill.bad{color:#bc3f49;background:#ffe9eb}
+.pill.missing{color:#587083;background:#eaf1f6}
+.pill.pending{color:#286c9c;background:#e8f3fb}
+.linkbtn{border:0;background:#eaf4f6;color:#097a85;font-weight:800;border-radius:7px;padding:7px 11px;white-space:nowrap;font-size:11px}
+.empty{text-align:center;padding:50px 20px!important;color:#8297a5}
+.details{display:none;background:#f8fbfd}
+.details.show{display:table-row}
+.details>td{padding:0!important}
+.detail-body{padding:20px 24px 24px;border-bottom:2px solid #dce8ee}
+.five-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.five-grid>.span-2{grid-column:span 2}
+.five-grid>.span-3{grid-column:span 3}
+.check-card{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:10px}
+.check-card.good{border-top:3px solid var(--green)}
+.check-card.warn{border-top:3px solid #e8a439}
+.check-card.bad{border-top:3px solid var(--red)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-title{font-weight:800;font-size:13px;color:var(--ink)}
+.kv-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px dashed #edf2f6}
+.kv-row:last-child{border-bottom:0}
+.kv-label{color:var(--muted)}
+.kv-val{font-weight:700;text-align:right;word-break:break-word}
+.sub-table{width:100%;border:1px solid #e4ebef;border-radius:9px;overflow:hidden;background:#fff;margin-top:6px}
+.sub-table th{background:#f4f8fa;padding:8px 10px;font-size:10.5px}
+.sub-table td{padding:8px 10px;font-size:11.5px;border-bottom:1px solid #eff3f6}
+.sub-table tr:last-child td{border-bottom:0}
+.meta{padding:12px 20px;color:#758797;border-top:1px solid #e5edf0;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.error-banner{background:#fff0f1;border:1px solid #f5c0c8;color:#a12f40;border-radius:10px;padding:11px 13px;margin-top:10px;font-size:12px}
+.hide{display:none!important}
+.tog{display:flex;align-items:center;gap:6px;cursor:pointer}
+.check-cell{max-width:250px}
+.check-summary{font-weight:650;color:var(--ink);margin-top:4px;line-height:1.4;word-break:break-word}
+@media(max-width:1200px){.upload-grid,.five-grid{grid-template-columns:1fr}.five-grid>.span-2,.five-grid>.span-3{grid-column:span 1}.kpis{grid-template-columns:repeat(3,1fr)}.stamp{position:static;margin-top:12px;width:max-content}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="eyebrow">BỆNH VIỆN CHỢ RẪY · ĐỐI SOÁT HÓA ĐƠN & BÁO CÁO NHẬP</div>
+ <h1>Đối chiếu Hóa đơn XML & Báo cáo Excel (5 Mục Trọng Tâm + Gemini AI)</h1>
+ <p>Đối chiếu 5 hạng mục ở cấp độ hóa đơn (không bắt buộc ghép dòng 1–1): <strong>(1) Tên hàng trong báo cáo Excel</strong> · <strong>(2) Tổng tiền hóa đơn sau VAT</strong> · <strong>(3) Ngày hóa đơn (XML ↔ Excel)</strong> · <strong>(4) Số quyết định (XML) ↔ Cột Số thầu (Excel)</strong> · <strong>(5) Lot / Hạn sử dụng (Date)</strong> <em>(sai sót Lot/Date chỉ tính là Cần kiểm tra, không tính là Sai lệch)</em>.</p>
+ <div class="stamp"><span></span> Đối chiếu cục bộ · Tùy chọn phân tích Gemini AI</div>
+</header>
+
+<div class="section-head">
+ <div><h2>01. Nạp dữ liệu đối chiếu</h2><p>Chọn thư mục chứa hóa đơn XML và file Excel Báo cáo nhập theo nhà cung cấp (.xlsx).</p></div>
+</div>
+
+<div class="upload-grid">
+ <section class="upload-zone" id="folderZone">
+  <div><div class="up-icon">▤</div><h3>Thư mục hóa đơn XML</h3><p>Chọn thư mục chứa các file .xml (hỗ trợ quét cả thư mục con).</p></div>
+  <div class="uploader"><label for="xmlFolder">Chọn thư mục XML</label><input type="file" id="xmlFolder" webkitdirectory directory multiple><span class="mini-stat" id="xmlCount">0 XML</span></div>
+  <div class="file-chips" id="xmlChips"></div>
+ </section>
+ <section class="upload-zone" id="excelZone">
+  <div><div class="up-icon">▦</div><h3>Báo cáo nhập Excel (.xlsx)</h3><p>Đọc cột Tên hàng, Ngày hóa đơn, Số thầu (QĐ), Thành tiền và Số lô/HSD.</p></div>
+  <div class="uploader"><label for="xlsxFiles">Chọn file Excel</label><input type="file" id="xlsxFiles" accept=".xlsx" multiple><span class="mini-stat" id="excelCount">0 Excel</span></div>
+  <div class="file-chips" id="excelChips"></div>
+ </section>
+ <section class="upload-zone" id="allZone">
+  <div><div class="up-icon">⇪</div><h3>Nạp chung một thư mục</h3><p>Chọn một thư mục chứa cả XML và Excel, hệ thống tự phân loại.</p></div>
+  <div class="uploader"><label for="allFolder">Chọn thư mục tổng hợp</label><input type="file" id="allFolder" webkitdirectory directory multiple><span class="mini-stat" id="allCount">0 file</span></div>
+  <div class="file-chips" id="allChips"></div>
+ </section>
+</div>
+
+<div class="controls">
+ <button class="primary" id="analyzeBtn">↗ Đối chiếu ngay</button>
+ <button class="ai-btn" id="aiAnalyzeBtn" disabled>✦ Phân tích AI tổng thể</button>
+ <button class="secondary" id="clearBtn">Xóa dữ liệu</button>
+ <span class="aside">Tự động nhận diện Ngày hóa đơn, cột Số thầu (↔ Số QĐ XML), Lot viết gộp (;) & dòng Đổi Lot-Date</span>
+</div>
+
+<div class="panel settings">
+ <label>Dung sai làm tròn Tổng tiền (VNĐ) <input id="moneyTol" type="number" value="5" min="0" step="1"></label>
+ <label class="tog"><input id="strictLotExp" type="checkbox" checked> Kiểm tra cả Hạn dùng (Date) cùng với Lot (lệch chỉ báo Cần kiểm tra)</label>
+ <label class="tog"><input id="autoAnalyze" type="checkbox" checked> Tự động chạy khi chọn đủ file</label>
+ <span class="privacy">◉ Đối chiếu chạy cục bộ · Chỉ gửi tóm tắt sang Gemini khi bấm nút AI</span>
+</div>
+
+<div class="panel ai-config" id="aiConfigPanel">
+ <span class="ai-badge">✦ Gemini API</span>
+ <label class="ai-field">API Key:
+  <input id="geminiKey" class="ai-input" type="password" placeholder="Dán Gemini API Key (AIza...)" autocomplete="off">
+ </label>
+ <button type="button" class="mini-btn" id="toggleKeyBtn">Hiện</button>
+ <label class="ai-field">Model:
+  <select id="geminiModel" class="ai-select">
+   <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite (Khuyên dùng)</option>
+   <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+  </select>
+ </label>
+ <button type="button" class="mini-btn" id="refreshModelsBtn" title="Tải danh sách model khả dụng từ API Key của bạn">↻ Tải DS model</button>
+ <label class="tog tiny" style="margin-top:0"><input id="rememberKey" type="checkbox"> Lưu Key trên máy này</label>
+ <button type="button" class="mini-btn" id="clearKeyBtn">Xóa Key</button>
+ <a class="ai-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Lấy API Key ↗</a>
+</div>
+
+<div id="progress" class="progress">Chưa nạp dữ liệu. Hãy chọn thư mục XML và file báo cáo Excel.</div>
+<div id="colBanner" class="col-banner hide"></div>
+<div id="errorBox" class="error-banner hide"></div>
+
+<section id="aiPanel" class="panel ai-panel hide">
+ <div class="ai-head">
+  <h2><span>✦</span> Báo cáo phân tích AI (Gemini)</h2>
+  <div class="ai-head-actions">
+   <span class="tiny" id="aiStatus" style="margin-top:0"></span>
+   <button type="button" class="mini-btn" id="aiCopyBtn">Sao chép</button>
+   <button type="button" class="mini-btn" id="aiCloseBtn">Đóng</button>
+  </div>
+ </div>
+ <div class="ai-custom-bar">
+  <input id="aiPromptInput" type="text" placeholder="Hỏi thêm AI trên dữ liệu hiện tại (VD: Soạn email phản hồi các nhà cung cấp lệch Số QĐ, hoặc liệt kê lỗi tiền trên 1.000đ)...">
+  <button type="button" class="ai-btn-sm" id="aiRunCustomBtn">✦ Hỏi AI theo yêu cầu</button>
+ </div>
+ <div id="aiOutput" class="ai-body"></div>
+</section>
+
+<section class="kpis">
+ <div class="kpi" data-kind="blue"><div class="k-label">Hóa đơn XML</div><div class="k-num" id="kXml">0</div><div class="k-sub">Đã đọc thành công</div></div>
+ <div class="kpi" data-kind="good"><div class="k-label">Khớp cả 5 mục</div><div class="k-num" id="kGood">0</div><div class="k-sub">Tên · Tiền · Ngày · Số thầu · Lot</div></div>
+ <div class="kpi" data-kind="warn"><div class="k-label">Cần kiểm tra</div><div class="k-num" id="kWarn">0</div><div class="k-sub">Khác biệt Lot/Date hoặc thiếu TT</div></div>
+ <div class="kpi" data-kind="bad"><div class="k-label">Sai lệch</div><div class="k-num" id="kBad">0</div><div class="k-sub">Lệch Tiền, Tên, Ngày HĐ hoặc Số thầu</div></div>
+ <div class="kpi" data-kind="grey"><div class="k-label">Chưa có XML</div><div class="k-num" id="kMissing">0</div><div class="k-sub">Có trong Excel báo cáo</div></div>
+ <div class="kpi" data-kind="blue"><div class="k-label">XML chưa nhập</div><div class="k-num" id="kPending">0</div><div class="k-sub">Chưa thấy trong Excel</div></div>
+</section>
+
+<section class="panel section-card">
+ <div class="result-head">
+  <div><h2>02. Bảng kết quả đối chiếu 5 mục</h2><p id="summaryText">Kết quả hiển thị trực tiếp 5 mục kiểm tra trên từng hóa đơn.</p></div>
+  <div class="tiny" id="reportDate"></div>
+ </div>
+ <div class="filter-bar">
+  <input id="searchInput" class="search" type="search" placeholder="Tìm số HĐ, nhà cung cấp, tên hàng, số phiếu, số thầu/QĐ, ngày HĐ, số lô…">
+  <select id="statusFilter" class="select">
+   <option value="all">Tất cả trạng thái</option>
+   <option value="bad">Sai lệch</option>
+   <option value="warn">Cần kiểm tra</option>
+   <option value="good">Khớp hoàn toàn</option>
+   <option value="missing">Chưa có XML</option>
+   <option value="pending">XML chưa thấy nhập</option>
+  </select>
+  <label class="tog tiny"><input id="onlyProblems" type="checkbox"> Chỉ hiện hóa đơn cần xử lý</label>
+  <div class="export-wrap">
+   <button class="secondary" id="csvSummary" disabled>↓ Xuất CSV kết quả</button>
+  </div>
+ </div>
+ <div class="table-scroll">
+  <table>
+   <thead>
+    <tr>
+     <th style="min-width:130px">Số HĐ / Phiếu nhập</th>
+     <th style="min-width:175px">Nhà cung cấp</th>
+     <th style="min-width:210px">1. Tên trong báo cáo Excel</th>
+     <th class="right" style="min-width:165px">2. Tổng tiền (Sau VAT)</th>
+     <th style="min-width:150px">3. Ngày hóa đơn</th>
+     <th style="min-width:175px">4. Số QĐ / Số thầu</th>
+     <th style="min-width:205px">5. Lot / Date (Hạn dùng)</th>
+     <th>Kết luận</th>
+     <th>Chi tiết</th>
+    </tr>
+   </thead>
+   <tbody id="resultsBody">
+    <tr><td colspan="9" class="empty">Chưa có dữ liệu đối chiếu.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="meta">
+  <span id="showCount">0 bản ghi</span>
+  <span>Ghép hóa đơn theo MST nhà cung cấp + Số hóa đơn · Mọi sai sót về Lot/Date chỉ đánh dấu "Cần kiểm tra"</span>
+ </div>
+</section>
+</div>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const state={xmlFiles:[],excelFiles:[],reports:[],invoices:[],results:[],error:[],ran:false,range:[],detectedCols:[],lastAiText:''};
+const maxFile=50*1024*1024;
+const LS_KEY='bvcr_gemini_api_key';
+const LS_MODEL='bvcr_gemini_model';
+const DEFAULT_MODEL='gemini-3.5-flash-lite';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+const num=x=>{
+ if(typeof x==='number')return Number.isFinite(x)?x:NaN;
+ let s=String(x??'').trim().replace(/\s/g,'');if(!s)return NaN;
+ if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+ else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ else if(s.includes(','))s=s.replace(',','.');
+ return Number(s);
+};
+const money=x=>Number.isFinite(num(x))?num(x).toLocaleString('vi-VN',{maximumFractionDigits:2})+' ₫':'—';
+const fnum=x=>Number.isFinite(num(x))?num(x).toLocaleString('vi-VN',{maximumFractionDigits:3}):'—';
+const fmt=x=>x===undefined||x===null||String(x).trim()===''?'—':String(x);
+
+const normTax=s=>{
+ let d=String(s??'').replace(/[^0-9]/g,'');
+ if(d.length===9)d='0'+d;
+ if(d.length>10&&d.startsWith('0'))return d.slice(0,10);
+ return d;
+};
+
+const normInv=s=>{
+ let x=String(s??'').trim();
+ const m=x.match(/(?:HĐ|HD|HÓA\s*ĐƠN|HOA\s*DON)\s*[:.#_-]?\s*0*(\d+)\b/i);
+ if(m)return m[1];
+ x=x.replace(/\s/g,'').toUpperCase();
+ return /^\d+$/.test(x)?x.replace(/^0+(?=\d)/,''):x;
+};
+
+const extractNoteInvDate=s=>{
+ const str=String(s??'');
+ const m=str.match(/(?:HĐ|HD|HÓA\s*ĐƠN|HOA\s*DON)[^()]*\(\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})\s*\)/i);
+ return m?dateText(m[1]):'';
+};
+
+const matchKey=(tax,no)=>normTax(tax)+'|'+normInv(no);
+const nf=s=>String(s??'').trim().toUpperCase().replace(/Đ/g,'D').replace(/^0+(?=[A-Z0-9])/,'').replace(/[\s._/-]+/g,'');
+const nfRaw=s=>String(s??'').trim().toUpperCase().replace(/Đ/g,'D').replace(/[\s._/-]+/g,'');
+
+function dateExcel(x){
+ if(x==null||x==='')return '';
+ if(typeof x==='number'&&x>12000&&x<100000){
+  const d=new Date(Date.UTC(1899,11,30)+Math.floor(x+1e-6)*86400000);
+  return d.toISOString().slice(0,10);
+ }
+ if(typeof x==='string'&&/^\d{5}(\.\d+)?$/.test(x.trim())){
+  const n=Number(x.trim());
+  if(n>12000&&n<100000){
+   const d=new Date(Date.UTC(1899,11,30)+Math.floor(n+1e-6)*86400000);
+   return d.toISOString().slice(0,10);
+  }
+ }
+ return dateText(x);
+}
+
+function dateText(v){
+ const s=String(v??'').trim();if(!s)return '';
+ let m=s.match(/^(\d{4})[/.-](\d\d?)[/.-](\d\d?)(?:[T\s]|$)/);
+ if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ m=s.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})(?:\s|$)/);
+ if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ m=s.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{2})(?:\s|$)/);
+ if(m){
+  const yy=Number(m[3]);
+  const yyyy=yy>=70?1900+yy:2000+yy;
+  return `${yyyy}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ }
+ m=s.match(/ng[àa]y\s*(\d{1,2})\s*th[áa]ng\s*(\d{1,2})\s*n[ăa]m\s*(\d{4})/i);
+ if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+ m=s.match(/^(20\d{2})(\d{2})(\d{2})$/);
+ if(m)return `${m[1]}-${m[2]}-${m[3]}`;
+ m=s.match(/^(\d\d?)[/.-](\d{4})$/);
+ if(m)return `${m[2]}-${m[1].padStart(2,'0')}`;
+ return s;
+}
+
+function printDate(s){
+ const d=dateText(s);
+ if(/^\d{4}-\d{2}-\d{2}$/.test(d))return `${d.slice(8)}/${d.slice(5,7)}/${d.slice(0,4)}`;
+ if(/^\d{4}-\d{2}$/.test(d))return `${d.slice(5,7)}/${d.slice(0,4)}`;
+ return fmt(s);
+}
+
+function dayDiff(d1,d2){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d1)||!/^\d{4}-\d{2}-\d{2}$/.test(d2))return NaN;
+ const t1=Date.UTC(Number(d1.slice(0,4)),Number(d1.slice(5,7))-1,Number(d1.slice(8,10)));
+ const t2=Date.UTC(Number(d2.slice(0,4)),Number(d2.slice(5,7))-1,Number(d2.slice(8,10)));
+ return Math.round((t1-t2)/86400000);
+}
+
+const localChildren=(node,name)=>node?Array.from(node.children||[]).filter(x=>x.localName===name||x.nodeName===name):[];
+const child=(node,name)=>localChildren(node,name)[0]||null;
+const t=(node,name)=>child(node,name)?.textContent?.trim()||'';
+const descendants=(node,name)=>node?Array.from(node.getElementsByTagName('*')).filter(e=>e.localName===name||e.nodeName===name):[];
+const parseDoc=str=>{
+ const d=new DOMParser().parseFromString(str,'application/xml');
+ if(d.getElementsByTagName('parsererror').length)throw new Error('XML không đúng định dạng');
+ return d;
+};
+
+function extractLotsFromText(text){
+ const s=String(text||'');
+ const results=[];
+ const regex=/(?:\bLOT(?:\s*NO\.?|\s*NUMBER)?|\bS[ỐO]\s*L[ÔO](?:\s*SX)?|\bL[ÔO]\s*SX|\bBATCH(?:\s*NO\.?)?|\bS\/N|\bSERIAL)\s*[:：#=-]?\s*([A-Z0-9][A-Z0-9._\/-]{0,30}(?:\s*[;,]\s*[A-Z0-9][A-Z0-9._\/-]{0,30})*)/gi;
+ let m;
+ while((m=regex.exec(s))!==null){
+  const rawChunk=m[1].replace(/[.,;:]$/,'');
+  rawChunk.split(/[;,]/).map(x=>x.trim()).filter(Boolean).forEach(code=>{
+   if(!/^(NO|NUMBER|SX|DATE|HSD|EXP)$/i.test(code))results.push(code);
+  });
+ }
+ return results;
+}
+
+function extractExpiriesFromText(text){
+ const s=String(text||'');
+ const out=[];
+ if(/(?:HSD|hạn\s*(?:sử\s*dụng|dùng))\s*[:：]?\s*(?:vô\s*thời\s*hạn|không\s*có\s*hạn)/i.test(s))out.push('VÔ THỜI HẠN');
+ const regex=/(?:\bHSD|hạn\s*(?:sử\s*dụng|dùng)|\bEXP(?:IRY)?(?:\s*DATE)?|\bDATE)\s*[:：#=-]?\s*((?:\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})|(?:\d{4}[\/.-]\d{1,2}[\/.-]\d{1,2})|(?:\d{1,2}[\/.-]\d{4}))/gi;
+ let m;
+ while((m=regex.exec(s))!==null){
+  const d=dateText(m[1]);
+  if(d)out.push(d);
+ }
+ return out;
+}
+
+function extractDecisionsFromText(text){
+ const s=String(text||'');
+ const out=[];
+ const pushUnique=val=>{
+  const clean=String(val||'').replace(/^[.,;:\s-]+|[.,;:\s-]+$/g,'').trim();
+  if(!clean||!/\d/.test(clean))return;
+  if(/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}$/.test(clean))return;
+  if(/^(SO|SỐ|NGAY|NGÀY|TRUNG|TRÚNG|THAU|THẦU|HOP|HỢP|DONG|ĐỒNG|HD|HĐ|GOI|GÓI)$/i.test(clean))return;
+  if(!out.some(x=>nf(x)===nf(clean)))out.push(clean);
+ };
+ const stdRegex=/\b(\d{1,6}(?:\s*\/\s*\d{2,4})?\s*\/\s*Q[ĐD]\s*[-–—]?\s*[A-Z0-9._-]+(?:\/\d{2,4})?)\b/gi;
+ let m;
+ while((m=stdRegex.exec(s))!==null){
+  pushUnique(m[1].replace(/\s+/g,''));
+ }
+ const kwRegex=/(?:\bQUYẾT\s*ĐỊNH(?:\s+(?:PHÊ\s*DUYỆT|TRÚNG\s*THẦU|MUA\s*SẮM|KQLCNT|KẾT\s*QUẢ(?:\s+LỰA\s*CHỌN\s+NHÀ\s*THẦU)?)){0,3}|\bQUYET\s*DINH(?:\s+(?:PHE\s*DUYET|TRUNG\s*THAU|MUA\s*SAM|KQLCNT)){0,3}|\bQ[ĐD]\s*(?:TRÚNG\s*THẦU|TRUNG\s*THAU|PHÊ\s*DUYỆT|PHE\s*DUYET|THẦU|THAU|MUA\s*SẮM)?|\bSỐ\s*Q[ĐD]|\bSO\s*Q[ĐD]|\bQ[ĐD]\s*SỐ|\bQ[ĐD]\s*SO|\bTHEO\s*Q[ĐD]|\bQ[ĐD]TT|\bSỐ\s*THẦU|\bSO\s*THAU)\s*(?:SỐ|SO)?\s*[:：.#=-]?\s*([0-9A-Z][0-9A-Z._\/-]{0,35})/gi;
+ while((m=kwRegex.exec(s))!==null){
+  pushUnique(m[1]);
+ }
+ return out;
+}
+
+function parseDecisionMeta(s){
+ const raw=String(s??'').trim();
+ if(!raw)return {raw:'',core:'',norm:'',numOnly:'',year:'',agency:''};
+ const extracted=extractDecisionsFromText(raw);
+ let str=extracted.length?extracted[0]:raw;
+ str=str.split(/\b(?:ngày|ngay)\b/i)[0].replace(/\([^)]*\)\s*$/,'').trim();
+ str=str.replace(/^(?:căn\s*cứ\s*|theo\s*)?(?:số\s*thầu|so\s*thau|mã\s*thầu|ma\s*thau|gói\s*thầu|goi\s*thau|quyết\s*định|quyet\s*dinh|qđ\s*trúng\s*thầu|qd\s*trung\s*thau|số\s*qđ|so\s*qd|qđ\s*số|qd\s*so|qđtt|qđ|qd)\s*(?:số|so)?\s*[:：.#=-]?\s*/i,'').trim();
+ str=str.replace(/[.,;:\s-]+$/,'').trim();
+ const norm=nf(str);
+ const numMatch=str.match(/^0*(\d{1,7})(?:[^0-9]|$)/);
+ const yearMatch=str.match(/(?:^|[^0-9])(20\d{2})(?:[^0-9]|$)/);
+ const agencyMatch=str.match(/Q[ĐD]\s*[-–—]?\s*([A-Z0-9._-]+)/i);
+ return {
+  raw,core:str||raw,norm,
+  numOnly:numMatch?numMatch[1]:'',
+  year:yearMatch?yearMatch[1]:'',
+  agency:agencyMatch?nfRaw(agencyMatch[1].replace(/\/\d{2,4}$/,'')):''
+ };
+}
+
+function extractInv(xml,name){
+ const d=parseDoc(xml),h=descendants(d,'HDon')[0]||d.documentElement;
+ const node=child(h,'DLHDon')||descendants(h,'DLHDon')[0]||h;
+ const head=child(node,'TTChung')||descendants(node,'TTChung')[0];
+ const nd=child(node,'NDHDon')||descendants(node,'NDHDon')[0];
+ if(!head||!nd)throw new Error('Không thấy cấu trúc DLHDon/NDHDon');
+ const seller=child(nd,'NBan'),sum=child(nd,'TToan'),list=child(nd,'DSHHDVu');
+ const no=t(head,'SHDon'),tax=t(seller,'MST');
+ if(!no||!tax)throw new Error('Thiếu số hóa đơn hoặc MST người bán');
+
+ const rawLines=localChildren(list,'HHDVu');
+ const allTexts=[];
+ const lotDateEntries=[];
+ const xmlProductNames=[];
+ const xmlDecisions=[];
+ const pushDecRaw=val=>{
+  const clean=String(val||'').trim();
+  if(!clean)return;
+  const extracted=extractDecisionsFromText(clean);
+  if(extracted.length){
+   extracted.forEach(x=>{if(!xmlDecisions.some(e=>nf(e)===nf(x)))xmlDecisions.push(x);});
+  }else if(/\d/.test(clean)&&!/^\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}$/.test(clean)){
+   if(!xmlDecisions.some(e=>nf(e)===nf(clean)))xmlDecisions.push(clean);
+  }
+ };
+ const addDec=val=>{
+  if(!val)return;
+  extractDecisionsFromText(val).forEach(x=>{
+   if(!xmlDecisions.some(e=>nf(e)===nf(x)))xmlDecisions.push(x);
+  });
+ };
+
+ const decFieldLabels=['quyet dinh','so quyet dinh','so qd','qd trung thau','quyet dinh trung thau','qd thau','so thau','ma thau','decision','soqd','quyetdinh','ma qd','qdtt'];
+
+ for(const it of descendants(node,'TTin')){
+  const k=nm(t(it,'TTruong')),v=t(it,'DLieu');
+  if(v){
+   allTexts.push(`${k}: ${v}`);
+   if(decFieldLabels.some(lb=>k===lb||k.includes(lb)))pushDecRaw(v);
+   else addDec(v);
+  }
+ }
+
+ for(const el of Array.from(node.getElementsByTagName('*'))){
+  if(el.children.length===0){
+   const tag=nm(el.localName||el.nodeName);
+   const val=(el.textContent||'').trim();
+   if(!val)continue;
+   if(tag.includes('quyet dinh')||tag==='soqd'||tag==='qd'||tag.includes('thau')||tag.includes('hop dong')||tag.includes('ghi chu')||tag==='gchu'||tag==='diengiai'||tag==='noidung'||tag==='note'||tag==='remark'||tag==='decision'||tag==='tender'){
+    allTexts.push(`${tag}: ${val}`);
+    if(tag.includes('quyet dinh')||tag==='soqd'||tag==='qd'||tag.includes('sothau')||tag==='decision'||tag==='tender')pushDecRaw(val);
+    else addDec(val);
+   }
+  }
+ }
+
+ rawLines.forEach((e,i)=>{
+  const tchat=t(e,'TChat');
+  const original=t(e,'THHDVu');
+  if(original){allTexts.push(original);addDec(original);}
+  const extra=child(e,'TTKhac'),extras={};
+  for(const it of localChildren(extra,'TTin')){
+   const k=nm(t(it,'TTruong')),v=t(it,'DLieu');
+   if(v){extras[k]=v;allTexts.push(`${k}: ${v}`);addDec(v);}
+  }
+  const getExtra=labels=>{
+   for(const [k,v] of Object.entries(extras))if(labels.some(lb=>k===lb||k.includes(lb)))return v;
+   return '';
+  };
+  const extraLot=getExtra(['lotno','lot no','lot number','so lo','solo','batch','serial','ma lo']);
+  const extraExp=getExtra(['expirydate','expiry date','expiration','exp date','han dung','handung','hsd','han su dung']);
+  const extraDec=getExtra(decFieldLabels);
+  if(extraDec)pushDecRaw(extraDec);
+
+  const lots=[];
+  if(extraLot)extraLot.split(/[;,]/).map(x=>x.trim()).filter(Boolean).forEach(x=>lots.push(x));
+  extractLotsFromText(original).forEach(x=>{if(!lots.includes(x))lots.push(x)});
+
+  const exps=[];
+  if(extraExp){const de=dateText(extraExp);if(de)exps.push(de);}
+  extractExpiriesFromText(original).forEach(x=>{if(!exps.includes(x))exps.push(x)});
+
+  const title=original.split(/\r?\n/)[0]?.trim()||'';
+  const isNoteLine=tchat!=='1'||(num(t(e,'SLuong'))===0&&num(t(e,'ThTien'))===0);
+  const isLotPrefix=/^\s*(?:LOT|SỐ\s*L[ÔO]|LÔ\s*SX|HSD|EXP|GHI\s*CHÚ|THEO\s*HĐ|THEO\s*QĐ|QUYẾT\s*ĐỊNH|HỢP\s*ĐỒNG|CĂN\s*CỨ)/i.test(title);
+  if(title&&!isLotPrefix){
+   const cleanName=title.split(/(?:\bLOT\b|\bSỐ\s*LÔ\b|\bHSD\b|\bEXP\b)/i)[0].replace(/[;,-]+\s*$/,'').trim();
+   if(cleanName)xmlProductNames.push({name:cleanName,full:original,isNote:isNoteLine,idx:i+1});
+  }
+  if(lots.length||exps.length){
+   if(lots.length){
+    lots.forEach((lt,idx)=>lotDateEntries.push({lot:lt,exp:exps[idx]||exps[0]||'',lineIdx:i+1,raw:original}));
+   }else{
+    exps.forEach(ex=>lotDateEntries.push({lot:'',exp:ex,lineIdx:i+1,raw:original}));
+   }
+  }
+ });
+
+ let gross=num(t(sum,'TgTTTBSo'));
+ const net=num(t(sum,'TgTCThue')),taxAmount=num(t(sum,'TgTThue'));
+ if(!Number.isFinite(gross)&&Number.isFinite(net))gross=net+(Number.isFinite(taxAmount)?taxAmount:0);
+
+ const rawXmlDate=t(head,'NLap')||t(head,'TDLap')||t(head,'NgayLap')||descendants(node,'NLap')[0]?.textContent?.trim()||t(head,'NKy')||descendants(d,'SigningTime')[0]?.textContent?.trim()||'';
+ const invDate=dateText(rawXmlDate);
+
+ return {
+  file:name,no,serial:t(head,'KHHDon'),date:invDate,
+  seller:t(seller,'Ten'),tax,key:matchKey(tax,no),
+  gross,net,taxAmount,
+  xmlProductNames,lotDateEntries,xmlDecisions,
+  corpus:allTexts.join('\n')
+ };
+}
+
+function decodeBytes(buf){
+ const b=new Uint8Array(buf);
+ if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder('utf-16le').decode(b.subarray(2));
+ if(b[0]===0xFE&&b[1]===0xFF)return new TextDecoder('utf-16be').decode(b.subarray(2));
+ return new TextDecoder('utf-8').decode(b);
+}
+
+async function unzipXlsx(buffer){
+ const dv=new DataView(buffer),uint=new Uint8Array(buffer);
+ let eocd=-1;
+ for(let i=dv.byteLength-22;i>=Math.max(0,dv.byteLength-65557);i--){
+  if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+ }
+ if(eocd<0)throw new Error('File không đúng cấu trúc XLSX');
+ const count=dv.getUint16(eocd+10,true);let at=dv.getUint32(eocd+16,true);
+ const zip={},td=new TextDecoder('utf-8');
+ for(let i=0;i<count;i++){
+  if(dv.getUint32(at,true)!==0x02014b50)throw new Error('Cấu trúc ZIP lỗi');
+  const method=dv.getUint16(at+10,true),comp=dv.getUint32(at+20,true),nlen=dv.getUint16(at+28,true),elen=dv.getUint16(at+30,true),clen=dv.getUint16(at+32,true),local=dv.getUint32(at+42,true);
+  const path=td.decode(uint.subarray(at+46,at+46+nlen));
+  at+=46+nlen+elen+clen;
+  if(!/^(xl\/(sharedStrings|workbook|styles)\.xml|xl\/worksheets\/sheet\d+\.xml)$/i.test(path))continue;
+  const start=local+30+dv.getUint16(local+26,true)+dv.getUint16(local+28,true);
+  const sub=uint.subarray(start,start+comp);
+  let bytes;
+  if(method===0)bytes=sub;
+  else if(method===8){
+   const st=new Blob([sub]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+   bytes=new Uint8Array(await new Response(st).arrayBuffer());
+  }else throw new Error('Kiểu nén XLSX không hỗ trợ');
+  zip[path.toLowerCase()]=td.decode(bytes);
+ }
+ return zip;
+}
+
+function excelCol(s){let n=0;for(const c of s.toUpperCase()){if(c<'A'||c>'Z')break;n=n*26+c.charCodeAt(0)-64;}return n-1;}
+function parseSheet(xml,shared){
+ const d=parseDoc(xml),rows=[];
+ for(const r of descendants(d,'row')){
+  const cells={};
+  for(const c of localChildren(r,'c')){
+   const ref=c.getAttribute('r')||'',letter=ref.match(/^[A-Z]+/i)?.[0];
+   if(!letter)continue;
+   const col=excelCol(letter),typ=c.getAttribute('t')||'',v=t(c,'v');
+   let val='';
+   if(typ==='s')val=shared[Number(v)]??'';
+   else if(typ==='inlineStr')val=child(c,'is')?.textContent||'';
+   else if(typ==='str'||typ==='e')val=v;
+   else if(v!=='')val=Number.isFinite(Number(v))?Number(v):v;
+   cells[col]=val;
+  }
+  rows.push({row:Number(r.getAttribute('r')||rows.length+1),cells});
+ }
+ return rows;
+}
+
+function headerFind(rows){
+ for(let j=0;j<Math.min(rows.length,80);j++){
+  const cc=rows[j].cells,col={},rawHeader={};
+  for(const [k,v] of Object.entries(cc)){
+   const n=nm(v);
+   if(n){col[n]=Number(k);rawHeader[Number(k)]=String(v).trim();}
+  }
+  if(j>0){
+   const prev=rows[j-1].cells;
+   const prevKeys=Object.keys(prev).filter(k=>String(prev[k]??'').trim()!=='');
+   if(prevKeys.length>=3){
+    for(const k of prevKeys){
+     const colIdx=Number(k);
+     const txt=String(prev[k]??'').trim();
+     if(rawHeader[colIdx]==null&&txt.length>0&&txt.length<=45&&!txt.includes(':')){
+      const n=nm(txt);
+      if(n&&col[n]==null){col[n]=colIdx;rawHeader[colIdx]=txt;}
+     }
+    }
+   }
+  }
+  const no=col['so hoa don']??col['so h don']??col['so hd'];
+  const name=col['ten duoc ten hoat chat']??col['ten trung thau']??col['ten hang']??col['ten vat tu'];
+  const qty=col['so luong'];
+  if(no!=null&&name!=null&&qty!=null)return {index:j,columns:col,rawHeader};
+ }
+ return null;
+}
+
+const findCol=(cols,names,pattern)=>{
+ for(const n of names){
+  const k=cols[nm(n)];
+  if(k!==undefined)return k;
+ }
+ if(pattern){
+  for(const [k,colIdx] of Object.entries(cols)){
+   if(pattern.test(k))return colIdx;
+  }
+ }
+ return undefined;
+};
+
+const pick=(row,cols,...names)=>{
+ for(const n of names){
+  const k=cols[nm(n)];
+  if(k!==undefined){
+   const val=row.cells[k];
+   if(val!==undefined&&val!==null&&String(val).trim()!=='')return val;
+  }
+ }
+ return '';
+};
+
+const pickByPattern=(row,cols,regex)=>{
+ for(const [k,colIdx] of Object.entries(cols)){
+  if(regex.test(k)){
+   const val=row.cells[colIdx];
+   if(val!==undefined&&val!==null&&String(val).trim()!=='')return val;
+  }
+ }
+ return '';
+};
+
+function parseReportRows(rows,sheet,file){
+ const head=headerFind(rows);if(!head)return null;
+ const cols=head.columns,rawHeader=head.rawHeader,report=[];
+
+ const invDateNames=['Ngày hóa đơn','Ngày hoá đơn','Ngày HĐ','Ngày H.Đơn','Ngày HĐơn','Ngày lập hóa đơn','Ngày lập hoá đơn','Ngày lập HĐ','Ngày xuất hóa đơn','Ngày xuất hoá đơn','Ngày xuất HĐ','Ngày lập'];
+ const invDateRegex=/\bngay\s*(?:lap\s*|xuat\s*)?(?:hoa\s*don|h\s*don|hdon|hd)\b/;
+ const invDateColIdx=findCol(cols,invDateNames,invDateRegex);
+
+ const decisionNames=['Số thầu','Số QĐ thầu','Số gói thầu','Quyết định','Số quyết định','Quyết định trúng thầu','Số QĐ','QĐ trúng thầu','Số quyết định trúng thầu','Quyết định thầu','QĐ','Mã quyết định','Mã thầu'];
+ const decisionRegex=/\b(?:so\s*thau|so\s*goi\s*thau|ma\s*thau|quyet\s*dinh|so\s*qd|qd\s*trung\s*thau|qd\s*thau|qd)\b/;
+ const decisionColIdx=findCol(cols,decisionNames,decisionRegex);
+ const hasDecisionCol=decisionColIdx!==undefined;
+
+ const detectedInfo={
+  file,sheet,
+  invCol:rawHeader[findCol(cols,['Số hóa đơn','Số hoá đơn','Số HĐ','Số H.Đơn'])]||'',
+  invDateCol:invDateColIdx!==undefined?rawHeader[invDateColIdx]:'',
+  decisionCol:decisionColIdx!==undefined?rawHeader[decisionColIdx]:'',
+  totalCol:rawHeader[findCol(cols,['Thành tiền'])]||'',
+  lotCol:rawHeader[findCol(cols,['Số lô'])]||''
+ };
+
+ let start='';
+ for(const row of rows.slice(0,head.index)){
+  const v=String(row.cells[0]||'');
+  if(/\d\d:\d\d:\d\d\s+\d\d?\/\d\d?\/\d{4}/.test(v))start=v;
+ }
+ for(const row of rows.slice(head.index+1)){
+  const firstCell=String(row.cells[0]||'');
+  if(firstCell.includes('[[hideRow]]'))continue;
+  const inv=String(pick(row,cols,'Số hóa đơn','Số hoá đơn','Số HĐ','Số H.Đơn')).trim();
+  const tax=String(pick(row,cols,'Mã số thuế','MST')).trim();
+  const phieu=String(pick(row,cols,'Số phiếu','Phiếu nhập')).trim();
+  const nameDuoc=String(pick(row,cols,'Tên dược - Tên hoạt chất')).trim();
+  const nameThau=String(pick(row,cols,'Tên trúng thầu')).trim();
+  const name=nameDuoc||nameThau||String(pick(row,cols,'Tên hàng','Tên vật tư')).trim();
+  if(!inv||!name||!phieu)continue;
+  const qty=num(pick(row,cols,'Số lượng'));
+  if(!Number.isFinite(qty))continue;
+  const total=num(pick(row,cols,'Thành tiền'));
+
+  let rawInvDate=invDateColIdx!==undefined?dateExcel(row.cells[invDateColIdx]):'';
+  if(!rawInvDate){
+   rawInvDate=dateExcel(pick(row,cols,...invDateNames)||pickByPattern(row,cols,invDateRegex));
+  }
+  const noteInvDate=extractNoteInvDate(inv);
+
+  let decision=decisionColIdx!==undefined?String(row.cells[decisionColIdx]??'').trim():'';
+  if(!decision){
+   decision=String(pick(row,cols,...decisionNames)||pickByPattern(row,cols,decisionRegex)||'').trim();
+  }
+
+  report.push({
+   file,sheet,row:row.row,
+   key:matchKey(tax,inv),
+   no:inv,normNo:normInv(inv),tax:normTax(tax),
+   name,nameDuoc,nameThau,
+   supplier:String(pick(row,cols,'Tên nhà cung cấp')||'').trim(),
+   phieu,quantity:qty,total,
+   lot:String(pick(row,cols,'Số lô')||'').trim(),
+   exp:dateExcel(pick(row,cols,'Hạn sử dụng','HSD')),
+   invoiceDate:rawInvDate||noteInvDate,
+   rawInvDate,noteInvDate,
+   receiptDate:dateExcel(pick(row,cols,'Ngày nhập')),
+   decision,
+   decisionColName:detectedInfo.decisionCol||'Số thầu',
+   hasDecisionCol,
+   hasInvDateCol:invDateColIdx!==undefined
+  });
+ }
+ return {data:report,dateLabel:start,sheet,file,detectedInfo};
+}
+
+async function readXlsx(file){
+ if(file.size>maxFile)throw new Error('File Excel vượt 50MB: '+file.name);
+ const zip=await unzipXlsx(await file.arrayBuffer()),shared=[];
+ if(zip['xl/sharedstrings.xml']){
+  const d=parseDoc(zip['xl/sharedstrings.xml']);
+  for(const si of descendants(d,'si'))shared.push(si.textContent||'');
+ }
+ const paths=Object.keys(zip).filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/i.test(x)).sort();
+ const parsed=[];
+ for(const p of paths){
+  const rows=parseSheet(zip[p],shared);
+  const res=parseReportRows(rows,p.match(/sheet(\d+)\.xml/i)[1],file.name);
+  if(res)parsed.push(res);
+ }
+ if(!parsed.length)throw new Error('Không tìm thấy bảng dữ liệu hợp lệ trong '+file.name);
+ return parsed;
+}
+
+function similarity(a,b){
+ const aa=nm(a),bb=nm(b);
+ if(!aa||!bb)return 0;
+ if(aa===bb)return 1;
+ if(aa.includes(bb)||bb.includes(aa))return 0.92;
+ const as=new Set(aa.split(' ').filter(x=>x.length>1)),bs=new Set(bb.split(' ').filter(x=>x.length>1));
+ if(!as.size||!bs.size)return 0;
+ let same=0;for(const w of as)if(bs.has(w))same++;
+ return (2*same)/(as.size+bs.size);
+}
+
+function compareFiveItems(inv,rows){
+ if(!rows.length){
+  return {
+   status:'pending',
+   nameCheck:{status:'pending',summary:'Chưa có dòng nhập trong báo cáo Excel',items:[]},
+   moneyCheck:{status:'pending',xml:inv.gross,excel:NaN,diff:NaN},
+   dateCheck:{status:'pending',xmlDate:inv.date,excelDates:[],items:[]},
+   decisionCheck:{status:'pending',xmlDecisions:inv.xmlDecisions,excelDecisions:[],items:[]},
+   lotCheck:{status:'pending',summary:'Chưa có dữ liệu báo cáo',items:[]}
+  };
+ }
+
+ const uniqueExcelNames=[];
+ const seenNames=new Set();
+ rows.forEach(r=>{
+  const key=nm(r.name);
+  if(!seenNames.has(key)){
+   seenNames.add(key);
+   uniqueExcelNames.push({name:r.name,nameDuoc:r.nameDuoc,nameThau:r.nameThau});
+  }
+ });
+
+ const xmlNamesList=inv.xmlProductNames.map(x=>x.name);
+ const nameItems=uniqueExcelNames.map(en=>{
+  let bestScore=0,bestXml='';
+  const candidates=[en.name,en.nameDuoc,en.nameThau].filter(Boolean);
+  for(const c of candidates){
+   for(const xn of inv.xmlProductNames){
+    const sc=Math.max(similarity(c,xn.name),similarity(c,xn.full));
+    if(sc>bestScore){bestScore=sc;bestXml=xn.name;}
+   }
+   if(bestScore<0.9&&nm(inv.corpus).includes(nm(c))){
+    bestScore=0.95;bestXml=bestXml||'(Khớp trong mô tả XML)';
+   }
+  }
+  const st=bestScore>=0.85?'good':bestScore>=0.45?'warn':'bad';
+  return {excelName:en.name,nameThau:en.nameThau,xmlName:bestXml||(xmlNamesList[0]||'Không rõ'),score:bestScore,status:st};
+ });
+ const nameStatus=nameItems.some(x=>x.status==='bad')?'bad':nameItems.some(x=>x.status==='warn')?'warn':'good';
+
+ const tol=Math.max(0,num($('moneyTol').value)||0);
+ const excelTotal=rows.reduce((s,x)=>s+(Number.isFinite(x.total)?x.total:0),0);
+ const diff=Number.isFinite(inv.gross)?inv.gross-excelTotal:NaN;
+ let moneyStatus='bad';
+ if(Number.isFinite(diff)){
+  if(Math.abs(diff)<=0.5||Math.abs(diff)<=tol)moneyStatus='good';
+  else moneyStatus='bad';
+ }
+
+ const xmlDate=inv.date||'';
+ const excelDates=[...new Set(rows.map(r=>r.invoiceDate).filter(Boolean))];
+ const dateItems=rows.map(r=>{
+  const eDate=r.invoiceDate||'';
+  const nDate=r.noteInvDate||'';
+  let st='good',note='';
+  if(!xmlDate||!eDate){
+   st='warn';
+   note=!xmlDate?'XML thiếu ngày lập':(!r.hasInvDateCol?'Excel không thấy cột Ngày HĐ':'Ô Ngày HĐ trong Excel trống');
+  }else if(eDate===xmlDate){
+   st='good';note='Khớp ngày hóa đơn';
+  }else if(nDate&&nDate===xmlDate){
+   st='good';note=`Khớp ngày HĐ ghi chú đổi Lot-Date (${printDate(nDate)})`;
+  }else{
+   st='bad';
+   const dd=dayDiff(xmlDate,eDate);
+   note=Number.isFinite(dd)?`Lệch ${Math.abs(dd)} ngày`:'Lệch ngày hóa đơn';
+  }
+  return {phieu:r.phieu,row:r.row,excelDate:eDate,xmlDate,status:st,note};
+ });
+ const dateStatus=dateItems.some(x=>x.status==='bad')?'bad':dateItems.some(x=>x.status==='warn')?'warn':'good';
+
+ const excelDecisions=[];
+ rows.forEach(r=>{
+  String(r.decision||'').split(/[;\n]+/).map(x=>x.trim()).filter(Boolean).forEach(val=>{
+   if(!excelDecisions.some(e=>nf(e)===nf(val)))excelDecisions.push(val);
+  });
+ });
+ const xmlDecList=inv.xmlDecisions||[];
+ const corpusNorm=nfRaw(inv.corpus);
+ const corpusUpper=inv.corpus.toUpperCase();
+ const colLabel=rows.find(r=>r.decisionColName)?.decisionColName||'Số thầu';
+
+ let decisionItems=[];
+ if(excelDecisions.length){
+  decisionItems=excelDecisions.map(eDec=>{
+   const ed=parseDecisionMeta(eDec);
+   let matchedXml='',st='bad',note='';
+   for(const xDec of xmlDecList){
+    const xd=parseDecisionMeta(xDec);
+    if(ed.norm&&xd.norm&&ed.norm===xd.norm){
+     matchedXml=xDec;st='good';note='Khớp hoàn toàn';break;
+    }
+    if(ed.numOnly&&xd.numOnly){
+     if(ed.numOnly===xd.numOnly){
+      if(ed.year&&xd.year&&ed.year!==xd.year){
+       matchedXml=xDec;st='bad';note=`Trùng số ${ed.numOnly} nhưng khác năm (${ed.year} ≠ ${xd.year})`;
+      }else if(ed.agency&&xd.agency&&ed.agency!==xd.agency&&!ed.agency.includes(xd.agency)&&!xd.agency.includes(ed.agency)){
+       matchedXml=xDec;st='warn';note=`Trùng số ${ed.numOnly} nhưng khác ký hiệu (${ed.agency} ≠ ${xd.agency})`;
+      }else{
+       matchedXml=xDec;st='good';note=`Khớp số QĐ (${ed.numOnly})`;break;
+      }
+     }
+    }else if(ed.norm&&xd.norm&&ed.norm.length>=5&&xd.norm.length>=5&&(ed.norm.includes(xd.norm)||xd.norm.includes(ed.norm))){
+     matchedXml=xDec;st='good';note='Khớp mã quyết định';break;
+    }
+   }
+   if(st!=='good'&&st!=='warn'){
+    const hasLetterAndDigit=/[A-Z]/.test(ed.norm)&&/\d/.test(ed.norm);
+    if(hasLetterAndDigit&&ed.norm.length>=5&&corpusNorm.includes(ed.norm)){
+     matchedXml=ed.core;st='good';note='Tìm thấy trong nội dung XML';
+    }else if(ed.numOnly&&xmlDecList.length===0){
+     const escapedNum=ed.numOnly.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+     const ctxRegex=new RegExp(`(?:Q[ĐD]|QUYẾT\\s*ĐỊNH|QUYET\\s*DINH|THẦU|THAU)[^0-9\\n]{0,35}0*${escapedNum}(?!\\d)`,'i');
+     if(ctxRegex.test(corpusUpper)){
+      matchedXml=ed.core;st='good';note='Tìm thấy số QĐ kèm từ khóa trong XML';
+     }
+    }
+   }
+   if(st!=='good'&&st!=='warn'){
+    if(!xmlDecList.length){
+     matchedXml='XML không ghi QĐ';st='bad';note=`Không tìm thấy "${ed.core}" (${colLabel}) trên XML`;
+    }else if(!matchedXml){
+     matchedXml=xmlDecList.join('; ');st='bad';note=`Số QĐ trên XML khác cột ${colLabel}`;
+    }
+   }
+   return {excelDecision:eDec,xmlDecision:matchedXml,status:st,note};
+  });
+ }else if(xmlDecList.length){
+  decisionItems=[{
+   excelDecision:rows.some(r=>r.hasDecisionCol)?`Cột ${colLabel} trống`:'Không thấy cột Số thầu',
+   xmlDecision:xmlDecList.join('; '),
+   status:rows.some(r=>r.hasDecisionCol)?'bad':'warn',
+   note:`XML có ghi QĐ nhưng cột ${colLabel} trong Excel trống`
+  }];
+ }else{
+  const hasCol=rows.some(r=>r.hasDecisionCol);
+  decisionItems=[{
+   excelDecision:'—',xmlDecision:'—',status:'warn',
+   note:hasCol?`Cả XML và cột ${colLabel} đều trống`:'Không thấy cột Số thầu trong Excel và XML không ghi QĐ'
+  }];
+ }
+ const decisionStatus=decisionItems.some(x=>x.status==='bad')?'bad':decisionItems.some(x=>x.status==='warn')?'warn':'good';
+
+ const strictExp=$('strictLotExp').checked;
+ const excelLotItems=[];
+ rows.forEach(r=>{
+  const subLots=String(r.lot||'').split(/[;,]/).map(x=>x.trim()).filter(Boolean);
+  if(subLots.length){
+   subLots.forEach(lt=>excelLotItems.push({lot:lt,exp:r.exp||'',qty:r.quantity,row:r.row,name:r.name}));
+  }else{
+   excelLotItems.push({lot:'',exp:r.exp||'',qty:r.quantity,row:r.row,name:r.name});
+  }
+ });
+
+ const xmlEntries=inv.lotDateEntries;
+ const xmlAllDates=[...new Set(xmlEntries.map(x=>x.exp).filter(Boolean))];
+
+ const lotComparisons=excelLotItems.map(item=>{
+  const eLot=item.lot,eExp=item.exp;
+  let matchedEntry=null,lotMatched=false,lotNote='';
+
+  if(!eLot){
+   lotMatched=xmlEntries.every(x=>!x.lot);
+   lotNote=lotMatched?'Không có số lô':'Báo cáo trống số lô (cần kiểm tra)';
+  }else{
+   matchedEntry=xmlEntries.find(x=>x.lot&&(nf(x.lot)===nf(eLot)||nfRaw(x.lot)===nfRaw(eLot)));
+   if(matchedEntry){
+    lotMatched=true;
+   }else{
+    const escaped=eLot.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const tokenRegex=new RegExp(`(^|[^A-Z0-9])${escaped}([^A-Z0-9]|$)`,'i');
+    if(tokenRegex.test(corpusUpper)){
+     lotMatched=true;lotNote='Tìm thấy trong mô tả XML';
+    }else{
+     lotNote='Cần kiểm tra số lô trên XML';
+    }
+   }
+  }
+
+  const xExp=matchedEntry?.exp||(xmlAllDates.length===1?xmlAllDates[0]:'');
+  let expStatus='good',expNote='';
+  if(!eExp&&(!xExp||xExp==='VÔ THỜI HẠN')){
+   expStatus='good';expNote='Không có HSD';
+  }else if(eExp&&xExp){
+   if(eExp===xExp||(xExp.length===7&&eExp.startsWith(xExp))){
+    expStatus='good';
+   }else if(xmlAllDates.includes(eExp)){
+    expStatus='good';
+   }else{
+    expStatus=strictExp?'warn':'good';
+    if(strictExp)expNote='Khác hạn sử dụng (cần kiểm tra)';
+   }
+  }else if(eExp&&!xExp){
+   const dmy=printDate(eExp);
+   if(inv.corpus.includes(dmy)||inv.corpus.includes(eExp))expStatus='good';
+   else{expStatus='warn';expNote='XML không ghi rõ HSD';}
+  }else if(!eExp&&xExp){
+   expStatus='warn';expNote='Báo cáo để trống HSD';
+  }
+
+  const rowStatus=(!lotMatched||expStatus!=='good')?'warn':'good';
+  return {
+   excelLot:eLot||'—',
+   xmlLot:matchedEntry?.lot||(lotMatched?eLot:'Cần kiểm tra'),
+   excelExp:eExp,
+   xmlExp:xExp||(inv.corpus.includes(printDate(eExp))&&eExp?eExp:''),
+   qty:item.qty,status:rowStatus,
+   note:[lotNote,expNote].filter(Boolean).join(' · ')
+  };
+ });
+
+ const lotStatus=lotComparisons.some(x=>x.status!=='good')?'warn':'good';
+ const hardStatuses=[nameStatus,moneyStatus,dateStatus,decisionStatus];
+ const allStatuses=[nameStatus,moneyStatus,dateStatus,decisionStatus,lotStatus];
+ const overall=hardStatuses.includes('bad')?'bad':allStatuses.includes('warn')?'warn':'good';
+
+ return {
+  status:overall,
+  nameCheck:{status:nameStatus,items:nameItems},
+  moneyCheck:{status:moneyStatus,xml:inv.gross,excel:excelTotal,diff},
+  dateCheck:{status:dateStatus,xmlDate,excelDates,items:dateItems},
+  decisionCheck:{status:decisionStatus,xmlDecisions:xmlDecList,excelDecisions,colLabel,items:decisionItems},
+  lotCheck:{status:lotStatus,items:lotComparisons}
+ };
+}
+
+function buildResults(){
+ const reportByKey=new Map(),reportByNo=new Map();
+ for(const r of state.reports){
+  if(!reportByKey.has(r.key))reportByKey.set(r.key,[]);
+  reportByKey.get(r.key).push(r);
+  if(!reportByNo.has(r.normNo))reportByNo.set(r.normNo,[]);
+  reportByNo.get(r.normNo).push(r);
+ }
+ const matchedReportKeys=new Set();
+ const results=[];
+
+ for(const inv of state.invoices){
+  let rows=reportByKey.get(inv.key)||[];
+  if(!rows.length){
+   const byNo=reportByNo.get(normInv(inv.no))||[];
+   if(byNo.length)rows=byNo;
+  }
+  rows.forEach(r=>matchedReportKeys.add(r.key));
+  const cmp=compareFiveItems(inv,rows);
+  results.push({key:inv.key,inv,rows,...cmp,aiAnalysis:''});
+ }
+
+ for(const [key,rows] of reportByKey){
+  if(matchedReportKeys.has(key))continue;
+  const excelTotal=rows.reduce((s,x)=>s+(Number.isFinite(x.total)?x.total:0),0);
+  const excelDates=[...new Set(rows.map(r=>r.invoiceDate).filter(Boolean))];
+  const excelDecisions=[...new Set(rows.map(r=>r.decision).filter(Boolean))];
+  const colLabel=rows.find(r=>r.decisionColName)?.decisionColName||'Số thầu';
+  results.push({
+   key,inv:null,rows,status:'missing',aiAnalysis:'',
+   nameCheck:{status:'missing',items:rows.map(r=>({excelName:r.name,xmlName:'Chưa có XML',status:'missing'}))},
+   moneyCheck:{status:'missing',xml:NaN,excel:excelTotal,diff:NaN},
+   dateCheck:{status:'missing',xmlDate:'',excelDates,items:rows.map(r=>({phieu:r.phieu,row:r.row,excelDate:r.invoiceDate,xmlDate:'',status:'missing',note:'Chưa có XML'}))},
+   decisionCheck:{status:'missing',xmlDecisions:[],excelDecisions,colLabel,items:excelDecisions.length?excelDecisions.map(d=>({excelDecision:d,xmlDecision:'Chưa có XML',status:'missing',note:''})):[{excelDecision:'—',xmlDecision:'Chưa có XML',status:'missing',note:''}]},
+   lotCheck:{status:'missing',items:rows.map(r=>({excelLot:r.lot,xmlLot:'—',excelExp:r.exp,xmlExp:'',qty:r.quantity,status:'missing'}))}
+  });
+ }
+
+ const order={bad:0,warn:1,missing:2,pending:3,good:4};
+ results.sort((a,b)=>order[a.status]-order[b.status]);
+ state.results=results;
+}
+
+async function analyze(){
+ if(!state.xmlFiles.length&&!state.excelFiles.length)return;
+ $('analyzeBtn').disabled=true;$('errorBox').classList.add('hide');$('colBanner').classList.add('hide');
+ state.reports=[];state.invoices=[];state.error=[];state.results=[];state.detectedCols=[];
+ $('progress').textContent='Đang đọc dữ liệu XML và Excel…';
+ await new Promise(r=>setTimeout(r,20));
+ try{
+  for(const f of state.xmlFiles){
+   try{state.invoices.push(extractInv(decodeBytes(await f.arrayBuffer()),f.name));}
+   catch(e){state.error.push(`XML ${f.name}: ${e.message}`);}
+  }
+  const excelRes=[];
+  for(const f of state.excelFiles){
+   try{excelRes.push(...await readXlsx(f));}
+   catch(e){state.error.push(`Excel ${f.name}: ${e.message}`);}
+  }
+  state.reports=excelRes.flatMap(x=>x.data);
+  state.range=excelRes.map(x=>x.dateLabel).filter(Boolean);
+  state.detectedCols=excelRes.map(x=>x.detectedInfo).filter(Boolean);
+  buildResults();
+  state.ran=true;
+  render();
+  renderColBanner();
+  if(state.error.length){
+   $('errorBox').classList.remove('hide');
+   $('errorBox').innerHTML=`<strong>Lưu ý khi đọc file (${state.error.length}):</strong><br>`+state.error.slice(0,10).map(esc).join('<br>');
+  }
+  $('progress').textContent=`Hoàn tất: Đã đọc ${state.invoices.length} hóa đơn XML và ${state.reports.length} dòng báo cáo Excel.`;
+ }finally{
+  $('analyzeBtn').disabled=false;
+ }
+}
+
+function renderColBanner(){
+ const box=$('colBanner');
+ if(!state.detectedCols.length){box.classList.add('hide');return;}
+ const c=state.detectedCols[0];
+ const tag=(label,val)=>val?`<span class="col-tag"><strong>${esc(label)}:</strong> ${esc(val)}</span>`:`<span class="col-tag miss"><strong>${esc(label)}:</strong> Không tìm thấy cột</span>`;
+ box.innerHTML=`<span><strong>Cột Excel đã nhận diện</strong> (${esc(c.file)}):</span>`
+  +tag('Số HĐ',c.invCol)+tag('Ngày HĐ',c.invDateCol)+tag('Số thầu / QĐ',c.decisionCol)+tag('Thành tiền',c.totalCol)+tag('Số lô',c.lotCol);
+ box.classList.remove('hide');
+}
+
+const pill=(st,label)=>{
+ const map={good:'Khớp',warn:'Cần kiểm tra',bad:'Sai lệch',missing:'Chưa có XML',pending:'Chưa thấy nhập'};
+ return `<span class="pill ${st}">${esc(label||map[st]||st)}</span>`;
+};
+
+function filteredResults(){
+ const q=nm($('searchInput').value),st=$('statusFilter').value,only=$('onlyProblems').checked;
+ return state.results.filter(r=>{
+  if(st!=='all'&&r.status!==st)return false;
+  if(only&&(r.status==='good'||r.status==='missing'))return false;
+  if(!q)return true;
+  const hay=[
+   r.inv?.no,r.inv?.seller,r.inv?.tax,printDate(r.inv?.date),...(r.inv?.xmlDecisions||[]),
+   ...r.rows.flatMap(x=>[x.no,x.phieu,x.name,x.nameThau,x.supplier,x.lot,x.decision,printDate(x.invoiceDate)])
+  ].join(' ');
+  return nm(hay).includes(q);
+ });
+}
+
+function render(){
+ const counts={};
+ for(const r of state.results)counts[r.status]=(counts[r.status]||0)+1;
+ $('kXml').textContent=state.invoices.length;
+ $('kGood').textContent=counts.good||0;
+ $('kWarn').textContent=counts.warn||0;
+ $('kBad').textContent=counts.bad||0;
+ $('kMissing').textContent=counts.missing||0;
+ $('kPending').textContent=counts.pending||0;
+ $('summaryText').textContent=`Tổng cộng ${state.results.length} hóa đơn đối soát · ${state.reports.length} dòng nhập kho`;
+ $('reportDate').textContent=state.range[0]||'';
+ $('csvSummary').disabled=!state.results.length;
+ $('aiAnalyzeBtn').disabled=!state.results.length;
+ renderTable();
+}
+
+function renderTable(){
+ const items=filteredResults(),tbody=$('resultsBody');
+ if(!items.length){
+  tbody.innerHTML='<tr><td colspan="9" class="empty">Không có hóa đơn phù hợp với bộ lọc hiện tại.</td></tr>';
+  $('showCount').textContent=`0 / ${state.results.length} hóa đơn`;
+  return;
+ }
+ tbody.innerHTML=items.map(r=>{
+  const inv=r.inv,base=r.rows[0]||{};
+  const no=inv?.no||base.no||'—';
+  const supp=inv?.seller||base.supplier||'—';
+  const tax=inv?.tax||base.tax||'—';
+  const phieu=[...new Set(r.rows.map(x=>x.phieu))].join(', ')||'—';
+
+  const nItems=r.nameCheck.items||[];
+  const firstExcelName=nItems[0]?.excelName||inv?.xmlProductNames[0]?.name||'—';
+  const nameBadge=pill(r.nameCheck.status);
+
+  const m=r.moneyCheck;
+  const diffTxt=Number.isFinite(m.diff)&&Math.abs(m.diff)>0.01?`<span class="tiny" style="color:${m.status==='bad'?'var(--red)':'var(--muted)'}">Lệch: ${money(m.diff)}</span>`:'';
+
+  const dt=r.dateCheck;
+  const xmlDateTxt=printDate(dt.xmlDate);
+  const bcDateTxt=(dt.excelDates||[]).map(printDate).join(', ')||'—';
+
+  const dc=r.decisionCheck;
+  const dcFirst=dc.items?.[0]||{};
+  const bcDecTxt=(dc.excelDecisions||[]).join('; ')||dcFirst.excelDecision||'—';
+  const xmlDecTxt=(dc.xmlDecisions||[]).join('; ')||dcFirst.xmlDecision||'—';
+
+  const lItems=r.lotCheck.items||[];
+  const okLots=lItems.filter(x=>x.status==='good').length;
+  const lotLabel=lItems.length?(r.lotCheck.status==='good'?`${okLots}/${lItems.length} lô khớp`:`Cần kiểm tra (${okLots}/${lItems.length})`):undefined;
+  const lotPreview=lItems.slice(0,2).map(x=>`${x.excelLot}${x.excelExp?' ('+printDate(x.excelExp)+')':''}`).join('; ')+(lItems.length>2?` (+${lItems.length-2} lô)`:'');
+
+  return `<tr>
+   <td>
+    <div class="mono">HĐ: ${esc(no)}</div>
+    <span class="tiny">Ký hiệu: ${esc(inv?.serial||'—')}</span>
+    <span class="tiny">Phiếu: ${esc(phieu)}</span>
+   </td>
+   <td>
+    <div class="supplier">${esc(supp)}</div>
+    <span class="tiny">MST: ${esc(tax)}</span>
+   </td>
+   <td class="check-cell">
+    ${nameBadge}
+    <div class="check-summary">${esc(firstExcelName)}</div>
+    ${nItems.length>1?`<span class="tiny">+${nItems.length-1} mặt hàng khác</span>`:''}
+   </td>
+   <td class="right">
+    ${pill(m.status)}
+    <div class="mono" style="margin-top:4px">XML: ${esc(money(m.xml))}</div>
+    <span class="tiny">Excel: ${esc(money(m.excel))}</span>
+    ${diffTxt}
+   </td>
+   <td>
+    ${pill(dt.status)}
+    <div class="mono" style="margin-top:4px">XML: ${esc(xmlDateTxt)}</div>
+    <span class="tiny">Excel: ${esc(bcDateTxt)}</span>
+   </td>
+   <td class="check-cell">
+    ${pill(dc.status)}
+    <div class="check-summary">Số thầu: ${esc(bcDecTxt)}</div>
+    <span class="tiny">QĐ XML: ${esc(xmlDecTxt)}</span>
+   </td>
+   <td class="check-cell">
+    ${pill(r.lotCheck.status,lotLabel)}
+    <div class="check-summary">${esc(lotPreview||'—')}</div>
+   </td>
+   <td>${pill(r.status)}</td>
+   <td><button class="linkbtn" data-open="${esc(r.key)}">Chi tiết ▾</button></td>
+  </tr>
+  <tr class="details" data-detail="${esc(r.key)}">
+   <td colspan="9"><div class="detail-body">${detailHTML(r)}</div></td>
+  </tr>`;
+ }).join('');
+ $('showCount').textContent=`Hiển thị ${items.length} / ${state.results.length} hóa đơn`;
+}
+
+function detailHTML(r){
+ const m=r.moneyCheck;
+ const dt=r.dateCheck;
+ const dc=r.decisionCheck;
+ const colLabel=dc.colLabel||'Số thầu';
+
+ const nameRows=(r.nameCheck.items||[]).map(x=>`<tr>
+  <td><strong>${esc(x.excelName)}</strong>${x.nameThau&&x.nameThau!==x.excelName?`<span class="tiny">Tên thầu: ${esc(x.nameThau)}</span>`:''}</td>
+  <td>${esc(x.xmlName)}</td>
+  <td>${pill(x.status)}</td>
+ </tr>`).join('')||'<tr><td colspan="3">Không có dữ liệu</td></tr>';
+
+ const dateRows=(dt.items||[]).map(x=>`<tr>
+  <td class="mono">${esc(x.phieu||'—')}</td>
+  <td class="mono">${esc(printDate(x.excelDate))}</td>
+  <td class="mono">${esc(printDate(x.xmlDate))}</td>
+  <td>${pill(x.status)} ${x.note?`<span class="tiny">${esc(x.note)}</span>`:''}</td>
+ </tr>`).join('')||'<tr><td colspan="4">Không có dữ liệu ngày HĐ</td></tr>';
+
+ const decRows=(dc.items||[]).map(x=>`<tr>
+  <td class="mono">${esc(x.excelDecision||'—')}</td>
+  <td class="mono">${esc(x.xmlDecision||'—')}</td>
+  <td>${pill(x.status)} ${x.note?`<span class="tiny">${esc(x.note)}</span>`:''}</td>
+ </tr>`).join('')||'<tr><td colspan="3">Không có dữ liệu Số thầu / Quyết định</td></tr>';
+
+ const lotRows=(r.lotCheck.items||[]).map(x=>`<tr>
+  <td class="mono">${esc(x.excelLot)}</td>
+  <td class="mono">${esc(x.xmlLot)}</td>
+  <td class="mono">${esc(printDate(x.excelExp))}</td>
+  <td class="mono">${esc(printDate(x.xmlExp))}</td>
+  <td class="right mono">${esc(fnum(x.qty))}</td>
+  <td>${pill(x.status)} ${x.note?`<span class="tiny">${esc(x.note)}</span>`:''}</td>
+ </tr>`).join('')||'<tr><td colspan="6">Không có dữ liệu Lot/Date</td></tr>';
+
+ const savedAiHtml=r.aiAnalysis?`<div class="row-ai-content ai-body" style="padding:0">${renderMarkdown(r.aiAnalysis)}</div>`:'';
+
+ return `<div class="five-grid">
+  <div class="check-card span-2 ${r.nameCheck.status}">
+   <div class="card-head"><span class="card-title">1. Tên trong file Excel báo cáo</span>${pill(r.nameCheck.status)}</div>
+   <table class="sub-table">
+    <thead><tr><th>Tên trên Báo cáo Excel</th><th>Tên trên Hóa đơn XML</th><th>Kết quả</th></tr></thead>
+    <tbody>${nameRows}</tbody>
+   </table>
+  </div>
+
+  <div class="check-card span-2 ${m.status}">
+   <div class="card-head"><span class="card-title">2. Tổng tiền hóa đơn (đã VAT) & Báo cáo</span>${pill(m.status)}</div>
+   <div class="kv-row"><span class="kv-label">Tổng thanh toán XML (sau VAT):</span><span class="kv-val mono">${esc(money(m.xml))}</span></div>
+   <div class="kv-row"><span class="kv-label">Tổng Thành tiền Báo cáo Excel:</span><span class="kv-val mono">${esc(money(m.excel))}</span></div>
+   <div class="kv-row"><span class="kv-label">Chênh lệch (XML - Báo cáo):</span><span class="kv-val mono">${Number.isFinite(m.diff)?esc(money(m.diff)):'—'}</span></div>
+   <div class="kv-row"><span class="kv-label">Số dòng gom trong báo cáo:</span><span class="kv-val">${r.rows.length} dòng (${new Set(r.rows.map(x=>x.phieu)).size} phiếu nhập)</span></div>
+  </div>
+
+  <div class="check-card span-2 ${dt.status}">
+   <div class="card-head"><span class="card-title">3. Ngày hóa đơn (XML ↔ Excel)</span>${pill(dt.status)}</div>
+   <table class="sub-table">
+    <thead><tr><th>Phiếu nhập</th><th>Ngày HĐ Excel</th><th>Ngày HĐ XML</th><th>Đánh giá</th></tr></thead>
+    <tbody>${dateRows}</tbody>
+   </table>
+  </div>
+
+  <div class="check-card span-3 ${dc.status}">
+   <div class="card-head"><span class="card-title">4. Số quyết định (XML) ↔ Cột ${esc(colLabel)} (Excel)</span>${pill(dc.status)}</div>
+   <table class="sub-table">
+    <thead><tr><th>Cột ${esc(colLabel)} (File Excel)</th><th>Số quyết định (Hóa đơn XML)</th><th>Đánh giá</th></tr></thead>
+    <tbody>${decRows}</tbody>
+   </table>
+  </div>
+
+  <div class="check-card span-3 ${r.lotCheck.status}">
+   <div class="card-head"><span class="card-title">5. Lot / Date trên Hóa đơn & Báo cáo (Lệch chỉ báo Cần kiểm tra)</span>${pill(r.lotCheck.status)}</div>
+   <table class="sub-table">
+    <thead><tr><th>Lot Báo cáo</th><th>Lot XML</th><th>Date Báo cáo</th><th>Date XML</th><th class="right">SL</th><th>Đánh giá</th></tr></thead>
+    <tbody>${lotRows}</tbody>
+   </table>
+  </div>
+ </div>
+ <div class="row-ai-box" data-ai-box="${esc(r.key)}">
+  <div class="row-ai-bar">
+   <div>
+    <strong style="color:#362296;font-size:12.5px">✦ Kiểm tra chuyên sâu bằng Gemini AI</strong>
+    <span class="tiny">Soi trực tiếp nội dung thô XML & Excel của hóa đơn này để xác định lỗi thật hay chỉ khác cách viết.</span>
+   </div>
+   <button type="button" class="ai-btn-sm" data-ai-row="${esc(r.key)}">✦ AI soi hóa đơn này</button>
+  </div>
+  <div data-ai-out="${esc(r.key)}">${savedAiHtml}</div>
+ </div>`;
+}
+
+// ==================== GEMINI API INTEGRATION ====================
+function loadAiSettings(){
+ try{
+  const savedKey=localStorage.getItem(LS_KEY)||'';
+  const savedModel=localStorage.getItem(LS_MODEL)||DEFAULT_MODEL;
+  if(savedKey){$('geminiKey').value=savedKey;$('rememberKey').checked=true;}
+  const sel=$('geminiModel');
+  if(sel.querySelector(`option[value="${CSS.escape(savedModel)}"]`)){
+   sel.value=savedModel;
+  }else{
+   sel.value=DEFAULT_MODEL;
+   localStorage.setItem(LS_MODEL,DEFAULT_MODEL);
+  }
+ }catch{}
+}
+
+function saveAiSettings(){
+ try{
+  localStorage.setItem(LS_MODEL,$('geminiModel').value||DEFAULT_MODEL);
+  if($('rememberKey').checked&&$('geminiKey').value.trim()){
+   localStorage.setItem(LS_KEY,$('geminiKey').value.trim());
+  }else{
+   localStorage.removeItem(LS_KEY);
+  }
+ }catch{}
+}
+
+function getApiKey(){
+ const key=$('geminiKey').value.trim();
+ if(!key){
+  $('geminiKey').focus();
+  throw new Error('Vui lòng nhập Gemini API Key vào ô cấu hình phía trên trước khi phân tích AI.');
+ }
+ saveAiSettings();
+ return key;
+}
+
+async function callGeminiAPI(systemInstruction,userPrompt){
+ const apiKey=getApiKey();
+ const model=$('geminiModel').value||DEFAULT_MODEL;
+ const endpoint=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+ const resp=await fetch(endpoint,{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+   systemInstruction:{parts:[{text:systemInstruction}]},
+   contents:[{role:'user',parts:[{text:userPrompt}]}],
+   generationConfig:{temperature:0.2}
+  })
+ });
+
+ const data=await resp.json().catch(()=>({}));
+ if(!resp.ok){
+  const msg=data?.error?.message||`HTTP ${resp.status}`;
+  if(resp.status===400||resp.status===401||resp.status===403)throw new Error(`API Key không hợp lệ hoặc không có quyền truy cập (${msg}).`);
+  if(resp.status===404)throw new Error(`Model "${model}" không khả dụng trên API Key này (${msg}). Hãy bấm nút "↻ Tải DS model" để chọn model đang hỗ trợ.`);
+  if(resp.status===429)throw new Error(`Đã vượt giới hạn gọi API (Rate Limit/Quota). Hãy đợi vài giây hoặc đổi model (${msg}).`);
+  throw new Error(`Lỗi Gemini API: ${msg}`);
+ }
+ const text=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n').trim();
+ if(!text)throw new Error('Gemini không trả về nội dung phân tích.');
+ return {text,model};
+}
+
+function renderInlineMd(s){
+ return s
+  .replace(/`([^`]+)`/g,'<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+  .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+}
+
+function renderMarkdown(md){
+ const lines=esc(md).replace(/\r\n/g,'\n').split('\n');
+ const out=[];
+ let i=0;
+ while(i<lines.length){
+  const line=lines[i].trim();
+  if(!line){i++;continue;}
+  if(line.includes('|')&&i+1<lines.length&&/^\|?[\s:-]+\|[\s|:-]+$/.test(lines[i+1].trim())){
+   const parseRow=l=>l.replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>renderInlineMd(c.trim()));
+   const headers=parseRow(line);
+   i+=2;
+   const bodyRows=[];
+   while(i<lines.length&&lines[i].trim().includes('|')){
+    bodyRows.push(parseRow(lines[i].trim()));
+    i++;
+   }
+   out.push(`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${bodyRows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+   continue;
+  }
+  const hm=line.match(/^(#{1,3})\s+(.+)$/);
+  if(hm){
+   const lvl=hm[1].length;
+   out.push(`<h${lvl}>${renderInlineMd(hm[2])}</h${lvl}>`);
+   i++;continue;
+  }
+  if(/^[-*•]\s+/.test(line)){
+   const items=[];
+   while(i<lines.length&&/^[-*•]\s+/.test(lines[i].trim())){
+    items.push(`<li>${renderInlineMd(lines[i].trim().replace(/^[-*•]\s+/,''))}</li>`);
+    i++;
+   }
+   out.push(`<ul>${items.join('')}</ul>`);
+   continue;
+  }
+  if(/^\d+\.\s+/.test(line)){
+   const items=[];
+   while(i<lines.length&&/^\d+\.\s+/.test(lines[i].trim())){
+    items.push(`<li>${renderInlineMd(lines[i].trim().replace(/^\d+\.\s+/,''))}</li>`);
+    i++;
+   }
+   out.push(`<ol>${items.join('')}</ol>`);
+   continue;
+  }
+  const para=[];
+  while(i<lines.length&&lines[i].trim()&&!/^(#{1,3}\s|[-*•]\s|\d+\.\s)/.test(lines[i].trim())){
+   para.push(renderInlineMd(lines[i].trim()));
+   i++;
+  }
+  out.push(`<p>${para.join('<br>')}</p>`);
+ }
+ return out.join('');
+}
+
+function buildGlobalSummaryPayload(){
+ const counts={good:0,warn:0,bad:0,missing:0,pending:0};
+ for(const r of state.results)counts[r.status]=(counts[r.status]||0)+1;
+
+ const problems=state.results.filter(r=>r.status!=='good');
+ const MAX_ITEMS=60;
+ const selected=problems.slice(0,MAX_ITEMS).map(r=>{
+  const inv=r.inv,base=r.rows[0]||{};
+  return {
+   soHD:inv?.no||base.no||'',
+   ncc:inv?.seller||base.supplier||'',
+   mst:inv?.tax||base.tax||'',
+   phieu:[...new Set(r.rows.map(x=>x.phieu))],
+   trangThai:r.status,
+   muc1_ten:{st:r.nameCheck.status,items:(r.nameCheck.items||[]).slice(0,5).map(x=>({excel:x.excelName,xml:x.xmlName,st:x.status}))},
+   muc2_tien:{st:r.moneyCheck.status,xml:r.moneyCheck.xml,excel:r.moneyCheck.excel,lech:r.moneyCheck.diff},
+   muc3_ngayHD:{st:r.dateCheck.status,xml:printDate(r.dateCheck.xmlDate),excel:(r.dateCheck.excelDates||[]).map(printDate)},
+   muc4_soQD_soThau:{st:r.decisionCheck.status,excel:r.decisionCheck.excelDecisions,xml:r.decisionCheck.xmlDecisions,notes:(r.decisionCheck.items||[]).map(x=>x.note).filter(Boolean)},
+   muc5_lotDate:{st:r.lotCheck.status,loi:(r.lotCheck.items||[]).filter(x=>x.status!=='good').slice(0,5).map(x=>({eLot:x.excelLot,xLot:x.xmlLot,eExp:printDate(x.excelExp),xExp:printDate(x.xmlExp),note:x.note}))}
+  };
+ });
+
+ return {
+  tongQuan:{
+   tongHoaDonDoiSoat:state.results.length,
+   tongXml:state.invoices.length,
+   tongDongExcel:state.reports.length,
+   thongKeTrangThai:counts,
+   soHoaDonCoVanDe:problems.length,
+   soHoaDonGuiPhanTich:selected.length,
+   biCatGiam:Math.max(0,problems.length-selected.length)
+  },
+  danhSachCanXuLy:selected
+ };
+}
+
+async function runGlobalAI(customQuestion=''){
+ if(!state.results.length)return;
+ const panel=$('aiPanel'),out=$('aiOutput'),st=$('aiStatus');
+ panel.classList.remove('hide');
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+ $('aiAnalyzeBtn').disabled=true;
+ $('aiRunCustomBtn').disabled=true;
+ st.textContent='Đang kết nối Gemini…';
+ out.innerHTML='<div class="ai-loading"><span class="spinner"></span> Đang gửi dữ liệu tóm tắt cho Gemini phân tích…</div>';
+
+ try{
+  const payload=buildGlobalSummaryPayload();
+  const sys='Bạn là chuyên viên kiểm soát hóa đơn điện tử và mua sắm vật tư/trang thiết bị y tế tại bệnh viện công lập Việt Nam. Trả lời bằng tiếng Việt rõ ràng, súc tích, chính xác theo dữ liệu được cung cấp, không bịa số liệu. Quy ước: sai sót Lot/Date chỉ là mức Cần kiểm tra; sai lệch Tiền sau VAT, Tên hàng, Ngày HĐ, Số QĐ/Số thầu là mức Sai lệch cần xử lý trước thanh toán.';
+  const defaultTask=`Hãy phân tích kết quả đối chiếu sau theo 4 phần:
+1. **Tóm tắt nhanh tình hình đối soát** (tỷ lệ khớp, nhóm vấn đề nổi bật nhất).
+2. **Phân tích chi tiết theo từng nhóm lỗi** (Tiền sau VAT, Ngày hóa đơn, Số QĐ/Số thầu, Tên hàng, Lot/Date, Thiếu XML/Chưa nhập) — nêu rõ số HĐ & tên NCC tiêu biểu.
+3. **Danh sách ưu tiên xử lý ngay** (xếp theo mức độ rủi ro thanh toán).
+4. **Gợi ý hành động / câu chữ ngắn gọn** để trao đổi với nhà cung cấp hoặc bộ phận kho/kế toán.`;
+
+  const prompt=`${customQuestion?`Yêu cầu cụ thể của người dùng: ${customQuestion}`:defaultTask}\n\nDữ liệu JSON kết quả đối chiếu:\n${JSON.stringify(payload)}`;
+  const {text,model}=await callGeminiAPI(sys,prompt);
+  state.lastAiText=text;
+  out.innerHTML=renderMarkdown(text);
+  st.textContent=`Model: ${model} · ${new Date().toLocaleTimeString('vi-VN')}`;
+ }catch(e){
+  out.innerHTML=`<div class="error-banner" style="margin-top:0">${esc(e.message)}</div>`;
+  st.textContent='Lỗi kết nối AI';
+ }finally{
+  $('aiAnalyzeBtn').disabled=!state.results.length;
+  $('aiRunCustomBtn').disabled=false;
+ }
+}
+
+async function runRowAI(key,btn){
+ const r=state.results.find(x=>x.key===key);
+ if(!r)return;
+ const outEl=document.querySelector(`[data-ai-out="${CSS.escape(key)}"]`);
+ if(!outEl)return;
+ btn.disabled=true;
+ const prevLabel=btn.textContent;
+ btn.textContent='Đang soi…';
+ outEl.innerHTML='<div class="row-ai-content"><div class="ai-loading"><span class="spinner"></span> Gemini đang kiểm tra chi tiết XML & Excel của hóa đơn này…</div></div>';
+
+ try{
+  const inv=r.inv,base=r.rows[0]||{};
+  const payload={
+   hoaDon:{soHD:inv?.no||base.no,kyHieu:inv?.serial||'',ncc:inv?.seller||base.supplier,mst:inv?.tax||base.tax,trangThaiHeThong:r.status},
+   ketQua5Muc:{
+    muc1_ten:r.nameCheck,
+    muc2_tien:r.moneyCheck,
+    muc3_ngayHD:r.dateCheck,
+    muc4_soQD_soThau:r.decisionCheck,
+    muc5_lotDate:r.lotCheck
+   },
+   cacDongExcel:r.rows.slice(0,20).map(x=>({phieu:x.phieu,ten:x.name,tenThau:x.nameThau,sl:x.quantity,thanhTien:x.total,ngayHD:printDate(x.invoiceDate),soThau:x.decision,lot:x.lot,hsd:printDate(x.exp)})),
+   noiDungThoXML:(inv?.corpus||'Không có file XML').slice(0,3500)
+  };
+  const sys='Bạn là chuyên viên đối soát hóa đơn điện tử y tế. Hãy kiểm tra chéo dữ liệu thô XML và bảng Excel của đúng 1 hóa đơn này, kết luận dứt khoát từng mục đang bị báo đỏ/vàng là "Lỗi thật cần sửa" hay "Khớp thực tế (chỉ khác cách ghi/viết tắt/định dạng)". Trả lời gọn, có gạch đầu dòng và đề xuất xử lý cụ thể.';
+  const {text,model}=await callGeminiAPI(sys,`Hãy soi chi tiết hóa đơn sau:\n${JSON.stringify(payload)}`);
+  r.aiAnalysis=text;
+  outEl.innerHTML=`<div class="row-ai-content ai-body" style="padding:0">${renderMarkdown(text)}<div class="tiny" style="margin-top:8px">Phân tích bởi ${esc(model)} lúc ${new Date().toLocaleTimeString('vi-VN')}</div></div>`;
+ }catch(e){
+  outEl.innerHTML=`<div class="row-ai-content"><div class="error-banner" style="margin-top:0">${esc(e.message)}</div></div>`;
+ }finally{
+  btn.disabled=false;
+  btn.textContent=prevLabel;
+ }
+}
+
+function exportCSV(){
+ const cols=[
+  'Trạng thái chung','Số hóa đơn','MST nhà cung cấp','Nhà cung cấp','Số phiếu nhập',
+  '1. KQ Tên hàng','Tên hàng Báo cáo Excel',
+  '2. KQ Tổng tiền','Tổng tiền XML (Sau VAT)','Tổng tiền Báo cáo Excel','Chênh lệch tiền',
+  '3. KQ Ngày HĐ','Ngày HĐ XML','Ngày HĐ Excel',
+  '4. KQ Số QĐ / Số thầu','Số thầu (Excel)','Số quyết định (XML)',
+  '5. KQ Lot/Date','Chi tiết Lot/Date Báo cáo'
+ ];
+ const rows=[cols];
+ for(const r of state.results){
+  const inv=r.inv,base=r.rows[0]||{};
+  const names=(r.nameCheck.items||[]).map(x=>x.excelName).join(' | ');
+  const lots=(r.lotCheck.items||[]).map(x=>`${x.excelLot} (${printDate(x.excelExp)})`).join('; ');
+  const bcDates=(r.dateCheck.excelDates||[]).map(printDate).join('; ');
+  const bcDecs=(r.decisionCheck.excelDecisions||[]).join('; ');
+  const xmlDecs=(r.decisionCheck.xmlDecisions||[]).join('; ');
+  rows.push([
+   r.status,inv?.no||base.no||'',inv?.tax||base.tax||'',inv?.seller||base.supplier||'',
+   [...new Set(r.rows.map(x=>x.phieu))].join('; '),
+   r.nameCheck.status,names,
+   r.moneyCheck.status,r.moneyCheck.xml??'',r.moneyCheck.excel??'',r.moneyCheck.diff??'',
+   r.dateCheck.status,printDate(r.dateCheck.xmlDate),bcDates,
+   r.decisionCheck.status,bcDecs,xmlDecs,
+   r.lotCheck.status,lots
+  ]);
+ }
+ const quote=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const csv='\uFEFF'+rows.map(l=>l.map(quote).join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='doi_chieu_5_muc_xml_baocao_'+new Date().toISOString().slice(0,10)+'.csv';
+ a.click();
+}
+
+function changeFiles(kind,files){
+ const valid=Array.from(files||[]);
+ if(kind==='all'){
+  state.xmlFiles=valid.filter(f=>f.name.toLowerCase().endsWith('.xml'));
+  state.excelFiles=valid.filter(f=>f.name.toLowerCase().endsWith('.xlsx'));
+ }else if(kind==='xml'){
+  state.xmlFiles=valid.filter(f=>f.name.toLowerCase().endsWith('.xml'));
+ }else{
+  state.excelFiles=valid.filter(f=>f.name.toLowerCase().endsWith('.xlsx'));
+ }
+ const chips=(id,list)=>$(id).innerHTML=list.slice(0,3).map(f=>`<span class="chip">${esc(f.name)}</span>`).join('')+(list.length>3?`<span class="chip">+${list.length-3}</span>`:'');
+ $('xmlCount').textContent=state.xmlFiles.length+' XML';
+ $('excelCount').textContent=state.excelFiles.length+' Excel';
+ $('allCount').textContent=(state.xmlFiles.length+state.excelFiles.length)+' file';
+ chips('xmlChips',state.xmlFiles);chips('excelChips',state.excelFiles);chips('allChips',[...state.xmlFiles,...state.excelFiles]);
+ if($('autoAnalyze').checked&&state.xmlFiles.length&&state.excelFiles.length)analyze();
+}
+
+[['folderZone','xml'],['excelZone','excel'],['allZone','all']].forEach(([id,kind])=>{
+ const z=$(id);
+ z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('drag');});
+ z.addEventListener('dragleave',()=>z.classList.remove('drag'));
+ z.addEventListener('drop',e=>{
+  e.preventDefault();z.classList.remove('drag');
+  if(e.dataTransfer?.files?.length)changeFiles(kind,e.dataTransfer.files);
+ });
+});
+
+$('xmlFolder').addEventListener('change',e=>changeFiles('xml',e.target.files));
+$('xlsxFiles').addEventListener('change',e=>changeFiles('excel',e.target.files));
+$('allFolder').addEventListener('change',e=>changeFiles('all',e.target.files));
+$('analyzeBtn').addEventListener('click',analyze);
+$('clearBtn').addEventListener('click',()=>location.reload());
+$('csvSummary').addEventListener('click',exportCSV);
+['searchInput','statusFilter','onlyProblems'].forEach(id=>$(id).addEventListener('input',renderTable));
+['moneyTol','strictLotExp'].forEach(id=>$(id).addEventListener('change',()=>{if(state.ran){buildResults();render();}}));
+
+loadAiSettings();
+$('toggleKeyBtn').addEventListener('click',()=>{
+ const inp=$('geminiKey');
+ const show=inp.type==='password';
+ inp.type=show?'text':'password';
+ $('toggleKeyBtn').textContent=show?'Ẩn':'Hiện';
+});
+$('rememberKey').addEventListener('change',saveAiSettings);
+$('geminiModel').addEventListener('change',saveAiSettings);
+$('geminiKey').addEventListener('change',saveAiSettings);
+$('clearKeyBtn').addEventListener('click',()=>{
+ $('geminiKey').value='';
+ $('rememberKey').checked=false;
+ try{localStorage.removeItem(LS_KEY);}catch{}
+});
+
+$('refreshModelsBtn').addEventListener('click',async()=>{
+ const btn=$('refreshModelsBtn');
+ try{
+  const apiKey=getApiKey();
+  btn.disabled=true;btn.textContent='Đang tải…';
+  $('errorBox').classList.add('hide');
+  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data?.error?.message||`HTTP ${res.status}`);
+  const list=(data.models||[])
+   .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+   .map(m=>m.name.replace(/^models\//,''))
+   .filter(n=>n.startsWith('gemini'));
+  if(!list.length)throw new Error('Không tìm thấy model khả dụng.');
+  const sel=$('geminiModel');
+  const current=sel.value;
+  sel.innerHTML=list.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  if(list.includes(current))sel.value=current;
+  else if(list.includes(DEFAULT_MODEL))sel.value=DEFAULT_MODEL;
+  saveAiSettings();
+  $('progress').textContent=`Đã tải ${list.length} model khả dụng từ API Key của bạn.`;
+ }catch(e){
+  $('errorBox').classList.remove('hide');
+  $('errorBox').textContent='Không tải được danh sách model: '+e.message;
+ }finally{
+  btn.disabled=false;btn.textContent='↻ Tải DS model';
+ }
+});
+
+$('aiAnalyzeBtn').addEventListener('click',()=>runGlobalAI(''));
+$('aiRunCustomBtn').addEventListener('click',()=>runGlobalAI($('aiPromptInput').value.trim()));
+$('aiPromptInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();runGlobalAI($('aiPromptInput').value.trim());}
+});
+$('aiCloseBtn').addEventListener('click',()=>$('aiPanel').classList.add('hide'));
+$('aiCopyBtn').addEventListener('click',async()=>{
+ if(!state.lastAiText)return;
+ try{
+  await navigator.clipboard.writeText(state.lastAiText);
+  $('aiCopyBtn').textContent='Đã sao chép ✓';
+  setTimeout(()=>$('aiCopyBtn').textContent='Sao chép',1600);
+ }catch{}
+});
+
+$('resultsBody').addEventListener('click',e=>{
+ const aiBtn=e.target.closest('button[data-ai-row]');
+ if(aiBtn){runRowAI(aiBtn.dataset.aiRow,aiBtn);return;}
+ const b=e.target.closest('button[data-open]');if(!b)return;
+ const tr=Array.from($('resultsBody').querySelectorAll('tr[data-detail]')).find(x=>x.dataset.detail===b.dataset.open);
+ if(tr){tr.classList.toggle('show');b.textContent=tr.classList.contains('show')?'Thu gọn ▴':'Chi tiết ▾';}
+});
+})();
+</script>
+</body>
+</html>
