@@ -1,0 +1,2777 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối chiếu Hóa đơn XML · Kho QĐ Thầu · Báo cáo nhập + Gemini AI | BVCR</title>
+<style>
+:root{
+  --navy:#0f253c; --navy2:#133856; --teal:#0a7c8c; --teal-soft:#e8f6f8;
+  --bg:#f4f7fa; --panel:#ffffff; --ink:#172b3e; --muted:#5f7386; --line:#e1e8ef;
+  --good:#127857; --good-bg:#e6f6ef;
+  --warn:#9a610b; --warn-bg:#fff4dc;
+  --bad:#c03240; --bad-bg:#ffebed;
+  --info:#1f659c; --info-bg:#e8f3fc;
+  --grey:#5c6f80; --grey-bg:#edf2f6;
+  --radius:14px; --shadow:0 8px 24px rgba(15,37,60,.045);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:13.5px;line-height:1.45}
+button,input,select{font:inherit}
+button{cursor:pointer;transition:all .15s ease}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1680px;margin:auto;padding:20px 24px 64px}
+
+/* Header */
+.hero{background:linear-gradient(115deg,#0d243b 0%,#123654 55%,#0b606e 100%);color:#fff;border-radius:18px;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 12px 28px rgba(13,36,59,.14)}
+.hero-left{max-width:960px}
+.eyebrow{font-size:11px;letter-spacing:1.8px;color:#8be1e8;font-weight:800;text-transform:uppercase}
+.hero h1{font-size:24px;line-height:1.25;margin:6px 0 6px;font-weight:800;letter-spacing:-.4px}
+.hero p{margin:0;color:#cbe2ea;font-size:13px;line-height:1.55}
+.hero-badges{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.badge-live{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 13px;font-size:12px;color:#e8f6f8;font-weight:600;white-space:nowrap}
+.badge-live i{width:8px;height:8px;border-radius:50%;background:#4be3a8;display:inline-block}
+
+/* Panel & Section */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.step-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 10px;flex-wrap:wrap}
+.step-title{display:flex;align-items:center;gap:10px}
+.step-num{background:var(--navy);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:7px;letter-spacing:.5px}
+.step-bar h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+.step-sub{font-size:12px;color:var(--muted)}
+.quick-folder{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--teal);color:var(--teal);padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:750;cursor:pointer}
+.quick-folder:hover,.quick-folder.drag{background:var(--teal-soft)}
+.quick-folder input{display:none}
+
+/* Upload 3 columns */
+.upload-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.drop-card{background:#fff;border:1.5px dashed #b9d0db;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;transition:.18s}
+.drop-card:hover,.drop-card.drag{border-color:var(--teal);background:#f2fbfc}
+.drop-card.loaded{border-style:solid;border-color:#93cfd5;background:linear-gradient(180deg,#ffffff 0%,#f7fcfd 100%)}
+.drop-top{display:flex;align-items:flex-start;gap:12px}
+.drop-ico{width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:15px;flex:0 0 34px}
+.drop-top h3{margin:0 0 3px;font-size:14px;font-weight:800}
+.drop-top p{margin:0;font-size:11.8px;color:var(--muted);line-height:1.45}
+.req-tag{display:inline-block;font-size:10px;font-weight:750;padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:middle}
+.req-tag.opt{background:#eef3f7;color:#5c7285}
+.req-tag.req{background:#e4f4f6;color:#086e7d}
+.drop-actions{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn-file{background:#fff;color:var(--teal);border:1px solid #b5d5dc;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:750;cursor:pointer}
+.btn-file:hover{background:var(--teal-soft)}
+.btn-file input{display:none}
+.stat-pill{margin-left:auto;font-size:11.5px;font-weight:750;color:#2e6f74}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:11px;background:#eef8f9;border:1px solid #c5e3e7;color:#115d66;padding:2px 8px;border-radius:99px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Toolbar & Settings */
+.action-strip{margin-top:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-primary{border:0;background:var(--teal);color:#fff;padding:10px 20px;border-radius:10px;font-weight:750;font-size:13px;box-shadow:0 4px 12px rgba(10,124,140,.22)}
+.btn-primary:hover:not(:disabled){background:#086775}
+.btn-sec{background:#fff;border:1px solid #cfdbe4;color:#2c475c;padding:9px 14px;border-radius:9px;font-weight:700;font-size:12.5px}
+.btn-sec:hover:not(:disabled){background:#f2f7fa}
+.settings-inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-left:auto}
+.set-item{display:flex;align-items:center;gap:6px;font-size:12px;color:#41596c;font-weight:600}
+.set-item input[type=number],.set-item input[type=text]{border:1px solid #cfdce6;border-radius:7px;padding:5px 8px;background:#fff;color:var(--ink);font-size:12px;outline:none}
+.set-item input[type=number]{width:76px}
+.set-item input[type=text]{width:108px}
+.set-item input:focus{border-color:var(--teal)}
+.set-item input[type=checkbox]{accent-color:var(--teal)}
+
+/* Status banners */
+.status-line{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#2c5e6d;font-weight:650}
+.mode-badge{background:#eaf4f6;border:1px solid #c5e1e6;color:#0d5f6b;padding:4px 10px;border-radius:8px;font-size:11.5px;font-weight:750}
+.info-bar{margin-top:8px;padding:9px 14px;background:#f4fafb;border:1px solid #d1e6ea;border-radius:10px;font-size:12px;color:#2a5263;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.err-bar{margin-top:8px;padding:10px 14px;background:#fff1f2;border:1px solid #f4c2c8;border-radius:10px;font-size:12px;color:#9e2838}
+.hide{display:none!important}
+
+/* KPI Grid */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;position:relative;overflow:hidden;cursor:pointer;transition:.15s;text-align:left}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,37,60,.07)}
+.kpi.active{border-color:var(--kpi);box-shadow:0 0 0 2px color-mix(in srgb,var(--kpi) 22%,transparent)}
+.kpi:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--kpi)}
+.kpi .k-lb{font-size:11px;font-weight:700;color:var(--muted)}
+.kpi .k-val{font-size:25px;font-weight:800;line-height:1.2;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .k-sub{font-size:11px;color:#7a8d9c}
+.kpi[data-k=blue]{--kpi:var(--info)}
+.kpi[data-k=good]{--kpi:var(--good)}
+.kpi[data-k=warn]{--kpi:#e29a28}
+.kpi[data-k=bad]{--kpi:var(--bad)}
+.kpi[data-k=purple]{--kpi:#7353ba}
+.kpi[data-k=grey]{--kpi:#7a90a2}
+
+/* Tabs */
+.workspace{margin-top:16px}
+.tab-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab-btn{border:0;background:transparent;padding:10px 15px;font-size:13px;font-weight:750;color:var(--muted);border-bottom:2.5px solid transparent;display:inline-flex;align-items:center;gap:7px;margin-bottom:-1px}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal)}
+.tab-cnt{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#edf3f7;color:#4a6375}
+.tab-btn.active .tab-cnt{background:var(--teal-soft);color:var(--teal)}
+.tab-cnt.alert{background:var(--bad-bg);color:var(--bad)}
+
+/* Filter bar */
+.filter-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap;border-bottom:1px solid #eef2f6;background:#fbfdff}
+.search{outline:none;border:1px solid #d4e0e8;border-radius:8px;padding:8px 11px;font-size:12.5px;min-width:250px;flex:1;max-width:420px;background:#fff}
+.search:focus,.sel:focus{border-color:var(--teal)}
+.sel{outline:none;border:1px solid #d4e0e8;border-radius:8px;padding:8px 10px;font-size:12px;background:#fff;color:var(--ink)}
+.chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#496173;font-weight:600;cursor:pointer}
+.chk-inline input{accent-color:var(--teal)}
+.exp-group{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;text-align:left}
+thead th{background:#f5f8fb;font-size:11px;font-weight:800;color:#577084;text-transform:uppercase;letter-spacing:.025em;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:11px 10px;border-bottom:1px solid #edf2f6;vertical-align:top;font-size:12.2px}
+tbody tr.main-row:hover{background:#f9fcff}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:750}
+.right{text-align:right}
+.tiny{display:block;font-size:11px;color:var(--muted);line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.tiny strong{color:var(--ink)}
+.val-main{font-weight:650;margin-top:3px;line-height:1.35;overflow-wrap:anywhere;max-width:220px}
+.sup-col{max-width:205px;font-weight:700;line-height:1.35}
+.empty-cell{text-align:center;padding:44px 16px!important;color:#7f94a5;font-size:13px}
+
+/* Pills & Tags */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:750;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.good{color:var(--good);background:var(--good-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.pill.info{color:var(--info);background:var(--info-bg)}
+.pill.grey{color:var(--grey);background:var(--grey-bg)}
+.tag-mini{display:inline-block;font-size:10.5px;font-weight:750;padding:2px 6px;border-radius:5px;margin:2px 3px 0 0;white-space:nowrap}
+.tag-mini.warn{background:var(--warn-bg);color:var(--warn)}
+.tag-mini.bad{background:var(--bad-bg);color:var(--bad)}
+.tag-mini.info{background:var(--info-bg);color:var(--info)}
+.tag-mini.good{background:var(--good-bg);color:var(--good)}
+.tag-mini.grey{background:var(--grey-bg);color:var(--grey)}
+
+.btn-detail{border:1px solid #cbe2e6;background:#eff8fa;color:#096e7d;font-weight:750;font-size:11.5px;padding:6px 10px;border-radius:7px;white-space:nowrap}
+.btn-detail:hover{background:#dff2f5}
+
+/* Detail Drawer */
+tr.detail-row{display:none;background:#f7fafd}
+tr.detail-row.open{display:table-row}
+tr.detail-row>td{padding:0!important;border-bottom:2px solid #d5e4ec}
+.detail-box{padding:18px 20px 22px}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #dfe9f0}
+.detail-top h3{margin:0;font-size:14.5px;font-weight:800}
+.meta-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.meta-chip{background:#fff;border:1px solid #d8e4ec;border-radius:8px;padding:5px 10px;font-size:11.5px}
+.meta-chip b{color:var(--ink)}
+.meta-chip.bad{border-color:#f0b8be;background:#fff4f5;color:var(--bad)}
+.meta-chip.warn{border-color:#eed399;background:#fffaf0;color:var(--warn)}
+.meta-chip.good{border-color:#b8e3d2;background:#f2fbf7;color:var(--good)}
+
+.sub-sec-title{margin:16px 0 8px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#33536b;display:flex;align-items:center;gap:8px}
+.sub-tbl{width:100%;border:1px solid #dce6ee;border-radius:10px;overflow:hidden;background:#fff;min-width:1050px}
+.sub-tbl th{background:#f1f6fa;padding:8px 9px;font-size:10.5px}
+.sub-tbl td{padding:9px;font-size:11.8px;border-bottom:1px solid #edf2f6}
+.sub-tbl tr:last-child td{border-bottom:0}
+.plsp-note{margin-top:5px;padding:5px 8px;background:#f2f8fc;border-left:3px solid #2b7bb9;border-radius:4px;font-size:11px;color:#204c6d;line-height:1.4}
+
+.card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.check-card{background:#fff;border:1px solid #dce6ee;border-radius:11px;padding:12px 14px;border-top:3px solid #a9bccb}
+.check-card.good{border-top-color:var(--good)}
+.check-card.warn{border-top-color:#e29a28}
+.check-card.bad{border-top-color:var(--bad)}
+.check-card h4{margin:0 0 8px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #edf2f6;font-size:11.8px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.kv span:last-child{font-weight:700;text-align:right}
+.item-mini{padding:5px 0;border-bottom:1px dashed #edf2f6;font-size:11.5px;line-height:1.45}
+.item-mini:last-child{border-bottom:0}
+
+/* Action List */
+.action-list{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.act-item{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:11px 14px;background:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.act-item.bad{border-left-color:var(--bad);background:#fffdfd}
+.act-item.info{border-left-color:var(--info)}
+.act-main{flex:1;min-width:260px}
+.act-title{font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.act-desc{font-size:12px;color:#475d70;margin-top:4px;line-height:1.5}
+
+.foot-meta{padding:11px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ref-note{margin-top:14px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:11.8px;color:#4b6274;line-height:1.6}
+.ref-note summary{font-weight:750;color:var(--ink);cursor:pointer}
+
+@media(max-width:1220px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .upload-grid{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+  .settings-inline{margin-left:0}
+}
+@media(max-width:600px){
+  .app{padding:12px}
+  .hero{padding:18px}
+  .hero h1{font-size:19px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Gemini AI Integration */
+.ai-btn-top{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:750}
+.ai-btn-top:hover{background:rgba(255,255,255,.26)}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#f4b740;display:inline-block}
+.ai-dot.ready{background:#4be3a8}
+
+.ai-config{margin-top:12px;padding:14px 18px;border:1px solid #c6dfe6;background:linear-gradient(180deg,#f8fdfe 0%,#ffffff 100%)}
+.ai-config-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ai-config-head h3{margin:0;font-size:13.5px;font-weight:800;color:#0e4f5c;display:flex;align-items:center;gap:7px}
+.ai-grid{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-field{display:flex;align-items:center;gap:6px;font-size:12px;color:#395569;font-weight:650}
+.ai-field input[type=password],.ai-field input[type=text],.ai-field select{border:1px solid #c9dae3;border-radius:8px;padding:7px 10px;font-size:12px;background:#fff;color:var(--ink);outline:none}
+.ai-field input[type=password]:focus,.ai-field input[type=text]:focus,.ai-field select:focus{border-color:var(--teal)}
+.ai-key-wrap{display:inline-flex;align-items:center;gap:4px}
+.ai-key-wrap input{width:240px}
+.ai-status-msg{font-size:11.8px;color:#2c5e6d;margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai-privacy-note{font-size:11.3px;color:#556e80;margin-top:6px;line-height:1.45}
+
+.btn-ai{border:1px solid #96cdd7;background:linear-gradient(135deg,#eef9fb 0%,#e5f2ff 100%);color:#0b5f73;font-weight:750;font-size:11.8px;padding:6px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn-ai:hover:not(:disabled){background:linear-gradient(135deg,#dff4f8 0%,#d7ebff 100%);border-color:#0a7c8c}
+.btn-ai.primary-ai{background:linear-gradient(135deg,#0b7485 0%,#1a5b94 100%);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(11,116,133,.2)}
+.btn-ai.primary-ai:hover:not(:disabled){filter:brightness(1.06)}
+
+.ai-panel{margin-top:16px;background:#fff;border:1px solid #c9dfe8;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(15,37,60,.04)}
+.ai-panel-head{padding:11px 14px;background:linear-gradient(90deg,#f0f9fb 0%,#f3f7fd 100%);border-bottom:1px solid #dce9f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ai-panel-title{font-weight:800;font-size:12.5px;color:#0f4f61;display:flex;align-items:center;gap:6px}
+.ai-actions-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ai-custom-bar{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #eef3f7;background:#fbfdff;flex-wrap:wrap}
+.ai-custom-bar input{flex:1;min-width:220px;border:1px solid #d4e0e8;border-radius:8px;padding:7px 10px;font-size:12.2px;outline:none}
+.ai-custom-bar input:focus{border-color:var(--teal)}
+.ai-output{padding:14px 16px;font-size:12.8px;line-height:1.6;color:var(--ink)}
+.ai-output.empty{color:var(--muted);font-size:12px;padding:12px 16px}
+.ai-output h4{margin:10px 0 5px;font-size:13px;color:#0e3e57}
+.ai-output h4:first-child{margin-top:0}
+.ai-output ul,.ai-output ol{margin:5px 0 8px;padding-left:20px}
+.ai-output li{margin-bottom:4px}
+.ai-output code{background:#edf4f8;padding:1px 5px;border-radius:4px;font-size:11.8px;color:#0b5666}
+.ai-output pre{background:#f3f7fa;border:1px solid #dce6ee;border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:11.5px;white-space:pre-wrap}
+.ai-out-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid #edf2f6;background:#fafcfd;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.ai-loading{display:inline-flex;align-items:center;gap:8px;color:#0a6c7b;font-weight:700}
+.ai-spin{width:14px;height:14px;border:2px solid #b5dfe6;border-top-color:#0a7c8c;border-radius:50%;animation:aispin .8s linear infinite;display:inline-block}
+@keyframes aispin{to{transform:rotate(360deg)}}
+
+/* Modal for Report-row AI & Payload Preview */
+.modal-bg{position:fixed;inset:0;background:rgba(12,28,44,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:999}
+.modal-bg.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:780px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(10,25,40,.28)}
+.modal-head{padding:14px 18px;background:#f4f9fb;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal-head h3{margin:0;font-size:14.5px;font-weight:800;color:var(--navy)}
+.modal-body{padding:16px 18px;overflow-y:auto;flex:1}
+.modal-foot{padding:10px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:#fafcfd}
+
+@media print{
+  .ai-config,.ai-btn-top,.ai-actions-row,.ai-custom-bar,.ai-out-tools,.modal-bg{display:none!important}
+  .hero-badges,.step-bar,.upload-grid,.action-strip,.filter-bar,.btn-detail,.ref-note{display:none!important}
+  body{background:#fff}
+  .panel{box-shadow:none;border:1px solid #ccc}
+  tr.detail-row{display:table-row!important}
+}
+</style>
+</head>
+<body>
+<main class="app">
+
+<header class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Bệnh viện Chợ Rẫy · Hệ thống đối chiếu 3 nguồn</div>
+    <h1>Đối chiếu Hóa đơn XML · Kho Quyết định thầu · Báo cáo nhập</h1>
+    <p>Kiểm tra tự động và độc lập: <strong>Quyết định · Số Visa/ĐKLH · Số &amp; Ngày hợp đồng · Đơn giá sau VAT · SL tồn thầu · MST Người mua</strong> và đối chiếu chéo với <strong>Báo cáo nhập</strong> (Tên hàng, Tổng tiền, Ngày HĐ, Lot/Date, Cấu phần khớp, Hóa đơn thiếu XML).</p>
+  </div>
+  <div class="hero-badges">
+    <div class="badge-live"><i></i> Đối chiếu cứng 100% cục bộ</div>
+    <button class="ai-btn-top" id="toggleAiCfgBtn" type="button"><span class="ai-dot" id="aiDot"></span> <span id="aiTopLabel">Cài đặt Gemini AI</span></button>
+  </div>
+</header>
+
+<div class="step-bar">
+  <div class="step-title">
+    <span class="step-num">01</span>
+    <h2>Nạp dữ liệu đối chiếu</h2>
+    <span class="step-sub">Hỗ trợ đủ 3 nguồn, hoặc chỉ 2 nguồn (Kho + XML, hoặc Kho + Báo cáo nhập).</span>
+  </div>
+  <label class="quick-folder" id="allZone" title="Tự động phân loại file Kho QĐ thầu, các file XML và Báo cáo nhập Excel trong thư mục">
+    ⇪ Nạp nhanh cả thư mục <span id="allCount" style="font-weight:600;opacity:.8"></span>
+    <input type="file" id="allFolder" webkitdirectory multiple>
+  </label>
+</div>
+
+<section class="upload-grid">
+  <div class="drop-card" id="masterZone">
+    <div>
+      <div class="drop-top">
+        <div class="drop-ico">1</div>
+        <div>
+          <h3>Kho Quyết định thầu <span class="req-tag req">Bắt buộc</span></h3>
+          <p>File <code>kho_quyet_dinh_thau_chi_tiet.xlsx</code> (dòng 3 mã trường, dữ liệu từ dòng 5).</p>
+        </div>
+      </div>
+      <div class="chips" id="masterChips"></div>
+    </div>
+    <div class="drop-actions">
+      <label class="btn-file">Chọn file Kho<input type="file" id="masterFile" accept=".xlsx,.xlsm"></label>
+      <span class="stat-pill" id="masterCount">0 file</span>
+    </div>
+  </div>
+
+  <div class="drop-card" id="xmlZone">
+    <div>
+      <div class="drop-top">
+        <div class="drop-ico">2</div>
+        <div>
+          <h3>Hóa đơn điện tử XML <span class="req-tag opt">Trước / Sau nhập</span></h3>
+          <p>Chọn nhiều file <code>.xml</code> hoặc cả thư mục chứa hóa đơn điện tử (chuẩn NĐ 123).</p>
+        </div>
+      </div>
+      <div class="chips" id="xmlChips"></div>
+    </div>
+    <div class="drop-actions">
+      <label class="btn-file">Chọn file XML<input type="file" id="xmlFiles" accept=".xml" multiple></label>
+      <label class="btn-file">Chọn thư mục<input type="file" id="xmlFolder" webkitdirectory multiple></label>
+      <span class="stat-pill" id="xmlCount">0 XML</span>
+    </div>
+  </div>
+
+  <div class="drop-card" id="reportZone">
+    <div>
+      <div class="drop-top">
+        <div class="drop-ico">3</div>
+        <div>
+          <h3>Báo cáo nhập NCC <span class="req-tag opt">Tùy chọn</span></h3>
+          <p>File <code>Báo cáo nhập theo nhà cung cấp.xlsx</code> để kiểm tra sau nhập &amp; tìm thiếu XML.</p>
+        </div>
+      </div>
+      <div class="chips" id="reportChips"></div>
+    </div>
+    <div class="drop-actions">
+      <label class="btn-file">Chọn Báo cáo<input type="file" id="reportFiles" accept=".xlsx,.xlsm" multiple></label>
+      <span class="stat-pill" id="reportCount">0 file</span>
+    </div>
+  </div>
+</section>
+
+<div class="panel action-strip">
+  <button class="btn-primary" id="analyzeBtn">Thực hiện đối chiếu</button>
+  <button class="btn-sec" id="clearBtn">Làm mới</button>
+  <div class="settings-inline">
+    <label class="set-item"><input type="checkbox" id="autoAnalyze" checked> Tự chạy khi đủ file</label>
+    <label class="set-item" title="Dung sai chênh lệch tổng tiền hóa đơn XML so với Báo cáo nhập">Dung sai tổng tiền (₫) <input type="number" id="moneyTol" value="5" min="0"></label>
+    <label class="set-item" title="Dung sai đơn giá sau VAT của XML so với Giá nhập sau VAT trên Kho">Dung sai đơn giá (₫) <input type="number" id="priceTol" value="10" min="0"></label>
+    <label class="set-item" title="Kiểm tra MST Người mua trên XML (để trống nếu bỏ qua)">MST Người mua <input type="text" id="buyerTax" value="0301465062" placeholder="0301465062"></label>
+    <label class="set-item"><input type="checkbox" id="strictLotExp" checked> Cảnh báo lệch HSD</label>
+  </div>
+</div>
+
+<section class="panel ai-config hide" id="aiConfigPanel">
+  <div class="ai-config-head">
+    <h3>✦ Cấu hình Trợ lý Gemini AI (Kết nối trực tiếp từ trình duyệt)</h3>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn-sec" id="testAiBtn" type="button" style="padding:5px 11px;font-size:11.8px">Kiểm tra kết nối</button>
+      <button class="btn-sec" id="closeAiCfgBtn" type="button" style="padding:5px 11px;font-size:11.8px">Thu gọn</button>
+    </div>
+  </div>
+  <div class="ai-grid">
+    <label class="ai-field">Gemini API Key:
+      <span class="ai-key-wrap">
+        <input type="password" id="aiApiKey" placeholder="AIzaSy..." autocomplete="off">
+        <button class="btn-sec" id="showKeyBtn" type="button" style="padding:6px 9px;font-size:11.5px">Hiện</button>
+      </span>
+    </label>
+    <label class="ai-field">Model:
+      <select id="aiModelSel">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh · Khuyên dùng)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro (Phân tích sâu)</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash (Dự phòng)</option>
+        <option value="custom">Tự nhập tên model…</option>
+      </select>
+    </label>
+    <input type="text" id="aiModelCustom" class="hide" placeholder="vd: gemini-2.5-flash" style="border:1px solid #c9dae3;border-radius:8px;padding:7px 10px;font-size:12px;width:190px">
+    <button class="btn-primary" id="saveAiBtn" type="button" style="padding:7px 14px;font-size:12px">Lưu khóa cục bộ</button>
+    <button class="btn-sec" id="delAiBtn" type="button" style="padding:7px 12px;font-size:12px">Xóa khóa</button>
+  </div>
+  <div class="ai-grid" style="margin-top:10px">
+    <label class="chk-inline"><input type="checkbox" id="aiMaskVendor"> Ẩn tên công ty khi gửi AI (chỉ giữ MST &amp; mã hàng)</label>
+    <label class="chk-inline"><input type="checkbox" id="aiPreviewBeforeSend"> Xem trước dữ liệu JSON trước khi gửi sang Gemini</label>
+  </div>
+  <div class="ai-status-msg" id="aiStatusMsg">Chưa lưu API Key. Lấy khóa miễn phí tại Google AI Studio (aistudio.google.com/apikey).</div>
+  <div class="ai-privacy-note">🔒 <strong>Nguyên tắc bảo mật:</strong> Khóa API chỉ lưu trong <code>localStorage</code> trên máy tính này. Công cụ chỉ gửi duy nhất hóa đơn/dòng đang chọn cùng tối đa 8 dòng ứng viên kho liên quan — <strong>không bao giờ gửi toàn bộ file kho Excel</strong>.</div>
+</section>
+
+<div class="status-line">
+  <span id="progress">Chưa nạp dữ liệu. Hãy chọn Kho Quyết định thầu cùng Hóa đơn XML và/hoặc Báo cáo nhập.</span>
+  <span id="modeBadge" class="mode-badge hide"></span>
+</div>
+<div id="colBanner" class="info-bar hide"></div>
+<div id="errorBox" class="err-bar hide"></div>
+
+<section class="kpis" id="kpiBar">
+  <button class="kpi" data-k="blue" data-filter="all">
+    <div class="k-lb">Hóa đơn XML</div>
+    <div class="k-val" id="kXml">0</div>
+    <div class="k-sub" id="kXmlSub">Đã đọc thành công</div>
+  </button>
+  <button class="kpi" data-k="good" data-filter="good">
+    <div class="k-lb">Khớp hoàn toàn</div>
+    <div class="k-val" id="kGood">0</div>
+    <div class="k-sub">Đạt trước &amp; sau nhập</div>
+  </button>
+  <button class="kpi" data-k="warn" data-filter="warn">
+    <div class="k-lb">Cần kiểm tra</div>
+    <div class="k-val" id="kWarn">0</div>
+    <div class="k-sub">Thiếu / cảnh báo / nhiều ứng viên</div>
+  </button>
+  <button class="kpi" data-k="bad" data-filter="bad">
+    <div class="k-lb">Sai lệch</div>
+    <div class="k-val" id="kBad">0</div>
+    <div class="k-sub">Sai QĐ, Visa, HĐ, Giá, Ngày, Tiền</div>
+  </button>
+  <button class="kpi" data-k="purple" data-filter="missing_xml">
+    <div class="k-lb">Báo cáo thiếu XML</div>
+    <div class="k-val" id="kMissXml">0</div>
+    <div class="k-sub" id="kRepSub">Chưa nạp báo cáo nhập</div>
+  </button>
+  <button class="kpi" data-k="grey" data-filter="master_info">
+    <div class="k-lb">Dòng Kho tham chiếu</div>
+    <div class="k-val" id="kMaster">0</div>
+    <div class="k-sub" id="kMasterSub">Gồm dòng hiệu lực &amp; khóa</div>
+  </button>
+</section>
+
+<section class="panel workspace">
+  <div class="tab-header">
+    <div class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="xml">1. Hóa đơn XML <span class="tab-cnt" id="cntTabXml">0</span></button>
+      <button class="tab-btn" data-tab="report">2. Báo cáo nhập ↔ Kho QĐ <span class="tab-cnt" id="cntTabRep">0</span></button>
+      <button class="tab-btn" data-tab="actions">3. Vấn đề cần xử lý <span class="tab-cnt" id="cntTabAct">0</span></button>
+    </div>
+    <div class="exp-group" style="padding-bottom:8px">
+      <button class="btn-sec" id="toggleAllBtn" disabled>Mở rộng tất cả</button>
+      <button class="btn-sec" id="csvSummary" disabled>Xuất CSV Tổng hợp</button>
+      <button class="btn-sec" id="csvDetail" disabled>Xuất CSV Chi tiết</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: XML -->
+  <div id="paneXml">
+    <div class="filter-bar">
+      <input class="search" type="search" id="searchXml" placeholder="Tìm số HĐ, MST, tên NCC, mã hàng, QĐ, visa, hợp đồng, số lô…">
+      <select class="sel" id="statusXml">
+        <option value="all">Tất cả trạng thái</option>
+        <option value="bad">Sai lệch</option>
+        <option value="warn">Cần kiểm tra</option>
+        <option value="good">Khớp hoàn toàn</option>
+      </select>
+      <select class="sel" id="scopeXml">
+        <option value="combined">Đánh giá: Tổng hợp</option>
+        <option value="pre">Chỉ lọc theo Trước nhập (Kho)</option>
+        <option value="post">Chỉ lọc theo Báo cáo nhập</option>
+      </select>
+      <label class="chk-inline"><input type="checkbox" id="onlyProbXml"> Chỉ hiện cần xử lý</label>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Số hóa đơn / Ngày</th>
+            <th>Nhà cung cấp</th>
+            <th>Nhận diện kho</th>
+            <th>1. Quyết định</th>
+            <th>2. Số Visa / ĐKLH</th>
+            <th>3. Hợp đồng &amp; Ngày</th>
+            <th>4. Giá &amp; SL tồn</th>
+            <th>Trước nhập</th>
+            <th>Báo cáo nhập</th>
+            <th>Chi tiết</th>
+          </tr>
+        </thead>
+        <tbody id="xmlBody"><tr><td colspan="10" class="empty-cell">Chưa có dữ liệu đối chiếu Hóa đơn XML.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="foot-meta">
+      <span id="xmlShowCount">0 hóa đơn</span>
+      <span>Nguyên tắc độc lập: Không dùng số QĐ, visa hay hợp đồng đang kiểm tra để tự chọn mặt hàng trong kho.</span>
+    </div>
+  </div>
+
+  <!-- TAB 2: REPORT VS MASTER -->
+  <div id="paneReport" class="hide">
+    <div class="filter-bar">
+      <input class="search" type="search" id="searchRep" placeholder="Tìm số phiếu, số HĐ, MST, mã dược, tên hàng, số thầu, số lô…">
+      <select class="sel" id="statusRep">
+        <option value="all">Tất cả dòng báo cáo</option>
+        <option value="bad">Sai lệch với Kho QĐ</option>
+        <option value="warn">Cần kiểm tra</option>
+        <option value="good">Khớp Kho QĐ</option>
+        <option value="no_xml">Thiếu file XML</option>
+        <option value="special">Đổi Lot-Date / Y cụ tặng</option>
+      </select>
+      <label class="chk-inline"><input type="checkbox" id="onlyProbRep"> Chỉ hiện cần xử lý</label>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Số phiếu / Số HĐ</th>
+            <th>Mã dược &amp; Tên hàng</th>
+            <th>Nhà cung cấp</th>
+            <th>Trạng thái XML</th>
+            <th>Số QĐ (Báo cáo ↔ Kho)</th>
+            <th>Số Visa / ĐKLH</th>
+            <th>Hợp đồng &amp; Hiệu lực</th>
+            <th>Đơn giá &amp; Thành tiền</th>
+            <th>Lot / HSD / Ghi chú</th>
+            <th>Kết luận</th>
+          </tr>
+        </thead>
+        <tbody id="repBody"><tr><td colspan="10" class="empty-cell">Chưa nạp file Báo cáo nhập Excel.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="foot-meta">
+      <span id="repShowCount">0 dòng báo cáo</span>
+      <span>Đối chiếu trực tiếp bằng Mã dược (cột D Báo cáo ↔ cột C Kho QĐ). Hậu tố <code>_TTB2026</code> được tự chuẩn hóa khi so Số QĐ.</span>
+    </div>
+  </div>
+
+  <!-- TAB 3: ACTION LIST -->
+  <div id="paneActions" class="hide">
+    <div class="filter-bar">
+      <input class="search" type="search" id="searchAct" placeholder="Lọc nhanh vấn đề cần xử lý…">
+      <select class="sel" id="catAct">
+        <option value="all">Tất cả nhóm vấn đề</option>
+        <option value="bad">Chỉ lỗi Sai lệch (Đỏ)</option>
+        <option value="warn">Chỉ Cảnh báo / Cần kiểm tra (Vàng)</option>
+        <option value="missing_xml">Hóa đơn thiếu XML</option>
+      </select>
+    </div>
+    <div id="batchAiWrap" style="padding:12px 16px 0" class="hide">
+      <div class="ai-panel" style="margin-top:0">
+        <div class="ai-panel-head">
+          <div class="ai-panel-title">✦ Trợ lý AI Tổng hợp toàn đợt đối chiếu</div>
+          <div class="ai-actions-row">
+            <button class="btn-ai primary-ai" id="aiBatchSummaryBtn" type="button">✦ Phân loại ưu tiên &amp; Hướng xử lý</button>
+            <button class="btn-ai" id="aiBatchVendorBtn" type="button">✦ Gom lỗi theo từng Nhà cung cấp</button>
+          </div>
+        </div>
+        <div id="batchAiOutput" class="ai-output empty">Bấm một nút phía trên để AI tóm tắt danh sách vấn đề theo mức độ ưu tiên hoặc gom lỗi theo từng nhà cung cấp (chỉ gửi tối đa 30 mục lỗi tóm gọn).</div>
+        <div class="ai-out-tools hide" id="batchAiTools">
+          <span id="batchAiMeta"></span>
+          <div style="display:flex;gap:6px">
+            <button class="btn-sec" id="copyBatchAiBtn" type="button" style="padding:4px 10px;font-size:11.5px">Sao chép</button>
+            <button class="btn-sec" id="clearBatchAiBtn" type="button" style="padding:4px 10px;font-size:11.5px">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="action-list" id="actBody">
+      <div class="empty-cell">Chưa có vấn đề nào được ghi nhận.</div>
+    </div>
+  </div>
+</section>
+
+<details class="ref-note">
+  <summary>Quy tắc đối chiếu kỹ thuật &amp; ánh xạ cột dữ liệu</summary>
+  <ul style="margin:8px 0 0;padding-left:18px">
+    <li><strong>Kho Quyết định thầu:</strong> Cột <code>B</code> (Số QĐ), <code>C/E/G</code> (Mã hàng), <code>D/F</code> (Tên hàng), <code>J</code> (Giá nhập sau VAT), <code>O/P</code> (MST &amp; Tên NCC), <code>R</code> (Số visa — tách nhiều mã theo <code>;</code>), <code>AC</code> (Số HĐ), <code>AK</code> (Mã hiệu — tách nhiều mã theo <code>;</code>), <code>AQ/AR</code> (Ngày HĐ &amp; Hết hạn), <code>AS</code> (Ghi chú PLSP/Phụ lục), <code>AV</code> (SL còn lại), <code>AW</code> (Hiệu lực/Khóa).</li>
+    <li><strong>Định danh dòng hàng XML:</strong> Khớp theo tầng trên tập cùng MST nhà cung cấp: (1) Mã hàng → (2) Mã hiệu con → (3) Tên hàng chính xác. Nếu có nhiều bản ghi cùng mã nhưng chỉ 1 bản ghi <code>active = TRUE</code>, hệ thống chọn bản ghi hiệu lực và ghi chú bản ghi khóa. Nếu có gợi ý qua Báo cáo nhập nhưng XML không ghi mã/tên khớp tuyệt đối, vẫn giữ mức <em>Cần kiểm tra</em>.</li>
+    <li><strong>Báo cáo nhập:</strong> Chuẩn hóa số hóa đơn kể cả chuỗi <code>ĐỔI LOT-DATE ... HĐ xxxx (dd/mm/yyyy)</code>, bóc tách cả số lô trong cột <code>Ghi chú</code> (<code>CẤU PHẦN KHỚP</code>), kiểm tra <code>Đơn giá × Số lượng = Thành tiền</code> và đối chiếu trực tiếp với Kho QĐ thầu. Mọi sai khác về Lot/Date được phân loại <em>Cần kiểm tra</em> (không đánh lỗi cứng) theo nghiệp vụ thực tế.</li>
+  </ul>
+</details>
+
+
+<div class="modal-bg" id="aiModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="aiModalTitle">✦ Trợ lý AI</h3>
+      <button class="btn-sec" id="aiModalClose" type="button" style="padding:5px 10px;font-size:12px">Đóng ✕</button>
+    </div>
+    <div class="modal-body" id="aiModalBody"></div>
+    <div class="modal-foot" id="aiModalFoot"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const MAX_FILE = 50 * 1024 * 1024;
+
+const state = {
+  masterFiles: [], xmlFiles: [], reportFiles: [],
+  master: [], masterByCode: new Map(), masterByTax: new Map(),
+  invoices: [], reports: [],
+  xmlResults: [], reportResults: [], actions: [],
+  activeTab: 'xml', allExpanded: false, busy: false,
+  aiCache: new Map(), batchAiRaw: ''
+};
+
+/* ---------- Utilities ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const str = v => String(v ?? '').trim();
+const unique = a => [...new Set(a.filter(x => x !== undefined && x !== null && String(x).trim() !== ''))];
+const nm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+const cleanId = v => str(v).normalize('NFC').toUpperCase().replace(/Đ/g, 'D').replace(/[–—]/g, '-').replace(/\s+/g, '').replace(/[.,;:]+$/, '');
+const nf = s => String(s ?? '').trim().toUpperCase().replace(/Đ/g, 'D').replace(/^0+(?=[A-Z0-9])/, '').replace(/[\s._/-]+/g, '');
+const nfRaw = s => String(s ?? '').trim().toUpperCase().replace(/Đ/g, 'D').replace(/[\s._/-]+/g, '');
+
+const num = x => {
+  if (typeof x === 'number') return Number.isFinite(x) ? x : NaN;
+  let s = String(x ?? '').trim().replace(/\s/g, '');
+  if (!s) return NaN;
+  if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  else if (s.includes(',')) s = s.replace(',', '.');
+  return Number(s);
+};
+const money = x => Number.isFinite(num(x)) ? Math.round(num(x)).toLocaleString('vi-VN') + ' ₫' : '—';
+const fnum = x => Number.isFinite(num(x)) ? num(x).toLocaleString('vi-VN', {maximumFractionDigits: 3}) : '—';
+const fmt = x => (x === undefined || x === null || String(x).trim() === '') ? '—' : String(x);
+
+const normTax = s => {
+  let d = String(s ?? '').replace(/[^0-9]/g, '');
+  if (d.length === 9) d = '0' + d;
+  return d;
+};
+const normInv = s => {
+  let x = String(s ?? '').trim();
+  const m = x.match(/(?:HĐ|HD|HÓA\s*ĐƠN|HOA\s*DON)\s*[:.#_-]?\s*0*(\d+)\b/i);
+  if (m) return m[1];
+  x = x.replace(/\s/g, '').toUpperCase();
+  return /^\d+$/.test(x) ? x.replace(/^0+(?=\d)/, '') : x;
+};
+const matchKey = (tax, no) => normTax(tax) + '|' + normInv(no);
+
+const extractNoteInvDate = s => {
+  const m = String(s ?? '').match(/(?:HĐ|HD|HÓA\s*ĐƠN|HOA\s*DON)[^()]*\(\s*(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\s*\)/i);
+  return m ? dateText(m[1]) : '';
+};
+
+function dateText(v) {
+  const s = String(v ?? '').trim();
+  if (!s) return '';
+  let m = s.match(/^(\d{4})[/.-](\d\d?)[/.-](\d\d?)(?:[T\s]|$)/);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  m = s.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})(?:\s|$)/);
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  m = s.match(/^(\d\d?)[/.-](\d\d?)[/.-](\d{2})(?:\s|$)/);
+  if (m) {
+    const yy = Number(m[3]);
+    return `${yy >= 70 ? 1900 + yy : 2000 + yy}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  }
+  m = s.match(/ng[àa]y\s*(\d{1,2})\s*th[áa]ng\s*(\d{1,2})\s*n[ăa]m\s*(\d{4})/i);
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  m = s.match(/^(20\d{2})(\d{2})(\d{2})$/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d\d?)[/.-](\d{4})$/);
+  if (m) return `${m[2]}-${m[1].padStart(2, '0')}`;
+  return s;
+}
+function dateExcel(x) {
+  if (x == null || x === '') return '';
+  if (typeof x === 'number' && x > 12000 && x < 100000) {
+    return new Date(Date.UTC(1899, 11, 30) + Math.floor(x + 1e-6) * 86400000).toISOString().slice(0, 10);
+  }
+  if (typeof x === 'string' && /^\d{5}(\.\d+)?$/.test(x.trim())) {
+    const n = Number(x.trim());
+    if (n > 12000 && n < 100000) return new Date(Date.UTC(1899, 11, 30) + Math.floor(n + 1e-6) * 86400000).toISOString().slice(0, 10);
+  }
+  return dateText(x);
+}
+function validFullDate(v) {
+  const x = dateExcel(v);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(x)) return '';
+  const d = new Date(x + 'T00:00:00Z');
+  return !isNaN(d) && d.toISOString().slice(0, 10) === x ? x : '';
+}
+function printDate(s) {
+  const d = dateText(s);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
+  if (/^\d{4}-\d{2}$/.test(d)) return `${d.slice(5, 7)}/${d.slice(0, 4)}`;
+  return fmt(s);
+}
+function dayDiff(d1, d2) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d1) || !/^\d{4}-\d{2}-\d{2}$/.test(d2)) return NaN;
+  const t1 = Date.UTC(+d1.slice(0, 4), +d1.slice(5, 7) - 1, +d1.slice(8, 10));
+  const t2 = Date.UTC(+d2.slice(0, 4), +d2.slice(5, 7) - 1, +d2.slice(8, 10));
+  return Math.round((t1 - t2) / 86400000);
+}
+const statusOf = list => list.some(x => x === 'bad' || x?.status === 'bad') ? 'bad' : list.some(x => x === 'warn' || x?.status === 'warn') ? 'warn' : list.length ? 'good' : 'warn';
+
+function similarity(a, b) {
+  const aa = nm(a), bb = nm(b);
+  if (!aa || !bb) return 0;
+  if (aa === bb) return 1;
+  if (aa.includes(bb) || bb.includes(aa)) return 0.92;
+  const as = new Set(aa.split(' ').filter(x => x.length > 1));
+  const bs = new Set(bb.split(' ').filter(x => x.length > 1));
+  if (!as.size || !bs.size) return 0;
+  let same = 0;
+  for (const w of as) if (bs.has(w)) same++;
+  return (2 * same) / (as.size + bs.size);
+}
+
+// Chuẩn hóa số quyết định từ báo cáo nhập (vd: "2701/QĐ-BVCR_TTB2026" -> "2701/QĐ-BVCR")
+const stripDecisionSuffix = s => str(s).replace(/_TTB\d{2,4}\b/i, '').trim();
+
+/* ---------- XML DOM Helpers ---------- */
+const localChildren = (node, name) => node ? Array.from(node.children || []).filter(x => x.localName === name || x.nodeName === name) : [];
+const child = (node, name) => localChildren(node, name)[0] || null;
+const t = (node, name) => child(node, name)?.textContent?.trim() || '';
+const descendants = (node, name) => node ? Array.from(node.getElementsByTagName('*')).filter(e => e.localName === name || e.nodeName === name) : [];
+const parseDoc = xmlStr => {
+  const d = new DOMParser().parseFromString(xmlStr, 'application/xml');
+  if (d.getElementsByTagName('parsererror').length) throw new Error('XML không đúng định dạng');
+  return d;
+};
+function decodeBytes(buf) {
+  const b = new Uint8Array(buf);
+  if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(b.subarray(2));
+  if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(b.subarray(2));
+  return new TextDecoder('utf-8').decode(b);
+}
+
+/* ---------- Text Extraction (Lot, HSD, Quyết định, Visa, Hợp đồng) ---------- */
+const fullDatePattern = String.raw`(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2}|ng[aà]y\s*\d{1,2}\s*th[aá]ng\s*\d{1,2}\s*n[aă]m\s*\d{4})`;
+
+function extractLotsFromText(text) {
+  const s = String(text || ''), out = [];
+  const rx = /(?:\bLOT(?:\s*NO\.?|\s*NUMBER)?|\bS[ỐO]\s*L[ÔO](?:\s*SX)?|\bL[ÔO]\s*SX|\bBATCH(?:\s*NO\.?)?|\bS\/N|\bSERIAL)\s*[:：#=-]?\s*([A-Z0-9][A-Z0-9._/-]{0,32}(?:\s*[;,]\s*[A-Z0-9][A-Z0-9._/-]{0,32})*)/gi;
+  let m;
+  while ((m = rx.exec(s)) !== null) {
+    m[1].replace(/[.,;:]$/, '').split(/[;,]/).map(x => x.trim()).filter(Boolean).forEach(code => {
+      if (!/^(NO|NUMBER|SX|DATE|HSD|EXP)$/i.test(code) && !out.includes(code)) out.push(code);
+    });
+  }
+  return out;
+}
+function extractExpiriesFromText(text) {
+  const s = String(text || ''), out = [];
+  if (/(?:HSD|hạn\s*(?:sử\s*dụng|dùng))\s*[:：]?\s*(?:vô\s*thời\s*hạn|không\s*có\s*hạn)/i.test(s)) out.push('VÔ THỜI HẠN');
+  const rx = /(?:\bHSD|hạn\s*(?:sử\s*dụng|dùng)|\bEXP(?:IRY)?(?:\s*DATE)?|\bDATE)\s*[:：#=-]?\s*((?:\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})|(?:\d{4}[/.-]\d{1,2}[/.-]\d{1,2})|(?:\d{1,2}[/.-]\d{4}))/gi;
+  let m;
+  while ((m = rx.exec(s)) !== null) {
+    const d = dateText(m[1]);
+    if (d && !out.includes(d)) out.push(d);
+  }
+  return out;
+}
+// Bóc tách cấu phần khớp trong cột Ghi chú của Báo cáo nhập: "CẤU PHẦN KHỚP: 276217700 (30/04/2031); 225254900 (31/12/2035)"
+function extractComponentLots(note) {
+  const s = str(note);
+  if (!/CẤU\s*PHẦN|CAU\s*PHAN/i.test(s)) return [];
+  const body = s.replace(/^.*?(?:CẤU\s*PHẦN[^:]*:|CAU\s*PHAN[^:]*:)/i, '');
+  const items = [];
+  for (const part of body.split(/[;]/)) {
+    const p = part.trim();
+    if (!p) continue;
+    const m = p.match(/^([A-Z0-9._/-]{2,32})(?:\s*\(\s*([^)]+)\s*\))?/i);
+    if (m) items.push({lot: m[1].trim(), exp: m[2] ? dateText(m[2].trim()) : ''});
+  }
+  return items;
+}
+function extractDecisionsFromText(text) {
+  const s = String(text || ''), out = [];
+  const pushU = val => {
+    const clean = stripDecisionSuffix(String(val || '').replace(/^[.,;:\s-]+|[.,;:\s-]+$/g, ''));
+    if (!clean || !/\d/.test(clean) || /^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}$/.test(clean)) return;
+    if (/^(SO|SỐ|NGAY|NGÀY|TRUNG|TRÚNG|THAU|THẦU|HOP|HỢP|DONG|ĐỒNG|HD|HĐ|GOI|GÓI)$/i.test(clean)) return;
+    if (!out.some(x => nf(x) === nf(clean))) out.push(clean);
+  };
+  const stdRx = /\b(\d{1,6}(?:\s*\/\s*\d{2,4})?\s*\/\s*Q[ĐD]\s*[-–—]?\s*[A-Z0-9._-]+(?:\/\d{2,4})?)\b/gi;
+  let m;
+  while ((m = stdRx.exec(s)) !== null) pushU(m[1].replace(/\s+/g, ''));
+  const kwRx = /(?:\bQUYẾT\s*ĐỊNH(?:\s+(?:PHÊ\s*DUYỆT|TRÚNG\s*THẦU|MUA\s*SẮM|KQLCNT|KẾT\s*QUẢ(?:\s+LỰA\s*CHỌN\s+NHÀ\s*THẦU)?)){0,3}|\bQUYET\s*DINH(?:\s+(?:PHE\s*DUYET|TRUNG\s*THAU|MUA\s*SAM|KQLCNT)){0,3}|\bQ[ĐD]\s*(?:TRÚNG\s*THẦU|TRUNG\s*THAU|PHÊ\s*DUYỆT|PHE\s*DUYET|THẦU|THAU|MUA\s*SẮM)?|\bSỐ\s*Q[ĐD]|\bSO\s*Q[ĐD]|\bQ[ĐD]\s*SỐ|\bQ[ĐD]\s*SO|\bTHEO\s*Q[ĐD]|\bQ[ĐD]TT|\bSỐ\s*THẦU|\bSO\s*THAU)\s*(?:SỐ|SO)?\s*[:：.#=-]?\s*([0-9A-Z][0-9A-ZĐ._/-]{0,35})/gi;
+  while ((m = kwRx.exec(s)) !== null) pushU(m[1]);
+  return out;
+}
+function parseDecisionNum(s) {
+  const core = stripDecisionSuffix(s).split(/\b(?:ngày|ngay)\b/i)[0].replace(/^(?:căn\s*cứ\s*|theo\s*)?(?:số\s*thầu|quyết\s*định|số\s*qđ|qđtt|qđ|qd)\s*(?:số|so)?\s*[:：.#=-]?\s*/i, '').trim();
+  const m = core.match(/^0*(\d{1,7})(?:[^0-9]|$)/);
+  return m ? m[1] : '';
+}
+function extractVisasFromNote(note) {
+  const s = str(note), out = [];
+  if (!s) return out;
+  const rx = /\b(\d{5,12}\s*(?:ĐKLH|DKLH|NK|\/PCBB|\/PCBA|\/PCB)[A-ZĐ0-9/_-]*)\b/gi;
+  let m;
+  while ((m = rx.exec(s)) !== null) {
+    const v = m[1].replace(/\s+/g, '');
+    if (!out.some(x => cleanId(x) === cleanId(v))) out.push(v);
+  }
+  return out;
+}
+function parseVatRate(raw) {
+  const s = str(raw).toUpperCase();
+  if (!s || /KCT|KKKNT|KHONG|KHÔNG/.test(s)) return 0;
+  const m = s.match(/(\d+(?:[.,]\d+)?)/);
+  if (!m) return 0;
+  const v = Number(m[1].replace(',', '.'));
+  return Number.isFinite(v) ? (v > 1 ? v / 100 : v) : 0;
+}
+
+/* ---------- XLSX Reader (Pure JS) ---------- */
+async function unzipXlsx(buffer) {
+  const dv = new DataView(buffer), uint = new Uint8Array(buffer);
+  let eocd = -1;
+  for (let i = dv.byteLength - 22; i >= Math.max(0, dv.byteLength - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('File không đúng định dạng XLSX');
+  const count = dv.getUint16(eocd + 10, true);
+  let at = dv.getUint32(eocd + 16, true);
+  const zip = {}, td = new TextDecoder('utf-8');
+  for (let i = 0; i < count; i++) {
+    if (dv.getUint32(at, true) !== 0x02014b50) throw new Error('Cấu trúc ZIP lỗi');
+    const method = dv.getUint16(at + 10, true), comp = dv.getUint32(at + 20, true),
+      nlen = dv.getUint16(at + 28, true), elen = dv.getUint16(at + 30, true),
+      clen = dv.getUint16(at + 32, true), local = dv.getUint32(at + 42, true);
+    const path = td.decode(uint.subarray(at + 46, at + 46 + nlen));
+    at += 46 + nlen + elen + clen;
+    if (!/^(xl\/(sharedStrings|workbook)\.xml|xl\/_rels\/workbook\.xml\.rels|xl\/worksheets\/sheet\d+\.xml)$/i.test(path)) continue;
+    const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
+    const sub = uint.subarray(start, start + comp);
+    let bytes;
+    if (method === 0) bytes = sub;
+    else if (method === 8) {
+      const st = new Blob([sub]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      bytes = new Uint8Array(await new Response(st).arrayBuffer());
+    } else throw new Error('Kiểu nén XLSX không hỗ trợ');
+    zip[path.toLowerCase()] = td.decode(bytes);
+  }
+  return zip;
+}
+function excelCol(s) {
+  let n = 0;
+  for (const c of s.toUpperCase()) { if (c < 'A' || c > 'Z') break; n = n * 26 + c.charCodeAt(0) - 64; }
+  return n - 1;
+}
+function parseSheet(xml, shared) {
+  const d = parseDoc(xml), rows = [];
+  for (const r of descendants(d, 'row')) {
+    const cells = {};
+    for (const c of localChildren(r, 'c')) {
+      const ref = c.getAttribute('r') || '', letter = ref.match(/^[A-Z]+/i)?.[0];
+      if (!letter) continue;
+      const col = excelCol(letter), typ = c.getAttribute('t') || '', v = t(c, 'v');
+      let val = '';
+      if (typ === 's') val = shared[Number(v)] ?? '';
+      else if (typ === 'inlineStr') val = child(c, 'is')?.textContent || '';
+      else if (typ === 'b') val = (v === '1' || v.toLowerCase() === 'true');
+      else if (typ === 'str' || typ === 'e') val = v;
+      else if (v !== '') val = Number.isFinite(Number(v)) ? Number(v) : v;
+      cells[col] = val;
+    }
+    rows.push({row: Number(r.getAttribute('r') || rows.length + 1), cells});
+  }
+  return rows;
+}
+function getSheetEntries(zip) {
+  const relMap = {};
+  if (zip['xl/_rels/workbook.xml.rels']) {
+    const rd = parseDoc(zip['xl/_rels/workbook.xml.rels']);
+    for (const rel of descendants(rd, 'Relationship')) {
+      const id = rel.getAttribute('Id'), target = rel.getAttribute('Target') || '';
+      if (id && target) relMap[id] = ('xl/' + target.replace(/^\/?xl\//i, '')).toLowerCase();
+    }
+  }
+  const entries = [];
+  if (zip['xl/workbook.xml']) {
+    const wd = parseDoc(zip['xl/workbook.xml']);
+    for (const sh of descendants(wd, 'sheet')) {
+      const name = sh.getAttribute('name') || 'Sheet';
+      const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+      const path = relMap[rid];
+      if (path && zip[path]) entries.push({name, path});
+    }
+  }
+  if (!entries.length) {
+    Object.keys(zip).filter(x => /^xl\/worksheets\/sheet\d+\.xml$/i.test(x))
+      .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]))
+      .forEach((p, idx) => entries.push({name: 'Sheet' + (idx + 1), path: p}));
+  }
+  return entries;
+}
+
+/* ---------- 1. Read Master (Kho Quyết định thầu) ---------- */
+async function readMaster(file) {
+  if (file.size > MAX_FILE) throw new Error('File kho vượt 50 MB');
+  const zip = await unzipXlsx(await file.arrayBuffer()), shared = [];
+  if (zip['xl/sharedstrings.xml']) {
+    for (const si of descendants(parseDoc(zip['xl/sharedstrings.xml']), 'si')) shared.push(si.textContent || '');
+  }
+  const master = [];
+  let found = false;
+  for (const sh of getSheetEntries(zip)) {
+    const rows = parseSheet(zip[sh.path], shared);
+    const head = rows.find(x => Object.values(x.cells).includes('quyetDinhThauId[quyetDinhThau]') && Object.values(x.cells).includes('soHopDong'));
+    if (!head) continue;
+    found = true;
+    const col = Object.fromEntries(Object.entries(head.cells).map(([i, v]) => [str(v), Number(i)]));
+    // Đọc thêm dòng 4 (nhãn tiếng Việt) cho các cột không có mã trường ở dòng 3 (D, P, Y, AA, AT, AU, AV)
+    const labelRow = rows.find(x => x.row === head.row + 1)?.cells || {};
+    const findLabelCol = rx => {
+      for (const [idx, val] of Object.entries(labelRow)) {
+        if (rx.test(nm(String(val || '').split(/\r?\n/)[0]))) return Number(idx);
+      }
+      return undefined;
+    };
+    const idxTenHang = findLabelCol(/^ten hang hoa$/) ?? 3;
+    const idxTenNCC = findLabelCol(/^ten nha cung cap$/) ?? 15;
+    const idxXuatXu = findLabelCol(/^ten xuat xu$/) ?? 24;
+    const idxNSX = findLabelCol(/^ten nha san xuat$/) ?? 26;
+    const idxDaNhap = findLabelCol(/da nhap/) ?? 45;
+    const idxTraLai = findLabelCol(/da tra lai/) ?? 46;
+    const idxConLai = findLabelCol(/con lai/) ?? 47;
+
+    const req = ['quyetDinhThauId[quyetDinhThau]', 'dichVuId[ma]', 'nhaCungCapId[ma]', 'soVisa', 'soHopDong', 'ngayHopDong'];
+    const miss = req.filter(k => col[k] === undefined);
+    if (miss.length) throw new Error('Thiếu cột kho: ' + miss.join(', '));
+
+    for (const r of rows.filter(x => x.row > head.row + 1)) {
+      const c = r.cells, get = k => col[k] !== undefined ? c[col[k]] : '';
+      const decision = str(get('quyetDinhThauId[quyetDinhThau]'));
+      const code = str(get('dichVuId[ma]'));
+      if (!decision || !code) continue;
+      const rawModels = str(get('maKyHieu'));
+      const models = unique(rawModels.split(/[;,\n]+/).map(x => x.replace(/\.$/, '').trim()).filter(x => x.length >= 2));
+      const rawVisa = str(get('soVisa'));
+      const visas = unique(rawVisa.split(/[;,\n]+/).map(str).filter(Boolean));
+      const note = str(get('ghiChu'));
+      const noteVisas = extractVisasFromNote(note);
+      const actRaw = get('active');
+      const isActive = !([0, false, '0', 'false', 'FALSE'].includes(actRaw));
+      master.push({
+        file: file.name, sheet: sh.name, row: r.row, id: str(c[0]),
+        decision, code,
+        codes: unique([code, str(get('maTrungThau')), str(get('maDauThau'))]),
+        names: unique([str(c[idxTenHang]), str(get('tenTrungThau'))]),
+        tax: normTax(get('nhaCungCapId[ma]')),
+        supplier: str(c[idxTenNCC]),
+        visa: rawVisa, visas, noteVisas,
+        contract: str(get('soHopDong')),
+        contractDate: validFullDate(get('ngayHopDong')),
+        end: validFullDate(get('ngayHetHanHopDong')),
+        modelRaw: rawModels, models,
+        priceVat: num(get('giaNhapSauVat')),
+        slThau: num(get('soLuongThau')),
+        slDuocMua: num(get('soLuongDuocPhepMua')),
+        slDaNhap: num(c[idxDaNhap]),
+        slTraLai: num(c[idxTraLai]),
+        slConLai: num(c[idxConLai]),
+        quyCach: str(get('quyCach')),
+        xuatXu: str(c[idxXuatXu]),
+        nsx: str(c[idxNSX]),
+        active: isActive, note
+      });
+    }
+  }
+  if (!found || !master.length) throw new Error('Không tìm thấy cấu trúc kho quyết định thầu (dòng mã trường 3)');
+  return master;
+}
+
+/* ---------- 2. Read Report (Báo cáo nhập NCC) ---------- */
+function findReportHeader(rows) {
+  for (let j = 0; j < Math.min(rows.length, 60); j++) {
+    const cc = rows[j].cells, col = {}, rawHeader = {};
+    for (const [k, v] of Object.entries(cc)) {
+      const n = nm(v);
+      if (n) { col[n] = Number(k); rawHeader[Number(k)] = str(v); }
+    }
+    const no = col['so hoa don'] ?? col['so h don'] ?? col['so hd'];
+    const name = col['ten duoc ten hoat chat'] ?? col['ten trung thau'] ?? col['ten hang'] ?? col['ten vat tu'];
+    const qty = col['so luong'];
+    if (no != null && name != null && qty != null) return {index: j, columns: col, rawHeader};
+  }
+  return null;
+}
+const findCol = (cols, names, rx) => {
+  for (const n of names) { const k = cols[nm(n)]; if (k !== undefined) return k; }
+  if (rx) for (const [k, idx] of Object.entries(cols)) if (rx.test(k)) return idx;
+  return undefined;
+};
+const pickCol = (row, idx) => idx !== undefined ? row.cells[idx] : '';
+
+async function readReport(file) {
+  if (file.size > MAX_FILE) throw new Error('File báo cáo vượt 50 MB: ' + file.name);
+  const zip = await unzipXlsx(await file.arrayBuffer()), shared = [];
+  if (zip['xl/sharedstrings.xml']) {
+    for (const si of descendants(parseDoc(zip['xl/sharedstrings.xml']), 'si')) shared.push(si.textContent || '');
+  }
+  const out = [];
+  for (const sh of getSheetEntries(zip)) {
+    const rows = parseSheet(zip[sh.path], shared);
+    const head = findReportHeader(rows);
+    if (!head) continue;
+    const c = head.columns;
+    const iPhieu = findCol(c, ['Số phiếu', 'Phiếu nhập']);
+    const iSoThau = findCol(c, ['Số thầu', 'Số QĐ thầu', 'Quyết định', 'Số quyết định'], /\b(so thau|quyet dinh|so qd)\b/);
+    const iMaDuoc = findCol(c, ['Mã dược', 'Mã hàng', 'Mã vật tư', 'Mã thuốc', 'Mã số']);
+    const iTenDuoc = findCol(c, ['Tên dược - Tên hoạt chất', 'Tên hàng', 'Tên vật tư']);
+    const iTenThau = findCol(c, ['Tên trúng thầu']);
+    const iMst = findCol(c, ['Mã số thuế', 'MST']);
+    const iNcc = findCol(c, ['Tên nhà cung cấp', 'Nhà cung cấp']);
+    const iDvt = findCol(c, ['ĐVT', 'Đơn vị tính']);
+    const iSdk = findCol(c, ['Số đăng ký', 'Số visa', 'Số ĐKLH']);
+    const iNgayNhap = findCol(c, ['Ngày nhập']);
+    const iNgayHD = findCol(c, ['Ngày hoá đơn', 'Ngày hóa đơn', 'Ngày HĐ', 'Ngày lập HĐ'], /\bngay\s*(?:lap\s*)?(?:hoa\s*don|hd)\b/);
+    const iSoHD = findCol(c, ['Số hoá đơn', 'Số hóa đơn', 'Số HĐ', 'Số H.Đơn']);
+    const iSoHopDong = findCol(c, ['Số hợp đồng']);
+    const iNgayHopDong = findCol(c, ['Ngày hợp đồng']);
+    const iHetHanHD = findCol(c, ['Ngày hết hạn hợp đồng']);
+    const iGhiChu = findCol(c, ['Ghi chú']);
+    const iVat = findCol(c, ['VAT', 'Thuế suất']);
+    const iSoLo = findCol(c, ['Số lô']);
+    const iHsd = findCol(c, ['Hạn sử dụng', 'HSD']);
+    const iDonGia = findCol(c, ['Đơn giá']);
+    const iGiaThau = findCol(c, ['Giá nhập thầu']);
+    const iChenhLech = findCol(c, ['Chênh lệch']);
+    const iSoLuong = findCol(c, ['Số lượng']);
+    const iThanhTien = findCol(c, ['Thành tiền']);
+
+    for (const r of rows.slice(head.index + 1)) {
+      const first = str(r.cells[0]);
+      if (first.includes('[[hideRow]]')) continue;
+      const phieu = str(pickCol(r, iPhieu));
+      const inv = str(pickCol(r, iSoHD));
+      const nameDuoc = str(pickCol(r, iTenDuoc));
+      const nameThau = str(pickCol(r, iTenThau));
+      const name = nameDuoc || nameThau;
+      const qty = num(pickCol(r, iSoLuong));
+      if (!phieu || !inv || !name || !Number.isFinite(qty)) continue;
+
+      const tax = normTax(pickCol(r, iMst));
+      const rawInvDate = dateExcel(pickCol(r, iNgayHD));
+      const noteInvDate = extractNoteInvDate(inv);
+      const ghiChu = str(pickCol(r, iGhiChu));
+      const isLotSwap = /ĐỔI\s*LOT|DOI\s*LOT/i.test(inv);
+      const isGift = /YC\s*TANG|Y\s*C[ỤU]\s*T[ẶA]NG|T[ẶA]NG/i.test(ghiChu);
+      const compLots = extractComponentLots(ghiChu);
+
+      out.push({
+        file: file.name, sheet: sh.name, row: r.row,
+        key: matchKey(tax, inv),
+        phieu, no: inv, normNo: normInv(inv), tax,
+        supplier: str(pickCol(r, iNcc)),
+        decisionRaw: str(pickCol(r, iSoThau)),
+        decision: stripDecisionSuffix(pickCol(r, iSoThau)),
+        code: str(pickCol(r, iMaDuoc)),
+        name, nameDuoc, nameThau,
+        dvt: str(pickCol(r, iDvt)),
+        visa: str(pickCol(r, iSdk)),
+        receiptDate: dateExcel(pickCol(r, iNgayNhap)),
+        invoiceDate: rawInvDate || noteInvDate,
+        rawInvDate, noteInvDate,
+        contract: str(pickCol(r, iSoHopDong)),
+        contractDate: validFullDate(pickCol(r, iNgayHopDong)),
+        contractEnd: validFullDate(pickCol(r, iHetHanHD)),
+        ghiChu, compLots, isLotSwap, isGift,
+        vatRaw: str(pickCol(r, iVat)),
+        vatRate: parseVatRate(pickCol(r, iVat)),
+        lot: str(pickCol(r, iSoLo)),
+        exp: dateExcel(pickCol(r, iHsd)),
+        unitPrice: num(pickCol(r, iDonGia)),
+        bidPrice: num(pickCol(r, iGiaThau)),
+        priceDiff: num(pickCol(r, iChenhLech)),
+        quantity: qty,
+        total: num(pickCol(r, iThanhTien))
+      });
+    }
+  }
+  if (!out.length) throw new Error('Không đọc được dòng dữ liệu hợp lệ trong ' + file.name);
+  return out;
+}
+
+/* ---------- 3. Read XML Invoice ---------- */
+const FIELDS = [
+  ['decision', 'Số quyết định'],
+  ['visa', 'Số visa / ĐKLH'],
+  ['contract', 'Số hợp đồng'],
+  ['contractDate', 'Ngày hợp đồng']
+];
+const metaBlank = () => ({decision: [], visa: [], contract: [], contractDate: []});
+
+function scanMeta(target, label, value) {
+  const v = str(value).normalize('NFC'), k = nm(label).replace(/ /g, '');
+  if (!v) return;
+  const add = (key, x) => {
+    for (const y of (Array.isArray(x) ? x : [x])) {
+      const z = str(y).replace(/^[;,:\s]+|[;,:\s]+$/g, '');
+      if (z && !target[key].includes(z)) target[key].push(z);
+    }
+  };
+  const labeled = key => {
+    if (key === 'contractDate') { add(key, validFullDate(v)); return; }
+    if (key === 'visa') { add(key, v.split(/[;,\n]+/).filter(x => /\d/.test(x))); return; }
+    if (key === 'decision') {
+      const d = extractDecisionsFromText(v);
+      add(key, d.length ? d : v.match(/^\d+(?:\s*\/\s*[\p{L}\d._/-]+)?$/u)?.[0]);
+      return;
+    }
+    const m = v.match(/^(?:số\s*|so\s*)?([\p{L}\d][\p{L}\d._/-]*?(?:\s*\/\s*[\p{L}\d._/-]+)?)(?=\s|$|[,;:])/iu);
+    if (m && /\d/.test(m[1]) && !validFullDate(m[1])) add(key, m[1]);
+  };
+  if (/^(ngay(?:ky)?(?:hopdong|hd)|contractdate|ngaykyhd|hdngay)$/.test(k)) labeled('contractDate');
+  else if (/^(soquyetdinh(?:trungthau|thau)?|soqd|qd|quyetdinh|qdtt|qdtrungthau|sothau|maqd|decision|decisionnumber|tenderdecision)$/.test(k)) labeled('decision');
+  else if (/^(sovisa|visa|visanumber|sodangky(?:luuhanh)?|sdk|sdk(?:lh)?|soluuhanh|soluuhanhtbyt|registrationnumber|registrationno|regno|sogiayphepnhapkhau|gpnk|sogpnk|socongbokhaibaophanloai|socongbo)$/.test(k)) labeled('visa');
+  else if (/^(sohopdong|sohd|hopdong|contract|contractnumber|contractno|mahopdong|mahd)$/.test(k)) labeled('contract');
+
+  add('decision', extractDecisionsFromText(v));
+  const visaRx = /(?:^|[^\p{L}\p{N}])(?:số\s*)?(?:visa|đăng\s*ký(?:\s*lưu\s*hành)?|dang\s*ky(?:\s*luu\s*hanh)?|SĐK|SDK|số\s*lưu\s*hành|so\s*luu\s*hanh|GPNK|registration\s*(?:no\.?|number))\s*[:：#=]?\s*([\p{L}\d][\p{L}\d._/-]*)/giu;
+  for (const m of v.matchAll(visaRx)) if (/\d/.test(m[1])) add('visa', m[1]);
+  const contractRx = /(?:^|[^\p{L}\p{N}])(?:số\s*)?(?:hợp\s*đồng|hop\s*dong|H[ĐD](?=\s*(?:số|so|:))|contract(?:\s*(?:no\.?|number))?)\s*(?:số|so)?\s*[:：#=]?\s*([\p{L}\d][\p{L}\d._/-]*)/giu;
+  for (const m of v.matchAll(contractRx)) if (/\d/.test(m[1]) && !validFullDate(m[1])) add('contract', m[1]);
+  for (const m of v.matchAll(/(?:^|[^\p{L}\p{N}])(HD\d{10}_[0-9]{10})(?!\d)/giu)) add('contract', m[1]);
+  const dtRx = new RegExp(`(?:ngày|ngay)\\s*(?:ký\\s*)?(?:hợp\\s*đồng|hop\\s*dong|H[ĐD])\\s*[:=]?\\s*(${fullDatePattern})`, 'gi');
+  for (const m of v.matchAll(dtRx)) add('contractDate', validFullDate(m[1]));
+  const afterRx = new RegExp(`(?:hợp\\s*đồng|hop\\s*dong|H[ĐD](?=\\s*(?:số|so|:)))\\s*(?:số|so)?\\s*[:=]?\\s*[\\p{L}\\d._/-]*\\s*(?:ngày|ngay)\\s*[:=]?\\s*(${fullDatePattern})`, 'giu');
+  for (const m of v.matchAll(afterRx)) add('contractDate', validFullDate(m[1]));
+}
+
+function extractInv(xml, fileName) {
+  const d = parseDoc(xml), h = descendants(d, 'HDon')[0] || d.documentElement;
+  const node = child(h, 'DLHDon') || descendants(h, 'DLHDon')[0] || h;
+  const head = child(node, 'TTChung') || descendants(node, 'TTChung')[0];
+  const nd = child(node, 'NDHDon') || descendants(node, 'NDHDon')[0];
+  if (!head || !nd) throw new Error('Không thấy cấu trúc hóa đơn DLHDon/NDHDon');
+
+  const seller = child(nd, 'NBan'), buyer = child(nd, 'NMua'), sum = child(nd, 'TToan'), list = child(nd, 'DSHHDVu');
+  const no = t(head, 'SHDon'), tax = normTax(t(seller, 'MST'));
+  if (!no || !tax) throw new Error('Thiếu số hóa đơn hoặc MST người bán');
+
+  const rawLines = localChildren(list, 'HHDVu');
+  const global = metaBlank(), lines = [], allTexts = [], lotDateEntries = [], xmlProductNames = [];
+
+  const inLine = el => { for (let a = el; a && a !== node; a = a.parentElement) if (a.localName === 'HHDVu') return true; return false; };
+  const scan = (root, meta, skipLine) => {
+    for (const el of descendants(root, 'TTin')) {
+      if (skipLine && inLine(el)) continue;
+      const k = t(el, 'TTruong'), v = t(el, 'DLieu');
+      if (v) { allTexts.push(`${k}: ${v}`); scanMeta(meta, k, v); }
+    }
+    for (const el of Array.from(root.getElementsByTagName('*'))) {
+      if (el.children.length || (skipLine && inLine(el)) || ['TTruong', 'DLieu'].includes(el.localName)) continue;
+      const lb = el.localName, val = str(el.textContent);
+      if (!val) continue;
+      if (/^(?:Ten|DChi|MST|STK|THHDVu|MHHDVu|NLap|SHDon|KHHDon|SLuong|DGia|ThTien|TSuat|TChat)$/i.test(lb)) {
+        if (lb === 'THHDVu') { allTexts.push(val); scanMeta(meta, '', val); }
+        continue;
+      }
+      scanMeta(meta, lb, val);
+    }
+  };
+  scan(node, global, true);
+
+  rawLines.forEach((el, i) => {
+    const desc = t(el, 'THHDVu'), tchat = t(el, 'TChat');
+    const qty = num(t(el, 'SLuong')), unitNet = num(t(el, 'DGia')), lineNet = num(t(el, 'ThTien'));
+    const vatRaw = t(el, 'TSuat'), vatRate = parseVatRate(vatRaw);
+    const meta = metaBlank();
+    scan(el, meta, false);
+
+    // Extra fields trên từng dòng
+    const extras = {};
+    for (const it of localChildren(child(el, 'TTKhac'), 'TTin')) {
+      const k = nm(t(it, 'TTruong')), v = t(it, 'DLieu');
+      if (v) extras[k] = v;
+    }
+    const getExtra = lbs => { for (const [k, v] of Object.entries(extras)) if (lbs.some(lb => k === lb || k.includes(lb))) return v; return ''; };
+    const extraLot = getExtra(['lotno', 'lot no', 'lot number', 'so lo', 'solo', 'batch', 'serial', 'ma lo']);
+    const extraExp = getExtra(['expirydate', 'expiry date', 'expiration', 'exp date', 'han dung', 'handung', 'hsd', 'han su dung']);
+    const extraGross = num(getExtra(['ttiensauthue', 'thanhtiensauthue', 'tongtien', 'tongcong']));
+    const extraVatAmt = num(getExtra(['thuegtgt', 'tienthue', 'tthue']));
+
+    const lots = [];
+    if (extraLot) extraLot.split(/[;,]/).map(str).filter(Boolean).forEach(x => lots.push(x));
+    extractLotsFromText(desc).forEach(x => { if (!lots.includes(x)) lots.push(x); });
+    const exps = [];
+    if (extraExp) { const de = dateText(extraExp); if (de) exps.push(de); }
+    extractExpiriesFromText(desc).forEach(x => { if (!exps.includes(x)) exps.push(x); });
+    if (lots.length || exps.length) {
+      if (lots.length) lots.forEach((lt, idx) => lotDateEntries.push({lot: lt, exp: exps[idx] || exps[0] || '', lineIdx: i + 1, raw: desc}));
+      else exps.forEach(ex => lotDateEntries.push({lot: '', exp: ex, lineIdx: i + 1, raw: desc}));
+    }
+
+    const isNote = ['3', '4'].includes(tchat) ||
+      (/^\s*(?:theo\s*(?:qđ|quyết định|hợp đồng)|căn cứ|ghi chú|hợp đồng số|quyết định số|số visa|lot|số lô|hsd)/i.test(desc) && (!Number.isFinite(qty) || qty === 0) && (!Number.isFinite(lineNet) || lineNet === 0));
+    if (isNote) {
+      for (const [k] of FIELDS) global[k] = unique([...global[k], ...meta[k]]);
+      return;
+    }
+    if (!desc && !t(el, 'MHHDVu')) return;
+
+    const title = desc.split(/\r?\n/)[0]?.trim() || '';
+    const cleanName = title.split(/(?:\bLOT\b|\bSỐ\s*LÔ\b|\bHSD\b|\bEXP\b)/i)[0].replace(/[;,-]+\s*$/, '').trim();
+    if (cleanName) xmlProductNames.push({name: cleanName, full: desc, idx: i + 1});
+
+    let lineGross = Number.isFinite(extraGross) ? extraGross
+      : Number.isFinite(lineNet) ? (Number.isFinite(extraVatAmt) ? lineNet + extraVatAmt : lineNet * (1 + vatRate)) : NaN;
+    let unitGross = Number.isFinite(lineGross) && Number.isFinite(qty) && qty > 0 ? lineGross / qty
+      : Number.isFinite(unitNet) ? unitNet * (1 + vatRate) : NaN;
+
+    const codes = unique([
+      t(el, 'MHHDVu'), t(el, 'MaHang'), t(el, 'MaHangHoa'),
+      ...descendants(el, 'TTin')
+        .filter(x => /^(mahang|mahanghoa|mahieu|mavattu|madungchung|catalog|catalogno|ref|model|productcode)$/.test(nm(t(x, 'TTruong')).replace(/ /g, '')))
+        .map(x => t(x, 'DLieu'))
+    ]);
+    lines.push({
+      idx: i + 1, name: desc, cleanName: cleanName || desc, codes, meta,
+      dvt: t(el, 'DVTinh'), qty, unitNet, unitGross, lineNet, lineGross, vatRaw, vatRate, lots, exps
+    });
+  });
+
+  let gross = num(t(sum, 'TgTTTBSo'));
+  const net = num(t(sum, 'TgTCThue')), taxAmount = num(t(sum, 'TgTThue'));
+  if (!Number.isFinite(gross) && Number.isFinite(net)) gross = net + (Number.isFinite(taxAmount) ? taxAmount : 0);
+
+  const rawDate = t(head, 'NLap') || t(head, 'TDLap') || t(head, 'NgayLap') || descendants(node, 'NLap')[0]?.textContent?.trim() || '';
+  const hasSig = descendants(d, 'Signature').length > 0 || descendants(d, 'SignatureValue').length > 0;
+
+  return {
+    file: fileName, no, normNo: normInv(no), serial: (t(head, 'KHMSHDon') ? t(head, 'KHMSHDon') + '/' : '') + t(head, 'KHHDon'),
+    date: dateText(rawDate), seller: t(seller, 'Ten'), tax,
+    buyerName: t(buyer, 'Ten'), buyerTax: normTax(t(buyer, 'MST')),
+    hasSig, key: matchKey(tax, no),
+    gross, net, taxAmount,
+    global, lines, xmlProductNames, lotDateEntries,
+    corpus: allTexts.join('\n')
+  };
+}
+
+/* ---------- 4. Matching & Pre-check Engine (XML <-> Kho QĐ) ---------- */
+function containsToken(text, token) {
+  if (!token || token.length < 3) return false;
+  const safe = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^\\p{L}\\p{N}])' + safe + '(?=$|[^\\p{L}\\p{N}])', 'iu').test(text);
+}
+
+function identifyLine(inv, line, reportRows) {
+  const pool = state.masterByTax.get(inv.tax) || [];
+  const lineCodes = line.codes.map(cleanId);
+  const baseName = nm(line.name.split(/\r?\n|(?:;|,)?\s+(?=LOT\b|HSD\b|Số visa|Số QĐ|Số hợp đồng|Theo QĐ|Theo hợp đồng)/i)[0]);
+  const fullName = nm(line.name);
+
+  const hits = (p, which) => p.filter(x => {
+    if (which === 'code') return x.codes.some(c => lineCodes.includes(cleanId(c)) || containsToken(line.name, c));
+    if (which === 'model') return x.models.some(m => lineCodes.includes(cleanId(m)) || (m.length >= 4 && containsToken(line.name, m)));
+    return x.names.some(n => { const nn = nm(n); return nn && (nn === fullName || nn === baseName); });
+  });
+
+  let candidates = [], method = '';
+  for (const k of ['code', 'model', 'name']) {
+    candidates = hits(pool, k);
+    if (candidates.length) {
+      method = {code: 'MST + Mã hàng', model: 'MST + Mã hiệu', name: 'MST + Tên hàng'}[k];
+      break;
+    }
+  }
+
+  // Fallback tham khảo qua Báo cáo nhập (nếu cùng hóa đơn & tên khớp >= 85% — luôn đánh cờ gợi ý, KHÔNG tự chốt khớp tuyệt đối)
+  let viaReportHint = false;
+  if (!candidates.length && reportRows.length) {
+    const matchedRep = reportRows.filter(rr => rr.code && Math.max(similarity(rr.name, line.cleanName), similarity(rr.nameThau, line.cleanName)) >= 0.85);
+    const hintCodes = unique(matchedRep.map(x => cleanId(x.code)));
+    if (hintCodes.length === 1) {
+      const mHits = pool.filter(x => x.codes.some(c => cleanId(c) === hintCodes[0]));
+      if (mHits.length) { candidates = mHits; method = 'Gợi ý qua Mã dược Báo cáo nhập'; viaReportHint = true; }
+    }
+  }
+
+  if (!candidates.length) {
+    const otherTax = hits(state.master, 'code');
+    return {
+      ref: null, candidates: otherTax.slice(0, 8), viaReportHint: false,
+      idNote: otherTax.length ? 'Mã hàng có trong kho nhưng khác MST NCC'
+        : !pool.length ? 'Không thấy MST nhà cung cấp trong kho'
+        : 'Chưa khớp chính xác mã hàng, mã hiệu hoặc tên trong kho'
+    };
+  }
+
+  // Ưu tiên bản ghi đang hiệu lực (active = true) nếu có lẫn bản ghi đã khóa (active = false)
+  const activeCands = candidates.filter(x => x.active);
+  let skippedLocked = 0;
+  let working = candidates;
+  if (activeCands.length && activeCands.length < candidates.length) {
+    skippedLocked = candidates.length - activeCands.length;
+    working = activeCands;
+  }
+
+  // Gộp các bản ghi trùng hệt dữ liệu kiểm tra; KHÔNG dùng trường đang kiểm tra để chọn ứng viên
+  const sigs = unique(working.map(x => [x.code, x.decision, x.visa, x.contract, x.contractDate, x.end, x.priceVat, String(x.active)].join('|')));
+  if (sigs.length !== 1) {
+    return {
+      ref: null, candidates: working, viaReportHint,
+      idNote: `${method} – tìm thấy ${sigs.length} bản ghi kho khác nhau, cần đối chiếu hồ sơ gốc`
+    };
+  }
+  const extra = [
+    working.length > 1 ? 'trùng dòng giống hệt' : '',
+    skippedLocked ? `đã bỏ qua ${skippedLocked} dòng khóa` : ''
+  ].filter(Boolean).join(' · ');
+  return {
+    ref: working[0], candidates: working, viaReportHint,
+    idNote: method + (extra ? ' (' + extra + ')' : '')
+  };
+}
+
+const dateFmt = (key, v) => key === 'contractDate' ? printDate(v) : v;
+
+function compareField(key, vals, ref, scope) {
+  const expected = !ref ? [] : (key === 'visa' ? ref.visas : [str(ref[key])].filter(Boolean));
+  const out = {xml: vals, expected, status: 'warn', note: ''};
+  if (!ref) { out.note = 'Chưa xác định bản ghi kho duy nhất'; return out; }
+  if (!expected.length) { out.note = 'Kho chưa có dữ liệu trường này'; return out; }
+  if (key === 'visa' && expected.every(v => !/\d/.test(v))) {
+    out.note = `Kho ghi chứng từ khác (${expected.join(', ')}), không phải số visa`;
+    return out;
+  }
+  if (!vals.length) { out.note = 'XML không ghi trường có nhãn rõ ràng'; return out; }
+
+  const eq = (a, b) => key === 'contractDate' ? a === b : cleanId(a) === cleanId(b);
+  const partial = (a, b) => (key === 'decision' && /^\d+$/.test(a) && parseDecisionNum(b) === a)
+    || (key === 'contract' && /^HD\d{10}$/i.test(a) && cleanId(b).startsWith(cleanId(a) + '_'));
+
+  const exact = vals.filter(v => expected.some(e => eq(v, e)));
+  const short = vals.filter(v => expected.some(e => partial(v, e)));
+
+  if (scope === 'global' && vals.length > 1) {
+    out.note = 'Nhiều giá trị chung trên XML, chưa gắn riêng cho từng mặt hàng';
+    return out;
+  }
+  if (exact.length === vals.length) {
+    out.status = 'good';
+    out.note = 'Khớp ' + (scope === 'line' ? 'tại dòng hàng' : 'thông tin chung XML');
+  } else if (key === 'visa' && ref.noteVisas?.length && vals.every(v => [...expected, ...ref.noteVisas].some(e => eq(v, e)))) {
+    out.status = 'warn';
+    out.note = 'Khớp số Visa cập nhật PLSP trong Ghi chú kho (cần kiểm tra hiệu lực)';
+  } else if (unique([...exact, ...short]).length === vals.length) {
+    out.status = 'warn';
+    out.note = 'Chỉ khớp số rút gọn, cần kiểm tra số đầy đủ';
+  } else {
+    out.status = 'bad';
+    out.note = 'Giá trị XML khác Kho Quyết định thầu';
+  }
+  return out;
+}
+
+function precheckInvoice(inv, reportRows) {
+  const priceTol = Math.max(0, num($('priceTol').value) || 0);
+  const expBuyerTax = normTax($('buyerTax').value);
+  const headerAlerts = [];
+
+  if (expBuyerTax) {
+    if (!inv.buyerTax) headerAlerts.push({status: 'warn', text: 'XML không có MST người mua'});
+    else if (inv.buyerTax !== expBuyerTax) headerAlerts.push({status: 'bad', text: `Sai MST người mua (XML: ${inv.buyerTax} ≠ ${expBuyerTax})`});
+  }
+  if (!inv.hasSig) headerAlerts.push({status: 'warn', text: 'Không thấy thẻ chữ ký số (Signature) trong XML'});
+
+  // Tính tổng SL theo mã hàng trong cùng 1 hóa đơn để đối chiếu tồn kho
+  const qtyByMasterCode = new Map();
+
+  const lines = inv.lines.map(l => {
+    const id = identifyLine(inv, l, reportRows);
+    const checks = {};
+    for (const [key] of FIELDS) {
+      const local = l.meta[key], g = inv.global[key];
+      const vals = unique([...local, ...(local.length ? [] : g)]);
+      checks[key] = compareField(key, vals, id.ref, local.length ? 'line' : 'global');
+      if (local.length && g.length === 1 && !local.some(v => cleanId(v) === cleanId(g[0]))) {
+        checks[key].status = checks[key].status === 'bad' ? 'bad' : 'warn';
+        checks[key].note += `; khác thông tin chung XML (${g[0]})`;
+      }
+    }
+
+    // Kiểm tra Đơn giá sau VAT (XML vs Kho giaNhapSauVat)
+    const priceCheck = {xml: l.unitGross, expected: id.ref?.priceVat ?? NaN, diff: NaN, status: 'warn', note: ''};
+    if (!id.ref) { priceCheck.note = 'Chưa xác định dòng kho'; }
+    else if (!Number.isFinite(id.ref.priceVat)) { priceCheck.note = 'Kho thiếu Giá nhập sau VAT'; }
+    else if (!Number.isFinite(l.unitGross)) { priceCheck.note = 'XML thiếu đơn giá/SL để tính giá sau VAT'; }
+    else {
+      priceCheck.diff = l.unitGross - id.ref.priceVat;
+      if (Math.abs(priceCheck.diff) <= priceTol) {
+        priceCheck.status = 'good';
+        priceCheck.note = 'Khớp giá trúng thầu sau VAT';
+      } else if (priceCheck.diff > priceTol) {
+        priceCheck.status = 'bad';
+        priceCheck.note = `Đơn giá XML cao hơn giá thầu ${money(priceCheck.diff)}`;
+      } else {
+        priceCheck.status = 'warn';
+        priceCheck.note = `Đơn giá XML thấp hơn giá thầu ${money(Math.abs(priceCheck.diff))} (kiểm tra VAT/chiết khấu)`;
+      }
+    }
+
+    // Kiểm tra SL mua vs SL còn lại trong kho
+    const qtyCheck = {xml: l.qty, remaining: id.ref?.slConLai ?? NaN, status: 'good', note: ''};
+    if (id.ref) {
+      const ck = id.ref.code;
+      qtyByMasterCode.set(ck, (qtyByMasterCode.get(ck) || 0) + (Number.isFinite(l.qty) ? l.qty : 0));
+      if (Number.isFinite(id.ref.slConLai) && Number.isFinite(l.qty)) {
+        if (l.qty > id.ref.slConLai) {
+          qtyCheck.status = 'warn';
+          qtyCheck.note = `SL hóa đơn (${fnum(l.qty)}) vượt SL còn lại trên kho (${fnum(id.ref.slConLai)})`;
+        } else {
+          qtyCheck.note = `SL còn lại: ${fnum(id.ref.slConLai)} / ${fnum(id.ref.slThau)}`;
+        }
+      }
+    } else {
+      qtyCheck.status = 'warn';
+      qtyCheck.note = 'Chưa kiểm tra được SL tồn';
+    }
+
+    const alerts = [];
+    if (id.viaReportHint) alerts.push({status: 'warn', text: 'Nhận diện qua gợi ý Báo cáo nhập (XML không ghi mã/tên khớp kho)'});
+    if (id.ref) {
+      if (!id.ref.active) alerts.push({status: 'warn', text: 'Bản ghi kho đã bị KHÓA (active = FALSE)'});
+      if (inv.date && id.ref.contractDate && inv.date < id.ref.contractDate) alerts.push({status: 'bad', text: `Ngày HĐ (${printDate(inv.date)}) trước ngày ký hợp đồng (${printDate(id.ref.contractDate)})`});
+      if (inv.date && id.ref.end && inv.date > id.ref.end) alerts.push({status: 'bad', text: `Ngày HĐ (${printDate(inv.date)}) sau ngày hết hạn hợp đồng (${printDate(id.ref.end)})`});
+    }
+
+    const lineStatus = statusOf([...Object.values(checks), priceCheck, qtyCheck, ...alerts]);
+    return {...l, ...id, checks, priceCheck, qtyCheck, alerts, status: lineStatus};
+  });
+
+  // Kiểm tra tổng SL nhiều dòng cùng mã trong 1 hóa đơn có vượt tồn kho không
+  for (const l of lines) {
+    if (l.ref && Number.isFinite(l.ref.slConLai)) {
+      const sumQ = qtyByMasterCode.get(l.ref.code) || 0;
+      if (sumQ > l.ref.slConLai && l.qty <= l.ref.slConLai) {
+        l.qtyCheck.status = 'warn';
+        l.qtyCheck.note = `Tổng SL mã này trên HĐ (${fnum(sumQ)}) vượt SL còn lại (${fnum(l.ref.slConLai)})`;
+        l.status = statusOf([l.status, 'warn']);
+      }
+    }
+  }
+
+  // Cảnh báo nếu thông tin chung XML không được gắn vào dòng nào
+  for (const [k] of FIELDS) {
+    const unused = inv.global[k].filter(v => !lines.some(l => l.checks[k].xml.some(x => cleanId(x) === cleanId(v))));
+    if (unused.length && lines.length) {
+      const c = lines[0].checks[k];
+      if (c.status !== 'bad') c.status = 'warn';
+      c.note += '; thông tin chung chưa gắn dòng hàng: ' + unused.join('; ');
+      lines[0].status = statusOf([lines[0].status, c.status]);
+    }
+  }
+
+  const summary = Object.fromEntries(FIELDS.map(([k]) => [k, {
+    status: statusOf(lines.map(l => l.checks[k])),
+    xml: unique(lines.flatMap(l => l.checks[k].xml)),
+    expected: unique(lines.flatMap(l => l.checks[k].expected))
+  }]));
+  const priceQtyStatus = statusOf([...lines.map(l => l.priceCheck), ...lines.map(l => l.qtyCheck)]);
+  const preStatus = statusOf([...lines.map(l => l.status), ...headerAlerts]);
+
+  return {lines, summary, priceQtyStatus, headerAlerts, preStatus};
+}
+
+/* ---------- 5. Post-check Engine (XML <-> Báo cáo nhập) ---------- */
+function compareWithReport(inv, rows) {
+  if (!rows.length) return null;
+
+  // 1. Tên hàng
+  const seen = new Set(), excelNames = [];
+  rows.forEach(r => { const k = nm(r.name); if (!seen.has(k)) { seen.add(k); excelNames.push(r); } });
+  const nameItems = excelNames.map(en => {
+    let best = 0, bestXml = '';
+    for (const c of [en.name, en.nameDuoc, en.nameThau].filter(Boolean)) {
+      for (const xn of inv.xmlProductNames) {
+        const sc = Math.max(similarity(c, xn.name), similarity(c, xn.full));
+        if (sc > best) { best = sc; bestXml = xn.name; }
+      }
+      if (best < 0.9 && nm(inv.corpus).includes(nm(c))) { best = 0.95; bestXml = bestXml || '(Khớp trong mô tả XML)'; }
+    }
+    return {
+      excelName: en.name, xmlName: bestXml || (inv.xmlProductNames[0]?.name || 'Không rõ'),
+      score: best, status: best >= 0.85 ? 'good' : best >= 0.45 ? 'warn' : 'bad'
+    };
+  });
+  const nameStatus = statusOf(nameItems);
+
+  // 2. Tổng tiền sau VAT
+  const tol = Math.max(0, num($('moneyTol').value) || 0);
+  const excelTotal = rows.reduce((s, x) => s + (Number.isFinite(x.total) ? x.total : 0), 0);
+  const diff = Number.isFinite(inv.gross) ? inv.gross - excelTotal : NaN;
+  let moneyStatus = 'bad';
+  if (rows.some(x => !Number.isFinite(x.total)) || !Number.isFinite(inv.gross)) moneyStatus = 'warn';
+  else if (Math.abs(diff) <= tol) moneyStatus = 'good';
+
+  // 3. Ngày hóa đơn
+  const dateItems = rows.map(r => {
+    const eDate = r.invoiceDate || '', nDate = r.noteInvDate || '';
+    let st = 'good', note = 'Khớp ngày hóa đơn';
+    if (!inv.date || !eDate) { st = 'warn'; note = !inv.date ? 'XML thiếu ngày lập' : 'Báo cáo trống ngày HĐ'; }
+    else if (eDate === inv.date) { st = 'good'; }
+    else if (nDate && nDate === inv.date) { st = 'good'; note = `Khớp ngày HĐ trong ghi chú đổi Lot (${printDate(nDate)})`; }
+    else {
+      st = 'bad';
+      const dd = dayDiff(inv.date, eDate);
+      note = Number.isFinite(dd) ? `Lệch ${Math.abs(dd)} ngày` : 'Lệch ngày hóa đơn';
+    }
+    return {phieu: r.phieu, row: r.row, excelDate: eDate, xmlDate: inv.date, status: st, note};
+  });
+  const dateStatus = statusOf(dateItems);
+
+  // 4. Lot / Date (gồm cả Số lô chính & Cấu phần khớp trong Ghi chú — chỉ cảnh báo warn, không đánh bad)
+  const strictExp = $('strictLotExp').checked;
+  const corpusUp = inv.corpus.toUpperCase();
+  const xmlEntries = inv.lotDateEntries;
+  const xmlAllDates = unique(xmlEntries.map(x => x.exp));
+  const excelLotItems = [];
+  rows.forEach(r => {
+    const subs = str(r.lot).split(/[;,]/).map(str).filter(Boolean);
+    if (subs.length) subs.forEach(lt => excelLotItems.push({lot: lt, exp: r.exp || '', qty: r.quantity, src: 'Số lô'}));
+    else excelLotItems.push({lot: '', exp: r.exp || '', qty: r.quantity, src: 'Số lô'});
+    if (r.compLots?.length) r.compLots.forEach(cp => excelLotItems.push({lot: cp.lot, exp: cp.exp, qty: r.quantity, src: 'Cấu phần'}));
+  });
+
+  const lotItems = excelLotItems.map(it => {
+    let matched = null, lotOk = false, lotNote = '';
+    if (!it.lot) {
+      lotOk = xmlEntries.every(x => !x.lot);
+      lotNote = lotOk ? 'Không có số lô' : 'Báo cáo trống số lô';
+    } else {
+      matched = xmlEntries.find(x => x.lot && (nf(x.lot) === nf(it.lot) || nfRaw(x.lot) === nfRaw(it.lot)));
+      if (matched) lotOk = true;
+      else {
+        const escLt = it.lot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`(^|[^A-Z0-9])${escLt}([^A-Z0-9]|$)`, 'i').test(corpusUp)) {
+          lotOk = true; lotNote = 'Tìm thấy trong mô tả XML';
+        } else lotNote = 'Không thấy số lô trên XML';
+      }
+    }
+    const xExp = matched?.exp || (xmlAllDates.length === 1 ? xmlAllDates[0] : '');
+    let expSt = 'good', expNote = '';
+    if (!it.exp && (!xExp || xExp === 'VÔ THỜI HẠN')) expSt = 'good';
+    else if (it.exp && xExp) {
+      if (it.exp === xExp || (xExp.length === 7 && it.exp.startsWith(xExp)) || xmlAllDates.includes(it.exp)) expSt = 'good';
+      else if (strictExp) { expSt = 'warn'; expNote = 'Khác HSD'; }
+    } else if (it.exp && !xExp) {
+      if (inv.corpus.includes(printDate(it.exp)) || inv.corpus.includes(it.exp)) expSt = 'good';
+      else { expSt = 'warn'; expNote = 'XML không ghi rõ HSD'; }
+    } else if (!it.exp && xExp) {
+      expSt = 'warn'; expNote = 'Báo cáo trống HSD';
+    }
+    return {
+      src: it.src, excelLot: it.lot || '—', xmlLot: matched?.lot || (lotOk ? it.lot : 'Cần kiểm tra'),
+      excelExp: it.exp, xmlExp: xExp || (it.exp && inv.corpus.includes(printDate(it.exp)) ? it.exp : ''),
+      status: (!lotOk || expSt !== 'good') ? 'warn' : 'good',
+      note: [lotNote, expNote].filter(Boolean).join(' · ')
+    };
+  });
+  const lotStatus = lotItems.some(x => x.status !== 'good') ? 'warn' : 'good';
+
+  // Tổng hợp trạng thái Báo cáo nhập (Lot/Date chỉ warn)
+  const hard = [nameStatus, moneyStatus, dateStatus];
+  const postStatus = hard.includes('bad') ? 'bad' : [...hard, lotStatus].includes('warn') ? 'warn' : 'good';
+  return {
+    status: postStatus,
+    nameCheck: {status: nameStatus, items: nameItems},
+    moneyCheck: {status: moneyStatus, xml: inv.gross, excel: excelTotal, diff},
+    dateCheck: {status: dateStatus, items: dateItems},
+    lotCheck: {status: lotStatus, items: lotItems}
+  };
+}
+
+/* ---------- 6. Cross-Check Báo cáo nhập <-> Kho QĐ thầu ---------- */
+function evaluateReportRows() {
+  const xmlKeys = new Set(state.invoices.map(x => x.key));
+  const priceTol = Math.max(0, num($('priceTol').value) || 0);
+  const hasXmlLoaded = state.invoices.length > 0;
+
+  return state.reports.map((r, idx) => {
+    const hasXml = xmlKeys.has(r.key);
+    const codeK = cleanId(r.code);
+    let mCands = state.masterByCode.get(codeK) || [];
+    const activeM = mCands.filter(x => x.active);
+    const ref = activeM.length === 1 ? activeM[0] : (mCands.length === 1 ? mCands[0] : (activeM[0] || mCands[0] || null));
+
+    const issues = [];
+    const cmp = {qd: 'good', visa: 'good', contract: 'good', price: 'good'};
+
+    if (!ref) {
+      const st = (r.isLotSwap || r.isGift) ? 'warn' : 'bad';
+      cmp.qd = cmp.visa = cmp.contract = cmp.price = st;
+      issues.push({status: st, text: r.isGift ? 'Hàng y cụ tặng — không thuộc danh mục kho thầu' : r.isLotSwap ? 'Phiếu đổi Lot-Date — mã hàng không còn trong kho hiện hành' : 'Không tìm thấy Mã dược trong Kho QĐ thầu'});
+    } else {
+      if (!ref.active) issues.push({status: 'warn', text: 'Bản ghi kho đã khóa (active = FALSE)'});
+      if (r.tax && ref.tax && r.tax !== ref.tax) issues.push({status: 'bad', text: `Lệch MST NCC (Báo cáo ${r.tax} ≠ Kho ${ref.tax})`});
+
+      // Số QĐ
+      if (!r.decision) {
+        cmp.qd = r.isLotSwap ? 'warn' : 'warn';
+        issues.push({status: 'warn', text: 'Báo cáo trống Số thầu / QĐ'});
+      } else if (cleanId(r.decision) !== cleanId(ref.decision)) {
+        cmp.qd = 'bad';
+        issues.push({status: 'bad', text: `Lệch Số QĐ (${r.decision} ≠ ${ref.decision})`});
+      }
+
+      // Số Visa / Đăng ký
+      const rVisas = unique(r.visa.split(/[;,\n]+/).map(str).filter(Boolean));
+      if (!rVisas.length && ref.visas.length) {
+        cmp.visa = 'warn'; issues.push({status: 'warn', text: 'Báo cáo trống Số đăng ký / Visa'});
+      } else if (rVisas.length && ref.visas.length) {
+        const allMatch = rVisas.every(v => ref.visas.some(e => cleanId(e) === cleanId(v)));
+        if (!allMatch) {
+          const inPlsp = rVisas.every(v => [...ref.visas, ...ref.noteVisas].some(e => cleanId(e) === cleanId(v)));
+          cmp.visa = inPlsp ? 'warn' : 'bad';
+          issues.push({status: cmp.visa, text: inPlsp ? 'Số đăng ký thuộc PLSP cập nhật trong ghi chú kho' : `Lệch Số đăng ký (${r.visa} ≠ ${ref.visa})`});
+        }
+      }
+
+      // Số HĐ & Ngày HĐ & Hết hạn
+      if (!r.contract) {
+        cmp.contract = 'warn'; issues.push({status: 'warn', text: 'Báo cáo trống Số hợp đồng'});
+      } else if (cleanId(r.contract) !== cleanId(ref.contract)) {
+        cmp.contract = 'bad'; issues.push({status: 'bad', text: `Lệch Số HĐ (${r.contract} ≠ ${ref.contract})`});
+      }
+      if (r.contractDate && ref.contractDate && r.contractDate !== ref.contractDate) {
+        cmp.contract = 'bad'; issues.push({status: 'bad', text: `Lệch Ngày HĐ (${printDate(r.contractDate)} ≠ ${printDate(ref.contractDate)})`});
+      }
+      if (r.invoiceDate && ref.contractDate && r.invoiceDate < ref.contractDate && !r.isLotSwap) {
+        cmp.contract = statusOf([cmp.contract, 'bad']);
+        issues.push({status: 'bad', text: `Ngày hóa đơn (${printDate(r.invoiceDate)}) trước ngày ký HĐ`});
+      }
+      if (r.invoiceDate && ref.end && r.invoiceDate > ref.end && !r.isLotSwap) {
+        cmp.contract = statusOf([cmp.contract, 'bad']);
+        issues.push({status: 'bad', text: `Ngày hóa đơn (${printDate(r.invoiceDate)}) sau hạn HĐ (${printDate(ref.end)})`});
+      }
+
+      // Đơn giá & Thành tiền
+      if (Number.isFinite(r.unitPrice) && Number.isFinite(ref.priceVat) && Math.abs(r.unitPrice - ref.priceVat) > priceTol) {
+        cmp.price = 'bad';
+        issues.push({status: 'bad', text: `Đơn giá báo cáo (${money(r.unitPrice)}) ≠ Giá thầu sau VAT (${money(ref.priceVat)})`});
+      }
+      if (Number.isFinite(r.unitPrice) && Number.isFinite(r.quantity) && Number.isFinite(r.total) && Math.abs(r.unitPrice * r.quantity - r.total) > 5) {
+        cmp.price = 'bad';
+        issues.push({status: 'bad', text: `Sai phép tính Thành tiền (Đơn giá × SL = ${money(r.unitPrice * r.quantity)} ≠ ${money(r.total)})`});
+      }
+    }
+
+    const status = statusOf(issues);
+    const searchIdx = nm([r.phieu, r.no, r.tax, r.supplier, r.code, r.name, r.decisionRaw, r.visa, r.contract, r.lot, r.ghiChu].join(' '));
+    return {id: idx, row: r, ref, hasXml, missingXml: hasXmlLoaded && !hasXml && !r.isLotSwap, cmp, issues, status, searchIdx};
+  });
+}
+
+/* ---------- 7. Build All Results & Action List ---------- */
+function buildAll() {
+  state.masterByCode = new Map();
+  state.masterByTax = new Map();
+  for (const m of state.master) {
+    for (const c of m.codes) {
+      const ck = cleanId(c);
+      if (!state.masterByCode.has(ck)) state.masterByCode.set(ck, []);
+      state.masterByCode.get(ck).push(m);
+    }
+    if (!state.masterByTax.has(m.tax)) state.masterByTax.set(m.tax, []);
+    state.masterByTax.get(m.tax).push(m);
+  }
+
+  state.xmlResults = state.invoices.map((inv, idx) => {
+    const repRows = state.reports.filter(r => r.key === inv.key);
+    const pre = precheckInvoice(inv, repRows);
+    const post = repRows.length ? compareWithReport(inv, repRows) : null;
+    const combinedStatus = statusOf([pre.preStatus, post ? post.status : 'good']);
+    const searchIdx = nm([
+      inv.no, inv.serial, inv.tax, inv.seller, inv.file,
+      ...pre.lines.flatMap(l => [l.name, ...l.codes, l.ref?.code || '', l.ref?.decision || '', l.ref?.visa || '', l.ref?.contract || '']),
+      ...inv.lotDateEntries.map(x => x.lot)
+    ].join(' '));
+    return {id: idx, inv, ...pre, post, repRows, status: combinedStatus, searchIdx};
+  });
+  const rank = {bad: 0, warn: 1, good: 2};
+  state.xmlResults.sort((a, b) => rank[a.status] - rank[b.status] || a.inv.no.localeCompare(b.inv.no, 'vi'));
+
+  state.reportResults = evaluateReportRows();
+  state.reportResults.sort((a, b) => rank[a.status] - rank[b.status] || (a.missingXml ? -1 : 1));
+
+  // Build Action List
+  const acts = [];
+  for (const r of state.xmlResults) {
+    if (r.status === 'good') continue;
+    const reasons = [];
+    r.headerAlerts.forEach(a => reasons.push(a.text));
+    r.lines.forEach(l => {
+      const lErr = [];
+      for (const [k, lb] of FIELDS) if (l.checks[k].status !== 'good') lErr.push(`${lb}: ${l.checks[k].note}`);
+      if (l.priceCheck.status !== 'good') lErr.push(`Đơn giá: ${l.priceCheck.note}`);
+      if (l.qtyCheck.status !== 'good') lErr.push(`SL tồn: ${l.qtyCheck.note}`);
+      l.alerts.forEach(a => lErr.push(a.text));
+      if (lErr.length) reasons.push(`Dòng ${l.idx} (${l.cleanName.slice(0, 50)}): ${lErr.join(' | ')}`);
+    });
+    if (r.post && r.post.status !== 'good') {
+      if (r.post.moneyCheck.status !== 'good') reasons.push(`Báo cáo nhập - Lệch tổng tiền ${money(r.post.moneyCheck.diff)}`);
+      if (r.post.dateCheck.status !== 'good') reasons.push(`Báo cáo nhập - Lệch ngày hóa đơn`);
+      if (r.post.nameCheck.status !== 'good') reasons.push(`Báo cáo nhập - Tên hàng cần đối chiếu`);
+      if (r.post.lotCheck.status !== 'good') reasons.push(`Báo cáo nhập - Lot/HSD cần kiểm tra`);
+    }
+    acts.push({
+      severity: r.status, cat: r.status, tab: 'xml', targetId: r.id,
+      title: `HĐ ${r.inv.no} · ${r.inv.seller}`,
+      meta: `${printDate(r.inv.date)} · MST ${r.inv.tax}`,
+      desc: reasons.slice(0, 4).join(' • ') + (reasons.length > 4 ? ` (+${reasons.length - 4} mục khác)` : '')
+    });
+  }
+
+  // Missing XML invoices (group by key)
+  if (state.invoices.length && state.reports.length) {
+    const missMap = new Map();
+    for (const rr of state.reportResults) {
+      if (rr.missingXml) {
+        if (!missMap.has(rr.row.key)) missMap.set(rr.row.key, []);
+        missMap.get(rr.row.key).push(rr.row);
+      }
+    }
+    for (const [, list] of missMap) {
+      const f = list[0];
+      const sumAmt = list.reduce((s, x) => s + (Number.isFinite(x.total) ? x.total : 0), 0);
+      acts.push({
+        severity: 'warn', cat: 'missing_xml', tab: 'report', searchTerm: f.no,
+        title: `Thiếu file XML cho HĐ ${f.no} · ${f.supplier}`,
+        meta: `${printDate(f.invoiceDate)} · ${list.length} dòng · Tổng ${money(sumAmt)}`,
+        desc: `Có trong Báo cáo nhập (Phiếu ${unique(list.map(x => x.phieu)).join(', ')}) nhưng chưa thấy file XML tương ứng.`
+      });
+    }
+  }
+
+  // Report vs Master issues (when no XML or extra report discrepancies)
+  for (const rr of state.reportResults) {
+    if (rr.status === 'good') continue;
+    if (state.invoices.length && rr.hasXml && rr.status === 'warn') continue; // tránh lặp cảnh báo nhỏ
+    acts.push({
+      severity: rr.status, cat: rr.status, tab: 'report', searchTerm: rr.row.phieu,
+      title: `Báo cáo nhập · Phiếu ${rr.row.phieu} (HĐ ${rr.row.no})`,
+      meta: `${rr.row.code} · ${rr.row.supplier}`,
+      desc: rr.issues.map(x => x.text).join(' • ')
+    });
+  }
+  acts.sort((a, b) => ({bad: 0, warn: 1}[a.severity] - {bad: 0, warn: 1}[b.severity]));
+  state.actions = acts;
+
+  // Auto-select tab hợp lý nếu chỉ nạp Kho + Báo cáo (không có XML)
+  if (!state.xmlResults.length && state.reportResults.length && state.activeTab === 'xml') {
+    switchTab('report');
+  }
+}
+
+/* ---------- 8. Render UI ---------- */
+const pill = (st, lb) => `<span class="pill ${st}">${esc(lb || ({good: 'Khớp', warn: 'Cần kiểm tra', bad: 'Sai lệch', info: 'Thiếu XML', grey: 'Chưa có BC'}[st] || st))}</span>`;
+
+function renderDetailHtml(r) {
+  const inv = r.inv;
+  const expBuyerTax = normTax($('buyerTax').value);
+  const buyerOk = !expBuyerTax || inv.buyerTax === expBuyerTax;
+  const topChips = [
+    `<div class="meta-chip">File: <b>${esc(inv.file)}</b></div>`,
+    `<div class="meta-chip">Ký hiệu: <b>${esc(inv.serial || '—')}</b> · Ngày: <b>${esc(printDate(inv.date))}</b></div>`,
+    `<div class="meta-chip">Tổng tiền XML (sau VAT): <b>${money(inv.gross)}</b> (Trước thuế: ${money(inv.net)} · VAT: ${money(inv.taxAmount)})</div>`,
+    `<div class="meta-chip ${buyerOk ? 'good' : (inv.buyerTax ? 'bad' : 'warn')}">Người mua: <b>${esc(inv.buyerTax || 'Trống')}</b> ${esc(inv.buyerName ? '· ' + inv.buyerName : '')}</div>`,
+    `<div class="meta-chip ${inv.hasSig ? 'good' : 'warn'}">Chữ ký số: <b>${inv.hasSig ? 'Có' : 'Không thấy'}</b></div>`
+  ].join('');
+
+  const lineRows = r.lines.map(l => {
+    const refHtml = l.ref
+      ? `<div><strong>${esc(l.ref.code)}</strong> · ${esc(l.ref.names[0] || '')}</div>
+         <span class="tiny">${esc(l.idNote)} · Dòng kho ${l.ref.row} · ID ${esc(l.ref.id)}</span>
+         ${l.ref.note ? `<div class="plsp-note"><strong>Ghi chú kho:</strong> ${esc(l.ref.note)}</div>` : ''}`
+      : `<div>${esc(l.idNote)}</div>` +
+        l.candidates.slice(0, 5).map(x => `<span class="tiny">Dòng ${x.row}: ${esc(x.code)} | ${esc(x.decision)} | ${esc(x.contract)} | Giá ${money(x.priceVat)}</span>`).join('') +
+        (l.candidates.length > 5 ? `<span class="tiny">+${l.candidates.length - 5} ứng viên khác</span>` : '');
+
+    const alertTags = l.alerts.map(a => `<div class="tag-mini ${a.status}">⚠ ${esc(a.text)}</div>`).join('');
+
+    const fieldCols = FIELDS.map(([k]) => {
+      const c = l.checks[k];
+      return `<td>${pill(c.status)}
+        <span class="tiny"><strong>XML:</strong> ${esc(c.xml.map(v => dateFmt(k, v)).join('; ') || '—')}</span>
+        <span class="tiny"><strong>Kho:</strong> ${esc(c.expected.map(v => dateFmt(k, v)).join('; ') || '—')}</span>
+        <span class="tiny">${esc(c.note)}</span></td>`;
+    }).join('');
+
+    const p = l.priceCheck, q = l.qtyCheck;
+    const priceQtyCol = `<td>
+      ${pill(p.status, p.status === 'good' ? 'Giá khớp' : p.status === 'bad' ? 'Lệch giá' : 'Xem giá')}
+      <span class="tiny"><strong>XML (sau VAT):</strong> ${money(p.xml)} (${esc(l.vatRaw || '0%')})</span>
+      <span class="tiny"><strong>Giá thầu kho:</strong> ${money(p.expected)}</span>
+      <span class="tiny">${esc(p.note)}</span>
+      <div style="margin-top:6px">${pill(q.status, q.status === 'good' ? 'SL đủ' : 'Xem SL')}</div>
+      <span class="tiny"><strong>SL HĐ:</strong> ${fnum(q.xml)} · ${esc(q.note)}</span>
+    </td>`;
+
+    return `<tr>
+      <td><strong>Dòng ${l.idx}</strong> · ${esc(l.cleanName)}
+        <span class="tiny">Mã XML: ${esc(l.codes.join('; ') || '—')} · ĐVT: ${esc(l.dvt || '—')} · SL: ${fnum(l.qty)}</span>
+        ${l.lots.length ? `<span class="tiny">Lot XML: ${esc(l.lots.join('; '))} ${l.exps.length ? '· HSD: ' + esc(l.exps.map(printDate).join('; ')) : ''}</span>` : ''}
+        ${alertTags}
+      </td>
+      <td>${refHtml}</td>
+      ${fieldCols}
+      ${priceQtyCol}
+    </tr>`;
+  }).join('');
+
+  const p = r.post;
+  const postHtml = p ? `
+    <div class="sub-sec-title">Phần B · Đối chiếu Báo cáo nhập (${r.repRows.length} dòng phiếu nhập)</div>
+    <div class="card-grid">
+      <div class="check-card ${p.nameCheck.status}">
+        <h4>1. Tên hàng hóa ${pill(p.nameCheck.status)}</h4>
+        ${p.nameCheck.items.map(x => `<div class="item-mini"><strong>BC:</strong> ${esc(x.excelName)}<br><span style="color:var(--muted)">XML: ${esc(x.xmlName)} (${Math.round(x.score * 100)}%)</span></div>`).join('')}
+      </div>
+      <div class="check-card ${p.moneyCheck.status}">
+        <h4>2. Tổng tiền sau VAT ${pill(p.moneyCheck.status)}</h4>
+        <div class="kv"><span>Tổng tiền XML</span><span class="mono">${money(p.moneyCheck.xml)}</span></div>
+        <div class="kv"><span>Tổng Báo cáo nhập</span><span class="mono">${money(p.moneyCheck.excel)}</span></div>
+        <div class="kv"><span>Chênh lệch</span><span class="mono" style="color:${p.moneyCheck.status === 'good' ? 'var(--good)' : 'var(--bad)'}">${money(p.moneyCheck.diff)}</span></div>
+      </div>
+      <div class="check-card ${p.dateCheck.status}">
+        <h4>3. Ngày hóa đơn ${pill(p.dateCheck.status)}</h4>
+        ${p.dateCheck.items.map(x => `<div class="item-mini"><strong>${esc(x.phieu)}</strong> (dòng ${x.row})<br>BC: ${esc(printDate(x.excelDate))} ↔ XML: ${esc(printDate(x.xmlDate))} · ${esc(x.note)}</div>`).join('')}
+      </div>
+      <div class="check-card ${p.lotCheck.status}">
+        <h4>4. Lot &amp; Hạn sử dụng ${pill(p.lotCheck.status)}</h4>
+        ${p.lotCheck.items.map(x => `<div class="item-mini"><span class="tag-mini grey">${esc(x.src)}</span> <strong>${esc(x.excelLot)}</strong> (${esc(printDate(x.excelExp))}) ↔ XML: ${esc(x.xmlLot)} (${esc(printDate(x.xmlExp))}) ${x.note ? '<br><span style="color:var(--warn)">' + esc(x.note) + '</span>' : ''}</div>`).join('')}
+      </div>
+    </div>` : `<div class="sub-sec-title">Phần B · Báo cáo nhập</div><p class="tiny" style="font-size:12px">Chưa có dòng Báo cáo nhập khớp MST + Số hóa đơn này.</p>`;
+
+  return `
+    <div class="detail-top">
+      <div>
+        <h3>Chi tiết đối chiếu Hóa đơn ${esc(inv.no)} · ${esc(inv.seller)}</h3>
+        <div class="meta-pills">${topChips}</div>
+      </div>
+    </div>
+    <div class="sub-sec-title">Phần A · Kiểm tra trước nhập kho (XML ↔ Kho Quyết định thầu)</div>
+    <div class="tbl-wrap">
+      <table class="sub-tbl">
+        <thead><tr>
+          <th style="width:20%">Mặt hàng XML</th>
+          <th style="width:20%">Bản ghi Kho QĐ thầu</th>
+          <th>1. Quyết định</th>
+          <th>2. Số Visa</th>
+          <th>3. Số Hợp đồng</th>
+          <th>4. Ngày Hợp đồng</th>
+          <th>5. Đơn giá &amp; SL tồn</th>
+        </tr></thead>
+        <tbody>${lineRows || '<tr><td colspan="7" class="empty-cell">Không đọc được dòng hàng hóa trong XML.</td></tr>'}</tbody>
+      </table>
+    </div>
+    ${postHtml}
+    <div class="ai-panel" data-ai-inv="${r.id}">
+      <div class="ai-panel-head">
+        <div class="ai-panel-title">✦ Trợ lý Gemini AI cho Hóa đơn ${esc(inv.no)}</div>
+        <div class="ai-actions-row">
+          <button class="btn-ai primary-ai" type="button" data-ai-act="analyze" data-inv-id="${r.id}">✦ Phân tích lỗi &amp; Hướng xử lý</button>
+          <button class="btn-ai" type="button" data-ai-act="fuzzy" data-inv-id="${r.id}">✦ Gợi ý khớp mờ / PLSP</button>
+          <button class="btn-ai" type="button" data-ai-act="email" data-inv-id="${r.id}">✦ Soạn phản hồi NCC</button>
+        </div>
+      </div>
+      <div class="ai-custom-bar">
+        <input type="text" data-ai-input="${r.id}" placeholder="Hỏi thêm AI về hóa đơn này (vd: Ghi chú PLSP dòng 1 có dùng được không? Vì sao lệch đơn giá?)">
+        <button class="btn-ai" type="button" data-ai-act="custom" data-inv-id="${r.id}">Gửi câu hỏi ↗</button>
+      </div>
+      <div class="ai-output ${state.aiCache.has(r.id) ? '' : 'empty'}" data-ai-out="${r.id}">
+        ${state.aiCache.has(r.id) ? renderMarkdown(state.aiCache.get(r.id).text) : 'Chưa chạy phân tích AI cho hóa đơn này. Bấm một nút tác vụ ở trên để nhận hỗ trợ.'}
+      </div>
+      <div class="ai-out-tools ${state.aiCache.has(r.id) ? '' : 'hide'}" data-ai-tools="${r.id}">
+        <span data-ai-meta="${r.id}">${state.aiCache.has(r.id) ? esc(state.aiCache.get(r.id).meta) : ''}</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn-sec" type="button" data-ai-copy="${r.id}" style="padding:4px 10px;font-size:11.5px">Sao chép</button>
+          <button class="btn-sec" type="button" data-ai-clear="${r.id}" style="padding:4px 10px;font-size:11.5px">Xóa</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderKpis() {
+  const missSet = new Set(state.reportResults.filter(x => x.missingXml).map(x => x.row.key));
+  const useReportForKpi = !state.xmlResults.length && state.reportResults.length;
+  const source = useReportForKpi ? state.reportResults : state.xmlResults;
+
+  $('kXml').textContent = state.invoices.length.toLocaleString('vi-VN');
+  $('kGood').textContent = source.filter(x => x.status === 'good').length.toLocaleString('vi-VN');
+  $('kWarn').textContent = source.filter(x => x.status === 'warn').length.toLocaleString('vi-VN');
+  $('kBad').textContent = source.filter(x => x.status === 'bad').length.toLocaleString('vi-VN');
+  $('kMissXml').textContent = missSet.size.toLocaleString('vi-VN');
+  $('kMaster').textContent = state.master.length.toLocaleString('vi-VN');
+
+  const lockedCnt = state.master.filter(x => !x.active).length;
+  $('kMasterSub').textContent = state.master.length ? `${(state.master.length - lockedCnt).toLocaleString('vi-VN')} hiệu lực · ${lockedCnt} khóa` : 'Chưa nạp kho';
+  $('kRepSub').textContent = state.reports.length ? `${state.reports.length} dòng / ${new Set(state.reports.map(x => x.key)).size} hóa đơn BC` : 'Chưa nạp báo cáo nhập';
+
+  $('cntTabXml').textContent = state.xmlResults.length;
+  $('cntTabRep').textContent = state.reportResults.length;
+  $('cntTabAct').textContent = state.actions.length;
+  $('cntTabAct').classList.toggle('alert', state.actions.some(a => a.severity === 'bad'));
+
+  const hasAny = state.xmlResults.length > 0 || state.reportResults.length > 0;
+  $('csvSummary').disabled = !hasAny;
+  $('csvDetail').disabled = !hasAny;
+  $('toggleAllBtn').disabled = !state.xmlResults.length;
+}
+
+function renderXmlTable() {
+  const q = nm($('searchXml').value);
+  const stFilter = $('statusXml').value;
+  const scope = $('scopeXml').value;
+  const onlyProb = $('onlyProbXml').checked;
+
+  const getSt = r => scope === 'pre' ? r.preStatus : scope === 'post' ? (r.post ? r.post.status : 'grey') : r.status;
+  const arr = state.xmlResults.filter(r => {
+    const s = getSt(r);
+    if (stFilter !== 'all' && s !== stFilter) return false;
+    if (onlyProb && s === 'good') return false;
+    if (q && !r.searchIdx.includes(q)) return false;
+    return true;
+  });
+
+  $('xmlBody').innerHTML = arr.map(r => {
+    const idOk = r.lines.filter(l => l.ref).length;
+    const sumDec = r.summary.decision, sumVisa = r.summary.visa;
+    const sumHd = r.summary.contract, sumDt = r.summary.contractDate;
+    const hdStatus = statusOf([sumHd, sumDt]);
+    const headTags = r.headerAlerts.map(a => `<span class="tag-mini ${a.status}">${esc(a.text)}</span>`).join('');
+    const moneyDiffNote = r.post ? (r.post.moneyCheck.status === 'good' ? 'Tiền khớp' : `Lệch ${money(r.post.moneyCheck.diff)}`) : '';
+
+    return `<tr class="main-row" data-xml-row="${r.id}">
+      <td class="mono">${esc(r.inv.no)}<span class="tiny">${esc(r.inv.serial)} · ${esc(printDate(r.inv.date))}</span><span class="tiny"><strong>${money(r.inv.gross)}</strong></span>${headTags}</td>
+      <td class="sup-col">${esc(r.inv.seller)}<span class="tiny">MST: ${esc(r.inv.tax)}</span></td>
+      <td><strong>${idOk}/${r.lines.length}</strong> dòng<span class="tiny">${esc(r.lines.filter(l => !l.ref).map(l => l.idNote).slice(0, 1).join(''))}</span></td>
+      <td>${pill(sumDec.status)}<div class="val-main">${esc(sumDec.xml.join('; ') || '—')}</div><span class="tiny">Kho: ${esc(sumDec.expected.join('; ') || '—')}</span></td>
+      <td>${pill(sumVisa.status)}<div class="val-main">${esc(sumVisa.xml.join('; ') || '—')}</div><span class="tiny">Kho: ${esc(sumVisa.expected.join('; ') || '—')}</span></td>
+      <td>${pill(hdStatus)}<div class="val-main">${esc(sumHd.xml.join('; ') || '—')}</div><span class="tiny">Ngày: ${esc(sumDt.xml.map(printDate).join('; ') || '—')} (Kho: ${esc(sumDt.expected.map(printDate).join('; ') || '—')})</span></td>
+      <td>${pill(r.priceQtyStatus, r.priceQtyStatus === 'good' ? 'Giá/SL đạt' : r.priceQtyStatus === 'bad' ? 'Sai giá' : 'Xem giá/SL')}
+        <span class="tiny">${esc(r.lines.map(l => l.priceCheck.status !== 'good' ? l.priceCheck.note : l.qtyCheck.status !== 'good' ? l.qtyCheck.note : '').filter(Boolean)[0] || 'Đúng giá thầu & SL')}</span>
+      </td>
+      <td>${pill(r.preStatus)}</td>
+      <td>${r.post ? pill(r.post.status) + `<span class="tiny">${esc(moneyDiffNote)}</span>` : pill('grey', 'Chưa có BC')}</td>
+      <td><button class="btn-detail" data-open="${r.id}">Chi tiết ▾</button></td>
+    </tr>
+    <tr class="detail-row" data-detail="${r.id}"><td colspan="10"><div class="detail-box"></div></td></tr>`;
+  }).join('') || `<tr><td colspan="10" class="empty-cell">${state.xmlResults.length ? 'Không có hóa đơn phù hợp bộ lọc.' : 'Chưa có dữ liệu Hóa đơn XML.'}</td></tr>`;
+
+  $('xmlShowCount').textContent = `Hiển thị ${arr.length}/${state.xmlResults.length} hóa đơn XML`;
+}
+
+function renderReportTable() {
+  const q = nm($('searchRep').value);
+  const st = $('statusRep').value;
+  const onlyProb = $('onlyProbRep').checked;
+
+  const arr = state.reportResults.filter(item => {
+    if (st === 'no_xml' && !item.missingXml) return false;
+    else if (st === 'special' && !item.row.isLotSwap && !item.row.isGift) return false;
+    else if (['bad', 'warn', 'good'].includes(st) && item.status !== st) return false;
+    if (onlyProb && item.status === 'good' && !item.missingXml) return false;
+    if (q && !item.searchIdx.includes(q)) return false;
+    return true;
+  });
+
+  $('repBody').innerHTML = arr.map(it => {
+    const r = it.row, m = it.ref;
+    const tags = [
+      r.isLotSwap ? '<span class="tag-mini info">Đổi Lot-Date</span>' : '',
+      r.isGift ? '<span class="tag-mini info">Y cụ tặng</span>' : '',
+      m && !m.active ? '<span class="tag-mini warn">Kho đã khóa</span>' : ''
+    ].join('');
+    const xmlBadge = !state.invoices.length ? pill('grey', 'Chưa nạp XML')
+      : it.hasXml ? pill('good', 'Có XML')
+      : r.isLotSwap ? pill('grey', 'Đổi Lot')
+      : pill('info', 'Thiếu XML');
+
+    return `<tr class="main-row">
+      <td class="mono">${esc(r.phieu)}<span class="tiny">HĐ: <strong>${esc(r.no)}</strong></span><span class="tiny">Ngày HĐ: ${esc(printDate(r.invoiceDate))} · Nhập: ${esc(printDate(r.receiptDate))}</span>${tags}</td>
+      <td><strong>${esc(r.code || '—')}</strong><span class="tiny">${esc(r.name)}</span></td>
+      <td class="sup-col">${esc(r.supplier)}<span class="tiny">MST: ${esc(r.tax)}</span></td>
+      <td>${xmlBadge}</td>
+      <td>${pill(it.cmp.qd)}<div class="val-main">${esc(r.decisionRaw || '—')}</div><span class="tiny">Kho: ${esc(m?.decision || '—')}</span></td>
+      <td>${pill(it.cmp.visa)}<div class="val-main">${esc(r.visa || '—')}</div><span class="tiny">Kho: ${esc(m?.visa || '—')}</span></td>
+      <td>${pill(it.cmp.contract)}<div class="val-main">${esc(r.contract || '—')}</div><span class="tiny">Ký: ${esc(printDate(r.contractDate))} · Hết: ${esc(printDate(r.contractEnd))}</span></td>
+      <td class="right">${pill(it.cmp.price)}<div class="mono" style="margin-top:3px">${money(r.unitPrice)}</div><span class="tiny">Kho: ${money(m?.priceVat)} · SL: ${fnum(r.quantity)} (${esc(r.vatRaw)})</span><span class="tiny"><strong>TT: ${money(r.total)}</strong></span></td>
+      <td><strong>${esc(r.lot || '—')}</strong><span class="tiny">HSD: ${esc(printDate(r.exp))}</span>${r.ghiChu ? `<span class="tiny" style="color:#255b7a">${esc(r.ghiChu)}</span>` : ''}</td>
+      <td>${pill(it.status)}${it.issues.map(x => `<span class="tiny" style="color:${x.status === 'bad' ? 'var(--bad)' : 'var(--warn)'}">• ${esc(x.text)}</span>`).join('')}${(it.status !== 'good' || it.missingXml) ? `<div style="margin-top:6px"><button class="btn-ai" type="button" data-rep-ai="${it.id}" style="padding:4px 8px;font-size:11px">✦ Hỏi AI</button></div>` : ''}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="10" class="empty-cell">${state.reportResults.length ? 'Không có dòng báo cáo phù hợp bộ lọc.' : 'Chưa nạp file Báo cáo nhập Excel.'}</td></tr>`;
+
+  $('repShowCount').textContent = `Hiển thị ${arr.length}/${state.reportResults.length} dòng báo cáo nhập`;
+}
+
+function renderActionList() {
+  const q = nm($('searchAct').value);
+  const cat = $('catAct').value;
+  const arr = state.actions.filter(a => {
+    if (cat !== 'all' && a.cat !== cat) return false;
+    if (q && !nm(a.title + ' ' + a.meta + ' ' + a.desc).includes(q)) return false;
+    return true;
+  });
+  $('actBody').innerHTML = arr.map((a, idx) => `
+    <div class="act-item ${a.cat === 'missing_xml' ? 'info' : a.severity}">
+      <div class="act-main">
+        <div class="act-title">${pill(a.cat === 'missing_xml' ? 'info' : a.severity, a.cat === 'missing_xml' ? 'Thiếu XML' : undefined)} ${esc(a.title)}</div>
+        <div class="tiny" style="margin-top:3px">${esc(a.meta)}</div>
+        <div class="act-desc">${esc(a.desc)}</div>
+      </div>
+      <button class="btn-detail" data-jump="${idx}">Đi tới dòng ↗</button>
+    </div>
+  `).join('') || `<div class="empty-cell">${state.xmlResults.length || state.reportResults.length ? 'Không có vấn đề nào cần xử lý theo bộ lọc hiện tại.' : 'Chưa có dữ liệu đối chiếu.'}</div>`;
+  $('actBody')._items = arr;
+  $('batchAiWrap').classList.toggle('hide', state.actions.length === 0);
+}
+
+function renderAll() {
+  renderKpis();
+  renderXmlTable();
+  renderReportTable();
+  renderActionList();
+}
+
+/* ---------- 9. CSV Export ---------- */
+function downloadCsv(filename, rows) {
+  const quote = v => {
+    let s = String(v ?? '');
+    if (/^[\s]*[=+@-]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
+  const blob = new Blob(['\uFEFF' + rows.map(r => r.map(quote).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+
+function exportSummaryCsv() {
+  const rows = [['Nguồn', 'Số hóa đơn', 'Ngày HĐ', 'MST NCC', 'Nhà cung cấp', 'Tổng tiền XML', 'Tổng tiền Báo cáo', 'Chênh lệch tiền', 'Trước nhập (Kho)', 'Báo cáo nhập', 'Kết luận tổng', 'Ghi chú chính']];
+  for (const r of state.xmlResults) {
+    const notes = [
+      ...r.headerAlerts.map(x => x.text),
+      ...r.lines.flatMap(l => l.alerts.map(a => a.text)),
+      ...r.lines.filter(l => l.priceCheck.status !== 'good').map(l => l.priceCheck.note)
+    ];
+    rows.push([
+      'Hóa đơn XML', r.inv.no, printDate(r.inv.date), r.inv.tax, r.inv.seller,
+      Number.isFinite(r.inv.gross) ? r.inv.gross : '',
+      r.post && Number.isFinite(r.post.moneyCheck.excel) ? r.post.moneyCheck.excel : '',
+      r.post && Number.isFinite(r.post.moneyCheck.diff) ? r.post.moneyCheck.diff : '',
+      r.preStatus, r.post ? r.post.status : 'chua_co_bc', r.status, unique(notes).join('; ')
+    ]);
+  }
+  const missMap = new Map();
+  state.reportResults.filter(x => x.missingXml).forEach(x => {
+    if (!missMap.has(x.row.key)) missMap.set(x.row.key, []);
+    missMap.get(x.row.key).push(x.row);
+  });
+  for (const [, list] of missMap) {
+    const f = list[0];
+    const sumAmt = list.reduce((s, x) => s + (Number.isFinite(x.total) ? x.total : 0), 0);
+    rows.push(['Báo cáo thiếu XML', f.no, printDate(f.invoiceDate), f.tax, f.supplier, '', sumAmt, '', '', 'thieu_xml', 'warn', `Phiếu: ${unique(list.map(x => x.phieu)).join(', ')}`]);
+  }
+  downloadCsv('tong_hop_doi_chieu_hoa_don.csv', rows);
+}
+
+function exportDetailCsv() {
+  if (state.activeTab === 'report' || (!state.xmlResults.length && state.reportResults.length)) {
+    const rows = [['Số phiếu', 'Số hóa đơn', 'Ngày HĐ', 'MST NCC', 'Nhà cung cấp', 'Có XML', 'Mã dược', 'Tên hàng', 'Số QĐ BC', 'Số QĐ Kho', 'Visa BC', 'Visa Kho', 'Số HĐ BC', 'Số HĐ Kho', 'Đơn giá BC', 'Giá thầu Kho', 'SL', 'Thành tiền', 'Số lô', 'HSD', 'Kết luận', 'Chi tiết vấn đề']];
+    for (const it of state.reportResults) {
+      const r = it.row, m = it.ref;
+      rows.push([r.phieu, r.no, printDate(r.invoiceDate), r.tax, r.supplier, it.hasXml ? 'Có' : 'Thiếu', r.code, r.name, r.decisionRaw, m?.decision || '', r.visa, m?.visa || '', r.contract, m?.contract || '', r.unitPrice, m?.priceVat ?? '', r.quantity, r.total, r.lot, printDate(r.exp), it.status, it.issues.map(x => x.text).join('; ')]);
+    }
+    downloadCsv('chi_tiet_bao_cao_nhap_vs_kho.csv', rows);
+    return;
+  }
+  const rows = [['Số hóa đơn', 'Ký hiệu', 'Ngày HĐ', 'MST NCC', 'Nhà cung cấp', 'MST Người mua', 'Tổng tiền XML', 'Dòng XML', 'Tên hàng XML', 'Mã hàng XML', 'Nhận diện kho', 'Dòng kho', 'Mã hàng kho', ...FIELDS.flatMap(f => [f[1] + ' XML', f[1] + ' Kho', f[1] + ' KQ', f[1] + ' Ghi chú']), 'Đơn giá XML (sau VAT)', 'Giá thầu Kho', 'KQ Giá', 'SL HĐ', 'SL tồn kho', 'Cảnh báo', 'KQ Trước nhập', 'KQ Báo cáo nhập']];
+  for (const r of state.xmlResults) {
+    const lines = r.lines.length ? r.lines : [{idx: '', cleanName: '', codes: [], idNote: 'Không có dòng hàng', checks: {}, priceCheck: {}, qtyCheck: {}, alerts: []}];
+    for (const l of lines) {
+      rows.push([
+        r.inv.no, r.inv.serial, printDate(r.inv.date), r.inv.tax, r.inv.seller, r.inv.buyerTax, r.inv.gross,
+        l.idx, l.cleanName, l.codes.join('; '), l.idNote, l.ref?.row || '', l.ref?.code || '',
+        ...FIELDS.flatMap(([k]) => {
+          const c = l.checks[k] || {xml: [], expected: [], status: 'warn', note: ''};
+          return [c.xml.map(v => dateFmt(k, v)).join('; '), c.expected.map(v => dateFmt(k, v)).join('; '), c.status, c.note];
+        }),
+        Number.isFinite(l.priceCheck?.xml) ? Math.round(l.priceCheck.xml) : '',
+        Number.isFinite(l.priceCheck?.expected) ? l.priceCheck.expected : '',
+        l.priceCheck?.status || '',
+        Number.isFinite(l.qtyCheck?.xml) ? l.qtyCheck.xml : '',
+        Number.isFinite(l.qtyCheck?.remaining) ? l.qtyCheck.remaining : '',
+        [...r.headerAlerts.map(a => a.text), ...(l.alerts || []).map(a => a.text)].join('; '),
+        r.preStatus, r.post ? r.post.status : ''
+      ]);
+    }
+  }
+  downloadCsv('chi_tiet_doi_chieu_xml_kho.csv', rows);
+}
+
+/* ---------- 10. Controller & Events ---------- */
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('#tabBar .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $('paneXml').classList.toggle('hide', tab !== 'xml');
+  $('paneReport').classList.toggle('hide', tab !== 'report');
+  $('paneActions').classList.toggle('hide', tab !== 'actions');
+}
+
+async function analyze() {
+  if (state.busy) return;
+  if (state.masterFiles.length > 1) { $('progress').textContent = 'Phát hiện nhiều file Kho QĐ thầu. Vui lòng chọn duy nhất 1 file kho mới nhất.'; return; }
+  if (!state.masterFiles.length) { $('progress').textContent = 'Cần chọn file Kho Quyết định thầu (.xlsx).'; return; }
+  if (!state.xmlFiles.length && !state.reportFiles.length) { $('progress').textContent = 'Cần chọn ít nhất Hóa đơn XML hoặc Báo cáo nhập Excel.'; return; }
+
+  state.busy = true;
+  $('analyzeBtn').disabled = true;
+  $('errorBox').classList.add('hide');
+  $('colBanner').classList.add('hide');
+  $('progress').textContent = 'Đang phân tích dữ liệu…';
+
+  const errors = [];
+  state.master = []; state.invoices = []; state.reports = [];
+  state.xmlResults = []; state.reportResults = []; state.actions = [];
+  state.allExpanded = false; $('toggleAllBtn').textContent = 'Mở rộng tất cả';
+  state.aiCache.clear(); state.batchAiRaw = '';
+  $('batchAiOutput').classList.add('empty');
+  $('batchAiOutput').textContent = 'Bấm một nút phía trên để AI tóm tắt danh sách vấn đề theo mức độ ưu tiên hoặc gom lỗi theo từng nhà cung cấp (chỉ gửi tối đa 30 mục lỗi tóm gọn).';
+  $('batchAiTools').classList.add('hide');
+
+  try {
+    for (const f of state.masterFiles) {
+      try { state.master.push(...await readMaster(f)); } catch (e) { errors.push(f.name + ': ' + e.message); }
+    }
+    for (const f of state.xmlFiles) {
+      try { state.invoices.push(extractInv(decodeBytes(await f.arrayBuffer()), f.name)); } catch (e) { errors.push(f.name + ': ' + e.message); }
+    }
+    for (const f of state.reportFiles) {
+      try { state.reports.push(...await readReport(f)); } catch (e) { errors.push(f.name + ': ' + e.message); }
+    }
+    if (!state.master.length) errors.push('Không đọc được dữ liệu từ file Kho Quyết định thầu.');
+
+    buildAll();
+    renderAll();
+
+    const mode = state.invoices.length && state.reports.length ? 'Đầy đủ 3 nguồn (Kho · XML · Báo cáo nhập)'
+      : state.invoices.length ? 'Kiểm tra trước nhập (Kho · XML)' : 'Đối chiếu 2 file Excel (Kho · Báo cáo nhập)';
+    $('modeBadge').textContent = mode;
+    $('modeBadge').classList.remove('hide');
+
+    const decCount = unique(state.master.map(x => x.decision)).length;
+    const taxCount = unique(state.master.map(x => x.tax)).length;
+    $('colBanner').innerHTML = `<span><strong>Kho QĐ thầu:</strong> ${state.master.length.toLocaleString('vi-VN')} dòng (${decCount} số QĐ · ${taxCount} NCC)</span>` +
+      `<span><strong>Hóa đơn XML:</strong> ${state.invoices.length}/${state.xmlFiles.length} file</span>` +
+      `<span><strong>Báo cáo nhập:</strong> ${state.reports.length} dòng (${new Set(state.reports.map(x => x.key)).size} hóa đơn)</span>`;
+    $('colBanner').classList.remove('hide');
+    $('progress').textContent = `Hoàn tất đối chiếu lúc ${new Date().toLocaleTimeString('vi-VN')}.`;
+  } catch (e) {
+    errors.push(e.message);
+    $('progress').textContent = 'Có lỗi trong quá trình xử lý.';
+  } finally {
+    if (errors.length) {
+      $('errorBox').innerHTML = '<strong>Lỗi đọc file:</strong><br>' + errors.map(esc).join('<br>');
+      $('errorBox').classList.remove('hide');
+    }
+    state.busy = false;
+    $('analyzeBtn').disabled = false;
+  }
+}
+
+function updateFileUI() {
+  const sets = [
+    ['master', state.masterFiles, ' file'],
+    ['xml', state.xmlFiles, ' XML'],
+    ['report', state.reportFiles, ' file']
+  ];
+  for (const [k, list, unit] of sets) {
+    $(k + 'Count').textContent = list.length + unit;
+    $(k + 'Zone').classList.toggle('loaded', list.length > 0);
+    $(k + 'Chips').innerHTML = list.slice(0, 3).map(f => `<span class="chip" title="${esc(f.name)}">${esc(f.name)}</span>`).join('') +
+      (list.length > 3 ? `<span class="chip">+${list.length - 3} file</span>` : '');
+  }
+  const total = state.masterFiles.length + state.xmlFiles.length + state.reportFiles.length;
+  $('allCount').textContent = total ? `(${total} file)` : '';
+}
+
+function changeFiles(kind, files) {
+  if (state.busy) return;
+  const arr = Array.from(files || []);
+  const isMaster = f => /kho_quyet_dinh_thau_chi_tiet.*\.xls[xm]$/i.test(f.name);
+  if (kind === 'all') {
+    state.masterFiles = arr.filter(isMaster).slice(0, 1);
+    state.xmlFiles = arr.filter(f => /\.xml$/i.test(f.name));
+    state.reportFiles = arr.filter(f => /\.xls[xm]$/i.test(f.name) && !isMaster(f) && !/^~\$/.test(f.name) && !/theodoidmdathang/i.test(f.name));
+  } else if (kind === 'master') state.masterFiles = arr.filter(f => /\.xls[xm]$/i.test(f.name)).slice(0, 1);
+  else if (kind === 'xml') state.xmlFiles = arr.filter(f => /\.xml$/i.test(f.name));
+  else state.reportFiles = arr.filter(f => /\.xls[xm]$/i.test(f.name));
+
+  updateFileUI();
+  $('progress').textContent = 'Đã cập nhật nguồn dữ liệu.';
+  if ($('autoAnalyze').checked && state.masterFiles.length && (state.xmlFiles.length || state.reportFiles.length)) {
+    analyze();
+  }
+}
+
+for (const [id, k] of [['masterFile', 'master'], ['xmlFiles', 'xml'], ['xmlFolder', 'xml'], ['reportFiles', 'report'], ['allFolder', 'all']]) {
+  $(id).addEventListener('change', e => changeFiles(k, e.target.files));
+}
+for (const [id, k] of [['masterZone', 'master'], ['xmlZone', 'xml'], ['reportZone', 'report'], ['allZone', 'all']]) {
+  const z = $(id);
+  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('drag'); });
+  z.addEventListener('dragleave', () => z.classList.remove('drag'));
+  z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('drag'); changeFiles(k, e.dataTransfer.files); });
+}
+
+$('analyzeBtn').onclick = analyze;
+$('clearBtn').onclick = () => location.reload();
+$('csvSummary').onclick = exportSummaryCsv;
+$('csvDetail').onclick = exportDetailCsv;
+
+$('tabBar').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]');
+  if (b) switchTab(b.dataset.tab);
+});
+
+$('kpiBar').addEventListener('click', e => {
+  const k = e.target.closest('.kpi');
+  if (!k) return;
+  const f = k.dataset.filter;
+  if (f === 'master_info') return;
+  document.querySelectorAll('#kpiBar .kpi').forEach(x => x.classList.toggle('active', x === k));
+  if (f === 'missing_xml') {
+    switchTab('report');
+    $('statusRep').value = 'no_xml';
+    $('onlyProbRep').checked = false;
+    renderReportTable();
+  } else if (!state.xmlResults.length && state.reportResults.length) {
+    switchTab('report');
+    $('statusRep').value = f;
+    $('onlyProbRep').checked = false;
+    renderReportTable();
+  } else {
+    switchTab('xml');
+    $('statusXml').value = f;
+    $('scopeXml').value = 'combined';
+    $('onlyProbXml').checked = false;
+    renderXmlTable();
+  }
+});
+
+for (const id of ['searchXml', 'statusXml', 'scopeXml', 'onlyProbXml']) $(id).addEventListener('input', renderXmlTable);
+for (const id of ['searchRep', 'statusRep', 'onlyProbRep']) $(id).addEventListener('input', renderReportTable);
+for (const id of ['searchAct', 'catAct']) $(id).addEventListener('input', renderActionList);
+for (const id of ['moneyTol', 'priceTol', 'buyerTax', 'strictLotExp']) {
+  $(id).addEventListener('change', () => { if (state.master.length) { buildAll(); renderAll(); } });
+}
+
+$('xmlBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-open]');
+  if (!b) return;
+  const id = b.dataset.open;
+  const row = $('xmlBody').querySelector(`[data-detail="${id}"]`);
+  const item = state.xmlResults.find(x => String(x.id) === id);
+  if (!row || !item) return;
+  if (!row.classList.contains('open')) row.querySelector('.detail-box').innerHTML = renderDetailHtml(item);
+  row.classList.toggle('open');
+  b.textContent = row.classList.contains('open') ? 'Thu gọn ▴' : 'Chi tiết ▾';
+});
+
+$('toggleAllBtn').onclick = () => {
+  state.allExpanded = !state.allExpanded;
+  $('toggleAllBtn').textContent = state.allExpanded ? 'Thu gọn tất cả' : 'Mở rộng tất cả';
+  $('xmlBody').querySelectorAll('tr.detail-row').forEach(row => {
+    const id = row.dataset.detail;
+    const item = state.xmlResults.find(x => String(x.id) === id);
+    if (state.allExpanded && item && !row.querySelector('.detail-box').innerHTML) {
+      row.querySelector('.detail-box').innerHTML = renderDetailHtml(item);
+    }
+    row.classList.toggle('open', state.allExpanded);
+    const btn = $('xmlBody').querySelector(`[data-open="${id}"]`);
+    if (btn) btn.textContent = state.allExpanded ? 'Thu gọn ▴' : 'Chi tiết ▾';
+  });
+};
+
+$('actBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-jump]');
+  if (!b) return;
+  const act = $('actBody')._items?.[Number(b.dataset.jump)];
+  if (!act) return;
+  if (act.tab === 'xml') {
+    switchTab('xml');
+    $('statusXml').value = 'all'; $('onlyProbXml').checked = false; $('searchXml').value = '';
+    renderXmlTable();
+    const btn = $('xmlBody').querySelector(`[data-open="${act.targetId}"]`);
+    if (btn) { btn.click(); btn.scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  } else {
+    switchTab('report');
+    $('statusRep').value = 'all'; $('onlyProbRep').checked = false; $('searchRep').value = act.searchTerm || '';
+    renderReportTable();
+  }
+});
+
+/* ---------- 11. Gemini AI Integration Engine ---------- */
+const AI_LS_KEY = 'bvcr_gemini_api_key_v3';
+const AI_LS_MODEL = 'bvcr_gemini_model_v3';
+
+function getAiKey() {
+  return str($('aiApiKey').value) || str(localStorage.getItem(AI_LS_KEY));
+}
+function getAiModel() {
+  const sel = $('aiModelSel').value;
+  if (sel === 'custom') return str($('aiModelCustom').value) || 'gemini-2.5-flash';
+  return sel || 'gemini-2.5-flash';
+}
+
+function syncAiStatusUI() {
+  const key = str(localStorage.getItem(AI_LS_KEY));
+  const model = localStorage.getItem(AI_LS_MODEL) || 'gemini-2.5-flash';
+  if (key && !$('aiApiKey').value) $('aiApiKey').value = key;
+  const stdModels = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'];
+  if (stdModels.includes(model)) {
+    $('aiModelSel').value = model;
+    $('aiModelCustom').classList.add('hide');
+  } else {
+    $('aiModelSel').value = 'custom';
+    $('aiModelCustom').value = model;
+    $('aiModelCustom').classList.remove('hide');
+  }
+  const hasKey = Boolean(getAiKey());
+  $('aiDot').classList.toggle('ready', hasKey);
+  $('aiTopLabel').textContent = hasKey ? `Gemini AI · Sẵn sàng (${getAiModel()})` : 'Cài đặt Gemini AI';
+  $('aiStatusMsg').innerHTML = hasKey
+    ? `✅ Đã cấu hình khóa cục bộ (<code>${esc(getAiKey().slice(0, 6))}…${esc(getAiKey().slice(-4))}</code>) · Model: <strong>${esc(getAiModel())}</strong>`
+    : 'Chưa lưu API Key. Lấy khóa miễn phí tại Google AI Studio (aistudio.google.com/apikey) rồi dán vào ô trên.';
+}
+
+// Safe minimal Markdown -> HTML renderer (XSS-safe: escapes all HTML first)
+function renderMarkdown(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  let htmlOut = '', inUl = false, inOl = false, inCode = false;
+  const closeLists = () => {
+    if (inUl) { htmlOut += '</ul>'; inUl = false; }
+    if (inOl) { htmlOut += '</ol>'; inOl = false; }
+  };
+  const inlineFmt = s => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  for (const raw of lines) {
+    if (/^```/.test(raw.trim())) {
+      closeLists();
+      if (!inCode) { htmlOut += '<pre>'; inCode = true; }
+      else { htmlOut += '</pre>'; inCode = false; }
+      continue;
+    }
+    if (inCode) { htmlOut += esc(raw) + '\n'; continue; }
+    const line = raw.trim();
+    if (!line) { closeLists(); continue; }
+    const hMatch = line.match(/^#{1,4}\s+(.*)$/);
+    if (hMatch) { closeLists(); htmlOut += `<h4>${inlineFmt(hMatch[1])}</h4>`; continue; }
+    const ulMatch = line.match(/^[-*•]\s+(.*)$/);
+    if (ulMatch) {
+      if (inOl) { htmlOut += '</ol>'; inOl = false; }
+      if (!inUl) { htmlOut += '<ul>'; inUl = true; }
+      htmlOut += `<li>${inlineFmt(ulMatch[1])}</li>`;
+      continue;
+    }
+    const olMatch = line.match(/^\d+\.\s+(.*)$/);
+    if (olMatch) {
+      if (inUl) { htmlOut += '</ul>'; inUl = false; }
+      if (!inOl) { htmlOut += '<ol>'; inOl = true; }
+      htmlOut += `<li>${inlineFmt(olMatch[1])}</li>`;
+      continue;
+    }
+    closeLists();
+    htmlOut += `<p style="margin:5px 0">${inlineFmt(line)}</p>`;
+  }
+  closeLists();
+  if (inCode) htmlOut += '</pre>';
+  return htmlOut || '<p>Không có nội dung phản hồi.</p>';
+}
+
+function openModal(title, bodyHtml, footHtml) {
+  $('aiModalTitle').textContent = title;
+  $('aiModalBody').innerHTML = bodyHtml;
+  $('aiModalFoot').innerHTML = footHtml || '<button class="btn-sec" type="button" id="modalOkBtn">Đóng</button>';
+  $('aiModal').classList.add('open');
+  const okBtn = $('modalOkBtn');
+  if (okBtn) okBtn.onclick = closeModal;
+}
+function closeModal() { $('aiModal').classList.remove('open'); }
+$('aiModalClose').onclick = closeModal;
+$('aiModal').addEventListener('click', e => { if (e.target === $('aiModal')) closeModal(); });
+
+function confirmPayloadIfNeeded(title, payloadObj) {
+  if (!$('aiPreviewBeforeSend').checked) return Promise.resolve(true);
+  return new Promise(resolve => {
+    const jsonPreview = JSON.stringify(payloadObj, null, 2);
+    openModal(
+      `Xem trước dữ liệu gửi sang Gemini (${title})`,
+      `<p class="tiny" style="font-size:12px;margin-bottom:8px">Chỉ gói dữ liệu rút gọn dưới đây được gửi tới Gemini API (không gửi toàn bộ file kho Excel):</p><pre style="max-height:52vh;overflow:auto;background:#f4f8fb;border:1px solid #d5e2ea;border-radius:8px;padding:10px;font-size:11.5px">${esc(jsonPreview)}</pre>`,
+      `<button class="btn-sec" type="button" id="pvCancel">Hủy gửi</button><button class="btn-primary" type="button" id="pvSend">Xác nhận gửi AI</button>`
+    );
+    $('pvCancel').onclick = () => { closeModal(); resolve(false); };
+    $('pvSend').onclick = () => { closeModal(); resolve(true); };
+  });
+}
+
+async function callGeminiAPI(systemPrompt, userPrompt) {
+  const apiKey = getAiKey();
+  if (!apiKey) {
+    $('aiConfigPanel').classList.remove('hide');
+    $('aiApiKey').focus();
+    throw new Error('Chưa nhập Gemini API Key. Vui lòng nhập khóa tại mục Cài đặt Gemini AI phía trên.');
+  }
+  const model = getAiModel();
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      systemInstruction: {parts: [{text: systemPrompt}]},
+      contents: [{role: 'user', parts: [{text: userPrompt}]}],
+      generationConfig: {temperature: 0.2, maxOutputTokens: 2048}
+    })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const errMsg = data?.error?.message || `HTTP ${res.status}`;
+    throw new Error(`Lỗi Gemini API (${model}): ${errMsg}`);
+  }
+  const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+  if (!text) throw new Error('Gemini không trả về nội dung văn bản.');
+  return {text, model};
+}
+
+// Tìm top ứng viên gần nhất cùng MST để AI hỗ trợ khớp mờ (không bao giờ gửi cả file kho)
+function getTopMasterCandidates(tax, queryText, limit = 8) {
+  const pool = state.masterByTax.get(tax) || [];
+  if (!pool.length) return [];
+  const scored = pool.map(m => {
+    const score = Math.max(
+      ...m.names.map(n => similarity(queryText, n)),
+      ...m.codes.map(c => containsToken(queryText, c) ? 0.95 : 0),
+      ...m.models.map(md => containsToken(queryText, md) ? 0.9 : 0)
+    );
+    return {m, score};
+  });
+  scored.sort((a, b) => (b.score - a.score) || (b.m.active ? 1 : -1));
+  return scored.slice(0, limit).map(x => ({
+    dong_kho: x.m.row, hieu_luc: x.m.active,
+    ma_hang: x.m.code, ten_hang: x.m.names[0], ma_hieu: x.m.modelRaw,
+    so_qd: x.m.decision, so_visa: x.m.visa, so_hd: x.m.contract,
+    ngay_hd: x.m.contractDate, het_han_hd: x.m.end, gia_sau_vat: x.m.priceVat,
+    sl_con_lai: x.m.slConLai, ghi_chu_plsp: x.m.note
+  }));
+}
+
+function buildInvoicePayload(r, includeFuzzyPool) {
+  const mask = $('aiMaskVendor').checked;
+  const inv = r.inv;
+  const lines = r.lines.map(l => ({
+    dong_xml: l.idx,
+    ten_xml: l.cleanName,
+    ma_xml: l.codes,
+    sl: l.qty,
+    don_gia_sau_vat_xml: Number.isFinite(l.unitGross) ? Math.round(l.unitGross) : null,
+    thue_suat: l.vatRaw,
+    lot_xml: l.lots,
+    hsd_xml: l.exps,
+    nhan_dien_kho: l.idNote,
+    ban_ghi_kho: l.ref ? {
+      dong_kho: l.ref.row, ma: l.ref.code, ten: l.ref.names[0],
+      so_qd: l.ref.decision, so_visa: l.ref.visa, so_hd: l.ref.contract,
+      ngay_hd: l.ref.contractDate, het_han: l.ref.end,
+      gia_thau_sau_vat: l.ref.priceVat, sl_con_lai: l.ref.slConLai,
+      active: l.ref.active, ghi_chu_plsp: l.ref.note
+    } : null,
+    ket_qua_truoc_nhap: {
+      quyet_dinh: l.checks.decision,
+      visa: l.checks.visa,
+      hop_dong: l.checks.contract,
+      ngay_hd: l.checks.contractDate,
+      don_gia: l.priceCheck,
+      sl_ton: l.qtyCheck,
+      canh_bao: l.alerts
+    },
+    ung_vien_kho_gan_nhat: (includeFuzzyPool && !l.ref) ? getTopMasterCandidates(inv.tax, l.name, 6) : undefined
+  }));
+
+  return {
+    hoa_don: {
+      so_hd: inv.no, ky_hieu: inv.serial, ngay_hd: inv.date,
+      mst_ncc: inv.tax, ten_ncc: mask ? '[Đã ẩn theo tùy chọn bảo mật]' : inv.seller,
+      mst_nguoi_mua: inv.buyerTax, tong_tien_sau_vat: inv.gross,
+      chu_ky_so: inv.hasSig, canh_bao_chung: r.headerAlerts,
+      trang_thai_truoc_nhap: r.preStatus,
+      trang_thai_bao_cao_nhap: r.post ? r.post.status : 'chua_co_bao_cao'
+    },
+    cac_dong_hang: lines,
+    doi_chieu_bao_cao_nhap: r.post ? {
+      chenh_lech_tong_tien: r.post.moneyCheck,
+      ngay_hd: r.post.dateCheck,
+      ten_hang: r.post.nameCheck,
+      lot_date: r.post.lotCheck
+    } : null
+  };
+}
+
+const SYS_PROMPT_INV = `Bạn là trợ lý chuyên môn kiểm soát hóa đơn vật tư y tế / thiết bị y tế bệnh viện tại Việt Nam.
+Nguyên tắc bắt buộc:
+1. Chỉ phân tích dựa trên dữ liệu JSON được cung cấp. KHÔNG tự bịa số liệu, số quyết định, số visa hay đơn giá.
+2. Phân biệt rõ: Lỗi cứng cần chặn/điều chỉnh hóa đơn (sai MST người mua, sai đơn giá vượt giá thầu, sai số QĐ/HĐ, hết hạn HĐ, lệch tổng tiền/ngày HĐ) vs. Cảnh báo hành chính cần xác minh hồ sơ gốc (cập nhật PLSP trong ghi chú kho, thiếu nhãn trên XML, sai khác Lot/Date).
+3. Trả lời bằng tiếng Việt ngắn gọn, có cấu trúc gạch đầu dòng rõ ràng, thực chiến.`;
+
+async function runInvoiceAi(invId, mode, customQuestion) {
+  const r = state.xmlResults.find(x => String(x.id) === String(invId));
+  if (!r) return;
+  const outEl = $('xmlBody').querySelector(`[data-ai-out="${invId}"]`);
+  const toolsEl = $('xmlBody').querySelector(`[data-ai-tools="${invId}"]`);
+  const metaEl = $('xmlBody').querySelector(`[data-ai-meta="${invId}"]`);
+  if (!outEl) return;
+
+  const payload = buildInvoicePayload(r, mode === 'fuzzy' || mode === 'custom');
+  const titles = {
+    analyze: 'Phân tích lỗi & hướng xử lý',
+    fuzzy: 'Gợi ý khớp mờ mã hàng / PLSP',
+    email: 'Soạn phản hồi nhà cung cấp',
+    custom: 'Trả lời câu hỏi chuyên sâu'
+  };
+
+  if (!(await confirmPayloadIfNeeded(titles[mode] || 'Hóa đơn ' + r.inv.no, payload))) return;
+
+  let taskPrompt = '';
+  if (mode === 'analyze') {
+    taskPrompt = `Hãy phân tích kết quả đối chiếu của hóa đơn này:\n1. Tóm tắt các lỗi nghiêm trọng nhất cần xử lý ngay (nếu có).\n2. Giải thích các cảnh báo cần kiểm tra thêm (như PLSP trong ghi chú kho, thiếu nhãn XML, Lot/Date).\n3. Đưa ra danh sách 3–5 bước kiểm tra cụ thể trên hồ sơ gốc để cán bộ kho quyết định cho nhập hay yêu cầu xuất lại hóa đơn.\n\nDữ liệu JSON:\n${JSON.stringify(payload)}`;
+  } else if (mode === 'fuzzy') {
+    taskPrompt = `Hãy hỗ trợ khớp mờ cho các dòng hàng chưa nhận diện được duy nhất bản ghi kho hoặc bị lệch số Visa/PLSP:\n1. Đối chiếu tên hàng/mã hiệu XML với danh sách "ung_vien_kho_gan_nhat" (cùng MST NCC) và trường "ghi_chu_plsp".\n2. Nếu tìm thấy ứng viên khả dĩ, nêu rõ: Dòng kho, Mã hàng, Lý do tương đồng, và Mức độ tin cậy.\n3. Nhấn mạnh những điểm bắt buộc người dùng phải tự kiểm tra lại trên bản gốc trước khi chốt.\n\nDữ liệu JSON:\n${JSON.stringify(payload)}`;
+  } else if (mode === 'email') {
+    taskPrompt = `Hãy soạn một mẫu email/tin nhắn Zalo chuyên nghiệp, lịch sự, ngắn gọn gửi Nhà cung cấp để thông báo các sai sót trên Hóa đơn số ${r.inv.no} (ngày ${printDate(r.inv.date)}) và đề nghị kiểm tra/điều chỉnh hoặc bổ sung chứng từ.\n- Có Tiêu đề rõ ràng.\n- Liệt kê chính xác từng nội dung sai lệch (Ghi trên XML vs. Đúng theo Hợp đồng/QĐ thầu).\n- Không đưa các mục đã khớp đúng vào danh sách lỗi.\n\nDữ liệu JSON:\n${JSON.stringify(payload)}`;
+  } else {
+    taskPrompt = `Câu hỏi của người dùng về hóa đơn này: "${customQuestion}"\nHãy trả lời trực tiếp, chính xác dựa trên dữ liệu JSON sau:\n${JSON.stringify(payload)}`;
+  }
+
+  outEl.classList.remove('empty');
+  outEl.innerHTML = `<div class="ai-loading"><span class="ai-spin"></span> Đang gửi yêu cầu (${esc(titles[mode])}) tới ${esc(getAiModel())}…</div>`;
+  toolsEl.classList.add('hide');
+
+  try {
+    const {text, model} = await callGeminiAPI(SYS_PROMPT_INV, taskPrompt);
+    const meta = `${titles[mode]} · Model: ${model} · Lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+    state.aiCache.set(r.id, {text, meta});
+    outEl.innerHTML = renderMarkdown(text);
+    metaEl.textContent = meta;
+    toolsEl.classList.remove('hide');
+  } catch (err) {
+    outEl.innerHTML = `<div style="color:var(--bad);font-weight:650">⚠ ${esc(err.message)}</div>`;
+  }
+}
+
+async function runReportRowAi(repId) {
+  const it = state.reportResults.find(x => String(x.id) === String(repId));
+  if (!it) return;
+  const mask = $('aiMaskVendor').checked;
+  const r = it.row, m = it.ref;
+  const payload = {
+    bao_cao_nhap: {
+      so_phieu: r.phieu, so_hd: r.no, ngay_hd: r.invoiceDate, ngay_nhap: r.receiptDate,
+      ma_duoc: r.code, ten_hang: r.name, mst_ncc: r.tax,
+      ten_ncc: mask ? '[Đã ẩn]' : r.supplier,
+      so_thau_bc: r.decisionRaw, visa_bc: r.visa, hop_dong_bc: r.contract,
+      ngay_hdong_bc: r.contractDate, het_han_bc: r.contractEnd,
+      don_gia: r.unitPrice, sl: r.quantity, thanh_tien: r.total, vat: r.vatRaw,
+      so_lo: r.lot, hsd: r.exp, ghi_chu: r.ghiChu,
+      co_file_xml: it.hasXml, thieu_xml: it.missingXml
+    },
+    kho_quyet_dinh_thau: m ? {
+      dong_kho: m.row, ma: m.code, ten: m.names[0], so_qd: m.decision,
+      so_visa: m.visa, so_hd: m.contract, ngay_hd: m.contractDate,
+      het_han_hd: m.end, gia_sau_vat: m.priceVat, active: m.active, ghi_chu_plsp: m.note
+    } : null,
+    cac_van_de_phat_hien: it.issues
+  };
+  if (!(await confirmPayloadIfNeeded('Phiếu ' + r.phieu, payload))) return;
+
+  openModal(
+    `✦ Phân tích AI · Phiếu ${r.phieu} (HĐ ${r.no})`,
+    `<div class="ai-loading"><span class="ai-spin"></span> Đang phân tích dòng báo cáo nhập bằng ${esc(getAiModel())}…</div>`,
+    '<button class="btn-sec" type="button" id="modalOkBtn">Đóng</button>'
+  );
+  $('modalOkBtn').onclick = closeModal;
+
+  try {
+    const prompt = `Hãy phân tích sai lệch giữa dòng Báo cáo nhập và Kho Quyết định thầu sau đây, đánh giá mức độ rủi ro (nhập sai trên phần mềm kho hay sai chứng từ NCC, có phải trường hợp Đổi Lot-Date / Y cụ tặng / PLSP cập nhật không) và đề xuất 2–3 bước xử lý cụ thể:\n\n${JSON.stringify(payload)}`;
+    const {text, model} = await callGeminiAPI(SYS_PROMPT_INV, prompt);
+    openModal(
+      `✦ Phân tích AI · Phiếu ${r.phieu} (HĐ ${r.no})`,
+      `<div class="ai-output" style="padding:0">${renderMarkdown(text)}</div><p class="tiny" style="margin-top:12px">Model: ${esc(model)} · Lúc ${new Date().toLocaleTimeString('vi-VN')}</p>`,
+      `<button class="btn-sec" type="button" id="copyModalAi">Sao chép</button><button class="btn-primary" type="button" id="modalOkBtn">Đóng</button>`
+    );
+    $('modalOkBtn').onclick = closeModal;
+    $('copyModalAi').onclick = () => { navigator.clipboard?.writeText(text); $('copyModalAi').textContent = 'Đã sao chép ✓'; };
+  } catch (err) {
+    openModal(`✦ Lỗi gọi Gemini AI`, `<div style="color:var(--bad);font-weight:650">⚠ ${esc(err.message)}</div>`);
+  }
+}
+
+async function runBatchAi(kind) {
+  if (!state.actions.length) return;
+  const mask = $('aiMaskVendor').checked;
+  const summaryPayload = {
+    thong_ke: {
+      tong_xml: state.invoices.length,
+      tong_dong_bao_cao: state.reports.length,
+      so_van_de_can_xu_ly: state.actions.length,
+      so_loi_do: state.actions.filter(x => x.severity === 'bad').length,
+      so_canh_bao_vang: state.actions.filter(x => x.severity === 'warn' && x.cat !== 'missing_xml').length,
+      so_hoa_don_thieu_xml: state.actions.filter(x => x.cat === 'missing_xml').length
+    },
+    danh_sach_van_de_top_30: state.actions.slice(0, 30).map(a => ({
+      muc_do: a.cat === 'missing_xml' ? 'thieu_xml' : a.severity,
+      tieu_de: mask ? a.title.replace(/·.*$/, '· [NCC đã ẩn]') : a.title,
+      thong_tin: a.meta,
+      chi_tiet: a.desc
+    }))
+  };
+
+  const label = kind === 'vendor' ? 'Gom lỗi theo từng Nhà cung cấp' : 'Phân loại ưu tiên & Hướng xử lý';
+  if (!(await confirmPayloadIfNeeded(label, summaryPayload))) return;
+
+  const out = $('batchAiOutput'), tools = $('batchAiTools');
+  out.classList.remove('empty');
+  out.innerHTML = `<div class="ai-loading"><span class="ai-spin"></span> Đang tổng hợp ${Math.min(state.actions.length, 30)} vấn đề bằng ${esc(getAiModel())}…</div>`;
+  tools.classList.add('hide');
+
+  const prompt = kind === 'vendor'
+    ? `Hãy gom toàn bộ danh sách vấn đề dưới đây theo từng Nhà cung cấp (hoặc MST). Với mỗi Nhà cung cấp, liệt kê gọn: (1) Các hóa đơn sai lệch cần điều chỉnh, (2) Các hóa đơn thiếu file XML cần gửi bổ sung, (3) 1 đoạn tin nhắn ngắn gộp chung để liên hệ 1 lần.\n\nDữ liệu:\n${JSON.stringify(summaryPayload)}`
+    : `Hãy lập báo cáo tóm tắt điều hành cho đợt đối chiếu này gồm 3 phần ngắn gọn:\n1. Nhóm lỗi nghiêm trọng (Đỏ) cần dừng nhập kho / xử lý ngay.\n2. Nhóm cảnh báo hành chính (Vàng: PLSP, thiếu nhãn XML, Lot/Date) cần xác minh.\n3. Nhóm hóa đơn thiếu file XML cần truy thu.\nKết thúc bằng khuyến nghị thứ tự xử lý tối ưu trong ngày.\n\nDữ liệu:\n${JSON.stringify(summaryPayload)}`;
+
+  try {
+    const {text, model} = await callGeminiAPI(SYS_PROMPT_INV, prompt);
+    state.batchAiRaw = text;
+    out.innerHTML = renderMarkdown(text);
+    $('batchAiMeta').textContent = `${label} · Model: ${model} · Lúc ${new Date().toLocaleTimeString('vi-VN')}`;
+    tools.classList.remove('hide');
+  } catch (err) {
+    out.innerHTML = `<div style="color:var(--bad);font-weight:650">⚠ ${esc(err.message)}</div>`;
+  }
+}
+
+/* AI Config & Event Wiring */
+$('toggleAiCfgBtn').onclick = () => $('aiConfigPanel').classList.toggle('hide');
+$('closeAiCfgBtn').onclick = () => $('aiConfigPanel').classList.add('hide');
+$('showKeyBtn').onclick = () => {
+  const inp = $('aiApiKey');
+  const isPwd = inp.type === 'password';
+  inp.type = isPwd ? 'text' : 'password';
+  $('showKeyBtn').textContent = isPwd ? 'Ẩn' : 'Hiện';
+};
+$('aiModelSel').onchange = () => {
+  $('aiModelCustom').classList.toggle('hide', $('aiModelSel').value !== 'custom');
+  syncAiStatusUI();
+};
+$('saveAiBtn').onclick = () => {
+  const k = str($('aiApiKey').value);
+  if (!k) { $('aiStatusMsg').innerHTML = '<span style="color:var(--bad)">Vui lòng dán Gemini API Key trước khi lưu.</span>'; return; }
+  localStorage.setItem(AI_LS_KEY, k);
+  localStorage.setItem(AI_LS_MODEL, getAiModel());
+  syncAiStatusUI();
+};
+$('delAiBtn').onclick = () => {
+  localStorage.removeItem(AI_LS_KEY);
+  $('aiApiKey').value = '';
+  syncAiStatusUI();
+};
+$('testAiBtn').onclick = async () => {
+  $('aiStatusMsg').innerHTML = `<span class="ai-loading"><span class="ai-spin"></span> Đang kiểm tra kết nối tới ${esc(getAiModel())}…</span>`;
+  try {
+    const {text, model} = await callGeminiAPI('Trả lời đúng 1 câu tiếng Việt ngắn gọn xác nhận kết nối thành công.', 'Xin chào, hãy xác nhận kết nối.');
+    $('aiStatusMsg').innerHTML = `✅ Kết nối <strong>${esc(model)}</strong> thành công: <em>${esc(text.slice(0, 120))}</em>`;
+    $('aiDot').classList.add('ready');
+  } catch (err) {
+    $('aiStatusMsg').innerHTML = `<span style="color:var(--bad)">⚠ ${esc(err.message)}</span>`;
+  }
+};
+
+// Delegated clicks inside XML detail AI panels
+$('xmlBody').addEventListener('click', e => {
+  const actBtn = e.target.closest('[data-ai-act]');
+  if (actBtn) {
+    const invId = actBtn.dataset.invId;
+    const mode = actBtn.dataset.aiAct;
+    if (mode === 'custom') {
+      const inp = $('xmlBody').querySelector(`[data-ai-input="${invId}"]`);
+      const q = str(inp?.value);
+      if (!q) { inp?.focus(); return; }
+      runInvoiceAi(invId, 'custom', q);
+    } else {
+      runInvoiceAi(invId, mode);
+    }
+    return;
+  }
+  const copyBtn = e.target.closest('[data-ai-copy]');
+  if (copyBtn) {
+    const cached = state.aiCache.get(Number(copyBtn.dataset.aiCopy));
+    if (cached) {
+      navigator.clipboard?.writeText(cached.text);
+      copyBtn.textContent = 'Đã sao chép ✓';
+      setTimeout(() => { copyBtn.textContent = 'Sao chép'; }, 1600);
+    }
+    return;
+  }
+  const clrBtn = e.target.closest('[data-ai-clear]');
+  if (clrBtn) {
+    const id = Number(clrBtn.dataset.aiClear);
+    state.aiCache.delete(id);
+    const out = $('xmlBody').querySelector(`[data-ai-out="${id}"]`);
+    const tools = $('xmlBody').querySelector(`[data-ai-tools="${id}"]`);
+    if (out) { out.classList.add('empty'); out.textContent = 'Đã xóa kết quả AI. Bấm một nút tác vụ ở trên để phân tích lại.'; }
+    if (tools) tools.classList.add('hide');
+  }
+});
+
+// Enter key in custom question input inside XML drawer
+$('xmlBody').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const inp = e.target.closest('[data-ai-input]');
+  if (!inp) return;
+  const q = str(inp.value);
+  if (q) runInvoiceAi(inp.dataset.aiInput, 'custom', q);
+});
+
+// Tab 2 row AI button
+$('repBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-rep-ai]');
+  if (b) runReportRowAi(b.dataset.repAi);
+});
+
+// Tab 3 batch AI buttons
+$('aiBatchSummaryBtn').onclick = () => runBatchAi('summary');
+$('aiBatchVendorBtn').onclick = () => runBatchAi('vendor');
+$('copyBatchAiBtn').onclick = () => {
+  if (state.batchAiRaw) {
+    navigator.clipboard?.writeText(state.batchAiRaw);
+    $('copyBatchAiBtn').textContent = 'Đã sao chép ✓';
+    setTimeout(() => { $('copyBatchAiBtn').textContent = 'Sao chép'; }, 1600);
+  }
+};
+$('clearBatchAiBtn').onclick = () => {
+  state.batchAiRaw = '';
+  $('batchAiOutput').classList.add('empty');
+  $('batchAiOutput').textContent = 'Bấm một nút phía trên để AI tóm tắt danh sách vấn đề theo mức độ ưu tiên hoặc gom lỗi theo từng nhà cung cấp.';
+  $('batchAiTools').classList.add('hide');
+};
+
+$('aiModelCustom').addEventListener('input', syncAiStatusUI);
+
+syncAiStatusUI();
+
+})();
+</script>
+</body>
+</html>
